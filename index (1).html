@@ -1,611 +1,364 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIKRANT Digital Seva Centre</title>
-  <meta name="description" content="VIKRANT Digital Seva Centre - सरकारी सेवाएं, बैंकिंग, रेलवे और ऑनलाइन सुविधाएं एक ही जगह।">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जन्मदिन मुबारक हो विकाश - 30/11/2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Yatra+One&display=swap');
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      font-family: Arial, "Noto Sans Devanagari", sans-serif;
-      background: #080d18;
-      color: #f1f5f9;
-      line-height: 1.6;
-    }
+        body {
+            background-color: #07070e;
+            color: #ffffff;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
 
-    header {
-      background: linear-gradient(135deg, #111c35, #172554);
-      padding: 28px 15px;
-      text-align: center;
-      border-bottom: 1px solid #263858;
-    }
+        /* चारों तरफ रंग-बिरंगी चमकती हुई बॉर्डर (Multi-Color Outer Border) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 6px solid transparent;
+            background: linear-gradient(45deg, #ff0055, #ffcc00, #00ffaa, #00aaff, #cc00ff, #ff0055) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            background-size: 300% 300%;
+            animation: borderGlow 5s ease infinite;
+            pointer-events: none;
+            z-index: 999;
+        }
 
-    .logo {
-      font-size: 30px;
-      font-weight: 900;
-      color: #38bdf8;
-      letter-spacing: 1px;
-    }
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-    header h1 {
-      font-size: 23px;
-      color: white;
-      margin-top: 5px;
-    }
+        /* बैकग्राउंड आतिशबाजी और कन्फेटी */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
 
-    header p {
-      color: #cbd5e1;
-      font-size: 14px;
-      margin-top: 5px;
-    }
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
 
-    .hero {
-      text-align: center;
-      padding: 28px 15px 20px;
-    }
+        /* तारीख बैज */
+        .date-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #ff007f, #7928ca, #00d4ff);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            font-size: 1.05rem;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
 
-    .hero h2 {
-      color: #facc15;
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
 
-    .hero p {
-      color: #cbd5e1;
-      font-size: 14px;
-    }
+        /* मुख्य शीर्षक */
+        h1 {
+            font-family: 'Yatra One', cursive;
+            font-size: 3.2rem;
+            background: linear-gradient(to right, #ff4d4d, #f9cb28, #4dff88, #4da6ff, #d24dff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+            margin-bottom: 10px;
+        }
 
-    .search-box {
-      max-width: 650px;
-      margin: 20px auto;
-      padding: 0 15px;
-    }
+        .name-highlight {
+            font-size: 4.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00f2fe, #4facfe, #ff0844, #ffb199);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 30px;
+        }
 
-    .search-box input {
-      width: 100%;
-      padding: 15px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      outline: none;
-      background: #111827;
-      color: white;
-      font-size: 16px;
-    }
+        /* मुख्य फोटो फ्रेम */
+        .hero-photo-box {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 0 auto 40px;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(45deg, #ff0055, #ffcc00, #00ffaa, #00aaff, #cc00ff);
+            background-size: 300% 300%;
+            animation: borderGlow 4s linear infinite;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+        }
 
-    .search-box input:focus {
-      border-color: #38bdf8;
-    }
+        .hero-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #07070e;
+        }
 
-    .filters {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 9px;
-      padding: 0 12px 20px;
-    }
+        /* सेलिब्रेशन बटन */
+        .btn-celebrate {
+            padding: 14px 32px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            color: #fff;
+            background: linear-gradient(90deg, #ff0055, #ff9900);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.7);
+            transition: transform 0.2s;
+            margin-bottom: 50px;
+        }
 
-    .filter-btn {
-      background: #172554;
-      border: 1px solid #334155;
-      color: white;
-      padding: 9px 15px;
-      border-radius: 25px;
-      cursor: pointer;
-      font-size: 13px;
-    }
+        .btn-celebrate:hover {
+            transform: scale(1.08);
+        }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: #0284c7;
-      border-color: #38bdf8;
-    }
+        /* कई सारी फोटो की गैलरी */
+        .gallery-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #00f2fe;
+            letter-spacing: 1px;
+        }
 
-    .section {
-      max-width: 1150px;
-      margin: auto;
-      padding: 15px;
-    }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
 
-    .section h2 {
-      color: #38bdf8;
-      font-size: 21px;
-      margin: 18px 0;
-      border-left: 4px solid #facc15;
-      padding-left: 12px;
-    }
+        .photo-card {
+            position: relative;
+            border-radius: 16px;
+            padding: 4px;
+            background: linear-gradient(135deg, #ff007f, #00d4ff, #ffcc00);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 15px;
-    }
+        .photo-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(255, 0, 127, 0.5);
+        }
 
-    .service-card {
-      background: linear-gradient(145deg, #151f33, #101827);
-      border: 1px solid #26364f;
-      border-radius: 15px;
-      padding: 18px;
-      transition: 0.25s;
-      display: flex;
-      flex-direction: column;
-      min-height: 155px;
-    }
+        .photo-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 13px;
+            display: block;
+        }
 
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: #38bdf8;
-      box-shadow: 0 8px 25px #0006;
-    }
+        /* अंतिम विश कार्ड (Wish Card) */
+        .wish-card {
+            position: relative;
+            background: rgba(20, 20, 35, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            margin-top: 20px;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 0 40px rgba(204, 0, 255, 0.3);
+        }
 
-    .service-icon {
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: -3px; bottom: -3px; left: -3px; right: -3px;
+            background: linear-gradient(45deg, #ff0055, #ffcc00, #00ffaa, #00aaff, #cc00ff);
+            border-radius: 26px;
+            z-index: -1;
+            background-size: 300% 300%;
+            animation: borderGlow 5s ease infinite;
+        }
 
-    .service-card h3 {
-      color: #f8fafc;
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
+        .wish-card h2 {
+            font-family: 'Yatra One', cursive;
+            font-size: 2.3rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
 
-    .service-card p {
-      color: #94a3b8;
-      font-size: 13px;
-      margin-bottom: 14px;
-      flex-grow: 1;
-    }
+        .wish-card p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #e0e0e0;
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
 
-    .service-card a {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      color: white;
-      background: #0369a1;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: bold;
-    }
+        .signature {
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, #00ffaa, #00aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .service-card a:hover {
-      background: #0284c7;
-    }
-
-    .no-result {
-      display: none;
-      text-align: center;
-      color: #fca5a5;
-      padding: 30px 10px;
-    }
-
-    .contact {
-      margin: 30px 15px;
-      padding: 25px 15px;
-      text-align: center;
-      background: linear-gradient(135deg, #172554, #0f3b50);
-      border: 1px solid #334155;
-      border-radius: 16px;
-    }
-
-    .contact h2 {
-      color: #facc15;
-      margin-bottom: 8px;
-    }
-
-    .contact p {
-      color: #e2e8f0;
-      margin: 5px 0;
-    }
-
-    .contact a {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 12px 22px;
-      background: #16a34a;
-      color: white;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      background: #050914;
-      border-top: 1px solid #26364f;
-      padding: 22px 12px 75px;
-      color: #94a3b8;
-      font-size: 13px;
-    }
-
-    footer strong {
-      color: #38bdf8;
-      font-size: 16px;
-    }
-
-    .whatsapp-btn {
-      position: fixed;
-      bottom: 18px;
-      right: 15px;
-      z-index: 999;
-      background: #25D366;
-      color: white;
-      padding: 13px 18px;
-      border-radius: 40px;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 4px 15px #0009;
-    }
-
-    .whatsapp-btn:hover {
-      background: #16a34a;
-    }
-
-    @media (max-width: 480px) {
-      .logo {
-        font-size: 25px;
-      }
-
-      header h1 {
-        font-size: 20px;
-      }
-
-      .hero h2 {
-        font-size: 20px;
-      }
-
-      .service-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .service-card {
-        padding: 13px;
-      }
-
-      .service-card h3 {
-        font-size: 14px;
-      }
-
-      .service-card p {
-        font-size: 12px;
-      }
-
-      .service-card a {
-        font-size: 12px;
-      }
-    }
-
-    @media (max-width: 340px) {
-      .service-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+        @media (max-width: 600px) {
+            h1 { font-size: 2.4rem; }
+            .name-highlight { font-size: 3.2rem; }
+            .hero-photo-box { width: 210px; height: 210px; }
+        }
+    </style>
 </head>
-
 <body>
 
-  <header>
-    <img src="logo.png"
-alt="Vikrant Digital Seva Center"
-style="width:90px;height:90px;
-object-fit:contain;border-radius:50%;">
-    <h1>Digital Seva Centre</h1>
-    <p>आपकी सभी ऑनलाइन सेवाएं एक ही जगह</p>
-  </header>
-<div class="site-banner">
-  <img src="banner.png"
-       alt="Vikrant Digital Seva Center"
-       style="width:100%;max-height:350px;
-       object-fit:cover;border-radius:12px;">
-</div>
-  <section class="hero">
-    <h2>डिजिटल सेवा पोर्टल</h2>
-    <p>सरकारी योजना, बैंकिंग, रेलवे और ऑनलाइन सेवाएं आसानी से पाएं।</p>
-  </section>
+    <canvas id="canvas"></canvas>
 
-  <div class="search-box">
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="🔍 अपनी सेवा खोजें..."
-      oninput="filterServices()"
-    >
-  </div>
+    <div class="container">
+        <!-- तारीख -->
+        <div class="date-badge">📅 30 / 11 / 2026</div>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="setCategory('all', this)">सभी सेवाएं</button>
-    <button class="filter-btn" onclick="setCategory('bihar', this)">बिहार सरकारी</button>
-    <button class="filter-btn" onclick="setCategory('bank', this)">बैंकिंग</button>
-    <button class="filter-btn" onclick="setCategory('rail', this)">रेलवे</button>
-    <button class="filter-btn" onclick="setCategory('online', this)">ऑनलाइन टूल्स</button>
-  </div>
+        <!-- शुभकामना -->
+        <h1>जन्मदिन मुबारक हो</h1>
+        <span class="name-highlight">विकाश</span>
 
-  <main class="section">
+        <!-- मुख्य फोटो (यहाँ विकाश की मुख्य फोटो लगाएं) -->
+        <div class="hero-photo-box">
+            <img src="https://via.placeholder.com/400x400/1a1a2e/ffffff?text=Vikash+Main+Photo" alt="विकाश">
+        </div>
 
-    <h2>🏛️ बिहार सरकारी सेवाएं</h2>
-    <div class="service-grid">
+        <!-- जश्न मनाने का बटन -->
+        <button class="btn-celebrate" onclick="burstConfetti()">🎉 जश्न मनाने के लिए दबाएं! 🎉</button>
 
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">📄</div>
-        <h3>RTPS बिहार</h3>
-        <p>जाति, आय, निवास प्रमाण पत्र</p>
-        <a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        <!-- यादगार तस्वीरों की गैलरी -->
+        <h3 class="gallery-title">✨ यादगार लम्हे ✨</h3>
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/400x400/16213e/ffffff?text=Photo+1" alt="यादें 1">
+            </div>
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/400x400/0f3460/ffffff?text=Photo+2" alt="यादें 2">
+            </div>
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/400x400/533483/ffffff?text=Photo+3" alt="यादें 3">
+            </div>
+        </div>
 
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🏢</div>
-        <h3>बिहार भूमि</h3>
-        <p>जमीन की जानकारी और रिकॉर्ड</p>
-        <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">📝</div>
-        <h3>दाखिल खारिज</h3>
-        <p>जमीन म्यूटेशन आवेदन</p>
-        <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🍚</div>
-        <h3>राशन कार्ड</h3>
-        <p>राशन कार्ड से जुड़ी सेवाएं</p>
-        <a href="https://epds.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🎓</div>
-        <h3>पोस्ट मैट्रिक स्कॉलरशिप</h3>
-        <p>छात्रवृत्ति आवेदन और जानकारी</p>
-        <a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🗳️</div>
-        <h3>वोटर आईडी</h3>
-        <p>वोटर कार्ड आवेदन और सुधार</p>
-        <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
+        <!-- अंतिम जन्मदिन विश कार्ड -->
+        <div class="wish-card">
+            <h2>आपके लिए खास शुभकामनाएँ!</h2>
+            <p>
+                आपको जन्मदिन की ढेर सारी शुभकामनाएँ! ईश्वर करे आपका आने वाला हर दिन खुशियों, सफलता और अच्छे स्वास्थ्य से भरा रहे। 
+                आपके सभी सपने सच हों और आप हमेशा ऐसे ही मुस्कुराते रहें, <strong>विकाश</strong>!
+            </p>
+            <div class="signature">🎂 एक बार फिर से जन्मदिन की बहुत-बहुत बधाई! 🎂</div>
+        </div>
     </div>
 
-    <h2>🏦 बैंकिंग और आधार सेवाएं</h2>
-    <div class="service-grid">
+    <!-- रंग-बिरंगी आतिशबाजी स्क्रिप्ट -->
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
 
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🏦</div>
-        <h3>NPCI</h3>
-        <p>आधार बैंक लिंकिंग की जानकारी</p>
-        <a href="https://www.npci.org.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        const colors = ['#ff0055', '#ffcc00', '#00ffaa', '#00aaff', '#cc00ff', '#ff6600'];
+        let particles = [];
 
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">💳</div>
-        <h3>भारतीय स्टेट बैंक</h3>
-        <p>SBI की ऑनलाइन बैंकिंग</p>
-        <a href="https://sbi.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        class Particle {
+            constructor(x, y, isBurst = false) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 7 + 3;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speedY = isBurst ? (Math.random() - 0.5) * 12 : Math.random() * 2 + 1;
+                this.speedX = isBurst ? (Math.random() - 0.5) * 12 : (Math.random() - 0.5) * 1.5;
+                this.alpha = 1;
+                this.isBurst = isBurst;
+            }
 
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🏧</div>
-        <h3>पंजाब नेशनल बैंक</h3>
-        <p>PNB बैंकिंग सेवाएं</p>
-        <a href="https://www.pnbindia.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.isBurst) {
+                    this.speedY += 0.15;
+                    this.alpha -= 0.015;
+                } else if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
 
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🏦</div>
-        <h3>यूनियन बैंक</h3>
-        <p>Union Bank ऑनलाइन सेवाएं</p>
-        <a href="https://www.unionbankofindia.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">📮</div>
-        <h3>इंडिया पोस्ट</h3>
-        <p>डाकघर और पोस्टल सेवाएं</p>
-        <a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🪪</div>
-        <h3>UIDAI आधार</h3>
-        <p>आधार डाउनलोड और अपडेट जानकारी</p>
-        <a href="https://uidai.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-    </div>
-
-    <h2>🚆 रेलवे सेवाएं</h2>
-    <div class="service-grid">
-
-      <div class="service-card" data-category="rail">
-        <div class="service-icon">🚄</div>
-        <h3>IRCTC</h3>
-        <p>ट्रेन टिकट बुकिंग</p>
-        <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="rail">
-        <div class="service-icon">🚉</div>
-        <h3>NTES ट्रेन जानकारी</h3>
-        <p>ट्रेन की स्थिति और समय</p>
-        <a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="rail">
-        <div class="service-icon">🚆</div>
-        <h3>भारतीय रेलवे</h3>
-        <p>रेलवे की आधिकारिक वेबसाइट</p>
-        <a href="https://indianrailways.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-    </div>
-
-    <h2>💻 ऑनलाइन टूल्स और अन्य सेवाएं</h2>
-    <div class="service-grid">
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📑</div>
-        <h3>PDF टूल्स</h3>
-        <p>PDF एडिट, मर्ज और कन्वर्ट</p>
-        <a href="https://www.sejda.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📄</div>
-        <h3>PDF कन्वर्टर</h3>
-        <p>PDF से जुड़ी ऑनलाइन सुविधाएं</p>
-        <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🖼️</div>
-        <h3>फोटो बैकग्राउंड हटाएं</h3>
-        <p>फोटो का बैकग्राउंड हटाएं</p>
-        <a href="https://www.remove.bg/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🎨</div>
-        <h3>Canva डिजाइन</h3>
-        <p>पोस्टर और रिज्यूमे बनाएं</p>
-        <a href="https://www.canva.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📱</div>
-        <h3>DigiLocker</h3>
-        <p>डिजिटल दस्तावेज सेवाएं</p>
-        <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🇮🇳</div>
-        <h3>UMANG</h3>
-        <p>कई सरकारी सेवाएं एक जगह</p>
-        <a href="https://web.umang.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🪪</div>
-        <h3>PAN कार्ड</h3>
-        <p>PAN आवेदन और संबंधित सेवाएं</p>
-        <a href="https://www.pan.utiitsl.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🚗</div>
-        <h3>परिवहन सेवा</h3>
-        <p>ड्राइविंग लाइसेंस और वाहन सेवाएं</p>
-        <a href="https://parivahan.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🎓</div>
-        <h3>राष्ट्रीय स्कॉलरशिप</h3>
-        <p>NSP छात्रवृत्ति पोर्टल</p>
-        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-    </div>
-
-    <div class="no-result" id="noResult">
-      😕 कोई सेवा नहीं मिली। कृपया दूसरा नाम खोजें।
-    </div>
-
-  </main>
-
-  <section class="contact">
-    <h2>📞 VIKRANT Digital Seva Centre</h2>
-    <p>किसी भी ऑनलाइन सेवा के लिए संपर्क करें।</p>
-    <p><strong>WhatsApp: 6204657440</strong></p>
-    <a
-      href="https://wa.me/916204657440?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
-      target="_blank"
-      rel="noopener"
-    >💬 WhatsApp पर संपर्क करें</a>
-  </section>
-
-  <footer>
-    <strong>VIKRANT Digital Seva Centre</strong>
-    <p>आपकी सेवा, हमारा उद्देश्य 🇮🇳</p>
-    <p>© <span id="year"></span> All Rights Reserved</p>
-  </footer>
-
-  <a
-    class="whatsapp-btn"
-    href="https://wa.me/916204657440?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
-    target="_blank"
-    rel="noopener"
-  >💬 WhatsApp</a>
-
-  <script>
-    let selectedCategory = "all";
-
-    function setCategory(category, button) {
-      selectedCategory = category;
-
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-      });
-
-      button.classList.add("active");
-      filterServices();
-    }
-
-    function filterServices() {
-      const searchText = document
-        .getElementById("searchInput")
-        .value.toLowerCase()
-        .trim();
-
-      const cards = document.querySelectorAll(".service-card");
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        const category = card.dataset.category;
-
-        const matchesSearch = text.includes(searchText);
-        const matchesCategory =
-          selectedCategory === "all" ||
-          category === selectedCategory;
-
-        if (matchesSearch && matchesCategory) {
-          card.style.display = "flex";
-          visibleCount++;
-        } else {
-          card.style.display = "none";
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
         }
-      });
 
-      document.getElementById("noResult").style.display =
-        visibleCount === 0 ? "block" : "none";
-
-      document.querySelectorAll(".section h2").forEach(heading => {
-        const grid = heading.nextElementSibling;
-        if (grid && grid.classList.contains("service-grid")) {
-          const hasVisibleCard = Array.from(
-            grid.querySelectorAll(".service-card")
-          ).some(card => card.style.display !== "none");
-
-          heading.style.display = hasVisibleCard ? "block" : "none";
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
         }
-      });
-    }
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+        function burstConfetti() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle(centerX, centerY, true));
+            }
+        }
 
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                if (p.isBurst && p.alpha <= 0) {
+                    particles.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        animate();
+        setTimeout(burstConfetti, 500);
+    </script>
 </body>
 </html>
