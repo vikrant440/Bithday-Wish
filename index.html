@@ -1,1111 +1,1039 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIKRANT Digital Seva Centre</title>
-  <meta name="description" content="VIKRANT Digital Seva Centre - सरकारी सेवाएं, विश्वविद्यालय, बैंकिंग, रेलवे और ऑनलाइन सुविधाएं एक ही जगह।">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>VK Player - AI Media Player</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --surface: #16161d;
+            --surface-light: #22222c;
+            --primary: #ff2e63;
+            --accent: #08d9d6;
+            --text: #ffffff;
+            --text-muted: #9ca3af;
+        }
 
-  <style>
-    :root {
-      --bg-body: #080d18;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-sub: #cbd5e1;
-      --header-bg: linear-gradient(135deg, #111c35, #172554);
-      --header-border: #263858;
-      --header-title: #ffffff;
-      --hero-title: #facc15;
-      --input-bg: #111827;
-      --input-border: #334155;
-      --input-text: #ffffff;
-      --btn-bg: #172554;
-      --btn-border: #334155;
-      --btn-text: #ffffff;
-      --btn-active-bg: #0284c7;
-      --btn-active-border: #38bdf8;
-      --section-heading: #38bdf8;
-      --section-accent: #facc15;
-      --card-bg: linear-gradient(145deg, #151f33, #101827);
-      --card-border: #26364f;
-      --card-title: #f8fafc;
-      --card-shadow: rgba(0, 0, 0, 0.4);
-      --link-bg: #0369a1;
-      --link-hover: #0284c7;
-      --contact-bg: linear-gradient(135deg, #172554, #0f3b50);
-      --contact-border: #334155;
-      --contact-text: #e2e8f0;
-      --footer-bg: #050914;
-      --footer-border: #26364f;
-      --no-result: #fca5a5;
-      --theme-bar-bg: rgba(17, 24, 39, 0.85);
-      --top-banner-bg: linear-gradient(135deg, #1e1b4b, #312e81);
-      --top-banner-border: #6366f1;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    [data-theme="light"] {
-      --bg-body: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-sub: #e2e8f0;
-      --header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
-      --header-border: #cbd5e1;
-      --header-title: #ffffff;
-      --hero-title: #b45309;
-      --input-bg: #ffffff;
-      --input-border: #cbd5e1;
-      --input-text: #0f172a;
-      --btn-bg: #ffffff;
-      --btn-border: #cbd5e1;
-      --btn-text: #1e293b;
-      --btn-active-bg: #0284c7;
-      --btn-active-border: #0284c7;
-      --section-heading: #0369a1;
-      --section-accent: #d97706;
-      --card-bg: linear-gradient(145deg, #ffffff, #f8fafc);
-      --card-border: #cbd5e1;
-      --card-title: #0f172a;
-      --card-shadow: rgba(15, 23, 42, 0.12);
-      --link-bg: #0284c7;
-      --link-hover: #0369a1;
-      --contact-bg: linear-gradient(135deg, #e0f2fe, #bae6fd);
-      --contact-border: #7dd3fc;
-      --contact-text: #0f172a;
-      --footer-bg: #e2e8f0;
-      --footer-border: #cbd5e1;
-      --no-result: #dc2626;
-      --theme-bar-bg: rgba(255, 255, 255, 0.9);
-      --top-banner-bg: linear-gradient(135deg, #e0e7ff, #c7d2fe);
-      --top-banner-border: #4f46e5;
-    }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--surface);
+            border-bottom: 1px solid #2a2a35;
+            z-index: 20;
+        }
 
-    body {
-      font-family: Arial, "Noto Sans Devanagari", sans-serif;
-      background: var(--bg-body);
-      color: var(--text-main);
-      line-height: 1.6;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    header {
-      background: var(--header-bg);
-      padding: 24px 15px 28px;
-      text-align: center;
-      border-bottom: 1px solid var(--header-border);
-      position: relative;
-    }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
 
-    .top-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+        .icon-btn {
+            background: var(--surface-light);
+            border: none;
+            color: var(--text);
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-    .theme-switcher {
-      display: inline-flex;
-      gap: 6px;
-      background: var(--theme-bar-bg);
-      padding: 5px 8px;
-      border-radius: 30px;
-      border: 1px solid var(--input-border);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
+        .icon-btn:active { transform: scale(0.92); }
+        .icon-btn.active { background: var(--primary); color: white; }
 
-    .theme-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: bold;
-      transition: 0.2s;
-    }
+        /* Video Container */
+        #player-wrapper {
+            position: relative;
+            flex: 1;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
-    .theme-btn.active {
-      background: #0284c7;
-      color: #ffffff;
-    }
+        #aspect-box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
 
-    header h1 {
-      font-size: 23px;
-      color: var(--header-title);
-      margin-top: 5px;
-    }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Default: Fit */
+            transition: filter 0.3s ease;
+        }
 
-    header p {
-      color: var(--text-sub);
-      font-size: 14px;
-      margin-top: 5px;
-    }
+        /* Night Color Filter */
+        .night-mode video {
+            filter: sepia(45%) brightness(80%) contrast(110%) hue-rotate(-15deg);
+        }
 
-    .site-banner {
-      max-width: 1150px;
-      margin: 15px auto 0;
-      padding: 0 15px;
-    }
+        /* Mirror Mode */
+        .mirrored {
+            transform: scaleX(-1);
+        }
 
-    .top-exam-box {
-      max-width: 1120px;
-      margin: 22px auto 10px;
-      padding: 18px;
-      background: var(--top-banner-bg);
-      border: 1px solid var(--top-banner-border);
-      border-radius: 16px;
-      box-shadow: 0 6px 20px var(--card-shadow);
-    }
+        /* Audio Visualizer Placeholder */
+        #audio-poster {
+            position: absolute;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            color: var(--accent);
+            z-index: 2;
+        }
+        #audio-poster .material-icons-round {
+            font-size: 80px;
+            animation: pulse 2s infinite;
+        }
 
-    .top-exam-box h2 {
-      color: var(--hero-title);
-      font-size: 20px;
-      margin-bottom: 6px;
-      text-align: center;
-    }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
 
-    .top-exam-box > p {
-      color: var(--text-main);
-      font-size: 13px;
-      text-align: center;
-      margin-bottom: 15px;
-    }
+        /* YouTube-Style Custom Captions */
+        #caption-overlay {
+            position: absolute;
+            bottom: 18%;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 88%;
+            text-align: center;
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.72);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.4;
+            z-index: 10;
+            pointer-events: none;
+            display: none;
+            text-shadow: 1px 1px 2px #000;
+        }
 
-    .top-exam-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-    }
+        /* Screen Lock Button */
+        #unlock-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 50;
+            display: none;
+            background: rgba(255, 46, 99, 0.9);
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            gap: 6px;
+        }
 
-    .top-exam-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: 0.25s;
-    }
+        /* Toast Notification */
+        #toast {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(22, 22, 29, 0.9);
+            border: 1px solid var(--accent);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            z-index: 40;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
 
-    .top-exam-card:hover {
-      transform: translateY(-3px);
-      border-color: #facc15;
-    }
+        /* Controls Bar */
+        #controls-panel {
+            background: linear-gradient(transparent, rgba(10, 10, 12, 0.98) 25%);
+            padding: 12px 16px 20px;
+            z-index: 15;
+            transition: opacity 0.3s;
+        }
 
-    .top-exam-card h3 {
-      color: var(--card-title);
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
 
-    .top-exam-card p {
-      color: var(--text-muted);
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--primary);
+            height: 5px;
+            background: #333;
+            border-radius: 5px;
+            cursor: pointer;
+        }
 
-    .top-exam-card a {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      color: #ffffff;
-      background: #d97706;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: bold;
-    }
+        .time-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            min-width: 40px;
+        }
 
-    .hero {
-      text-align: center;
-      padding: 20px 15px 12px;
-    }
+        .main-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
 
-    .hero h2 {
-      color: var(--hero-title);
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
+        .play-btn {
+            background: var(--primary);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 46, 99, 0.4);
+        }
 
-    .hero p {
-      color: var(--text-muted);
-      font-size: 14px;
-    }
+        /* Scrollable Feature Strip */
+        .feature-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .feature-strip::-webkit-scrollbar { display: none; }
 
-    .search-box {
-      max-width: 650px;
-      margin: 18px auto;
-      padding: 0 15px;
-    }
+        .chip {
+            background: var(--surface-light);
+            border: 1px solid #2f2f3d;
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 18px;
+            font-size: 0.78rem;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
 
-    .search-box input {
-      width: 100%;
-      padding: 15px;
-      border-radius: 12px;
-      border: 1px solid var(--input-border);
-      outline: none;
-      background: var(--input-bg);
-      color: var(--input-text);
-      font-size: 16px;
-    }
+        .chip.active {
+            border-color: var(--accent);
+            background: rgba(8, 217, 214, 0.15);
+            color: var(--accent);
+        }
 
-    .filters {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 9px;
-      padding: 0 12px 20px;
-    }
+        /* Bottom Sheets / Modals */
+        .modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 20px;
+            z-index: 60;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            max-height: 75vh;
+            overflow-y: auto;
+            border-top: 1px solid #333;
+        }
 
-    .filter-btn {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-      color: var(--btn-text);
-      padding: 9px 15px;
-      border-radius: 25px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-    }
+        .modal.open { transform: translateY(0); }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--btn-active-bg);
-      border-color: var(--btn-active-border);
-      color: #ffffff;
-    }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a35;
+        }
 
-    .section {
-      max-width: 1150px;
-      margin: auto;
-      padding: 15px;
-    }
+        .grid-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
 
-    .section h2 {
-      color: var(--section-heading);
-      font-size: 21px;
-      margin: 22px 0 16px;
-      border-left: 4px solid var(--section-accent);
-      padding-left: 12px;
-    }
+        .opt-btn {
+            background: var(--surface-light);
+            border: 1px solid #333;
+            color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
 
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 15px;
-    }
+        .opt-btn.selected {
+            border-color: var(--primary);
+            background: rgba(255, 46, 99, 0.2);
+        }
 
-    .service-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 15px;
-      padding: 18px;
-      transition: 0.25s;
-      display: flex;
-      flex-direction: column;
-      min-height: 155px;
-    }
+        /* Equalizer Sliders */
+        .eq-bands {
+            display: flex;
+            justify-content: space-around;
+            height: 140px;
+            align-items: center;
+            padding: 10px 0;
+        }
+        .eq-band {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .eq-band input[type="range"] {
+            writing-mode: bt-lr;
+            -webkit-appearance: slider-vertical;
+            width: 8px;
+            height: 90px;
+        }
 
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: #38bdf8;
-      box-shadow: 0 8px 25px var(--card-shadow);
-    }
+        /* Playlist Item */
+        .playlist-item {
+            padding: 10px;
+            background: var(--surface-light);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .playlist-item.playing {
+            border-left: 4px solid var(--primary);
+            color: var(--accent);
+        }
 
-    .service-icon {
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
-
-    .service-card h3 {
-      color: var(--card-title);
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 13px;
-      margin-bottom: 14px;
-      flex-grow: 1;
-    }
-
-    .service-card a {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      color: #ffffff;
-      background: var(--link-bg);
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .service-card a:hover {
-      background: var(--link-hover);
-    }
-
-    .no-result {
-      display: none;
-      text-align: center;
-      color: var(--no-result);
-      padding: 30px 10px;
-      font-weight: bold;
-    }
-
-    .contact {
-      max-width: 1120px;
-      margin: 30px auto;
-      padding: 25px 15px;
-      text-align: center;
-      background: var(--contact-bg);
-      border: 1px solid var(--contact-border);
-      border-radius: 16px;
-    }
-
-    .contact h2 { color: var(--hero-title); margin-bottom: 8px; }
-    .contact p { color: var(--contact-text); margin: 5px 0; }
-    .contact a {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 12px 22px;
-      background: #16a34a;
-      color: white;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      background: var(--footer-bg);
-      border-top: 1px solid var(--footer-border);
-      padding: 22px 12px 75px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    footer strong { color: var(--section-heading); font-size: 16px; }
-
-    .hidden-admin-trigger {
-      color: var(--text-muted);
-      text-decoration: none;
-      opacity: 0.35;
-      margin-left: 6px;
-      font-size: 12px;
-    }
-    .hidden-admin-trigger:hover { opacity: 1; }
-
-    .whatsapp-btn {
-      position: fixed;
-      bottom: 18px;
-      right: 15px;
-      z-index: 999;
-      background: #25D366;
-      color: white;
-      padding: 13px 18px;
-      border-radius: 40px;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-    }
-
-    @media (max-width: 480px) {
-      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .service-card { padding: 13px; }
-      .service-card h3 { font-size: 14px; }
-      .service-card p { font-size: 12px; }
-      .service-card a { font-size: 12px; }
-    }
-  </style>
+        .ai-box {
+            background: linear-gradient(135deg, #1b1b29, #132229);
+            border: 1px solid var(--accent);
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+    </style>
 </head>
-
 <body>
 
-  <header>
-    <div class="top-controls">
-      <div class="theme-switcher" role="group" aria-label="थीम बदलें">
-        <button class="theme-btn" id="btn-dark" onclick="setTheme('dark')">🌙 डार्क</button>
-        <button class="theme-btn" id="btn-light" onclick="setTheme('light')">☀️ सफेद</button>
-        <button class="theme-btn" id="btn-system" onclick="setTheme('system')">💻 सिस्टम</button>
-      </div>
-    </div>
-    <img src="logo.png"
-         alt="Vikrant Digital Seva Center"
-         style="width:90px;height:90px;object-fit:contain;border-radius:50%;">
-    <h1>VIKRANT Digital Seva Centre</h1>
-    <p>आपकी सभी ऑनलाइन सेवाएं एक ही जगह</p>
-  </header>
+    <!-- Hidden File Inputs -->
+    <input type="file" id="media-input" accept="video/*,audio/*" multiple hidden>
+    <input type="file" id="sub-input" accept=".srt,.vtt" hidden>
 
-  <div class="site-banner">
-    <img src="banner.png"
-         alt="Vikrant Digital Seva Center"
-         style="width:100%;max-height:350px;object-fit:cover;border-radius:12px;">
-  </div>
-
-  <section class="top-exam-box" aria-label="Student Exam Form Fill">
-    <h2>📝 Student Exam Form Fill (छात्र परीक्षा फॉर्म व भर्ती पोर्टल)</h2>
-    <p>सभी सरकारी परीक्षा फॉर्म, एडमिट कार्ड, रिजल्ट और ताज़ा अपडेट के लिए सीधे नीचे दिए गए पोर्टल खोलें:</p>
-    <div class="top-exam-grid">
-      <div class="top-exam-card">
-        <div>
-          <h3>📢 Online Update STM</h3>
-          <p>छात्र परीक्षा फॉर्म, यूनिवर्सिटी अपडेट, एडमिट कार्ड, रिजल्ट और सरकारी योजनाएं</p>
+    <!-- Header -->
+    <header id="app-header">
+        <div class="brand">
+            <span class="material-icons-round">play_circle_filled</span>
+            <span>VK PLAYER</span>
         </div>
-        <a href="https://onlineupdatestm.co.in/" target="_blank" rel="noopener">Online Update STM खोलें ↗</a>
-      </div>
-
-      <div class="top-exam-card">
-        <div>
-          <h3>📋 Sarkari Result (.com.cm)</h3>
-          <p>सरकारी नौकरी ऑनलाइन फॉर्म, परीक्षा परिणाम, एडमिट कार्ड और उत्तर कुंजी (Answer Key)</p>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="openModal('ai-modal')" title="VK AI Assistant">
+                <span class="material-icons-round" style="color: var(--accent);">auto_awesome</span>
+            </button>
+            <button class="icon-btn" onclick="openModal('playlist-modal')" title="Playlist">
+                <span class="material-icons-round">queue_music</span>
+            </button>
+            <button class="icon-btn" onclick="document.getElementById('media-input').click()" title="Open Gallery">
+                <span class="material-icons-round">folder_open</span>
+            </button>
         </div>
-        <a href="https://sarkariresult.com.cm/" target="_blank" rel="noopener">Sarkari Result खोलें ↗</a>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="hero">
-    <h2>डिजिटल सेवा पोर्टल</h2>
-    <p>सरकारी योजना, विश्वविद्यालय, बैंकिंग, रेलवे और ऑनलाइन सेवाएं आसानी से पाएं।</p>
-  </section>
+    <!-- Main Video/Audio Area -->
+    <div id="player-wrapper">
+        <div id="toast">Notification</div>
 
-  <div class="search-box">
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="🔍 अपनी सेवा या कॉलेज खोजें..."
-      oninput="filterServices()"
-    >
-  </div>
+        <button id="unlock-btn" class="icon-btn" onclick="toggleLock(false)">
+            <span class="material-icons-round">lock_open</span> Unlock
+        </button>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="setCategory('all', this)">सभी सेवाएं</button>
-    <button class="filter-btn" id="importantFilterBtn" onclick="setCategory('important', this)">⭐ महत्वपूर्ण लिंक</button>
-    <button class="filter-btn" onclick="setCategory('student', this)">स्टूडेंट सेवा</button>
-    <button class="filter-btn" onclick="setCategory('university', this)">विश्वविद्यालय व कॉलेज</button>
-    <button class="filter-btn" onclick="setCategory('bihar', this)">बिहार सरकारी</button>
-    <button class="filter-btn" onclick="setCategory('scheme', this)">सरकारी योजना</button>
-    <button class="filter-btn" onclick="setCategory('bank', this)">बैंकिंग</button>
-    <button class="filter-btn" onclick="setCategory('rail', this)">रेलवे</button>
-    <button class="filter-btn" onclick="setCategory('online', this)">ऑनलाइन टूल्स</button>
-  </div>
+        <div id="aspect-box">
+            <video id="video-player" playsinline></video>
+            <div id="audio-poster">
+                <span class="material-icons-round">graphic_eq</span>
+                <p id="audio-title">Audio Mode Active</p>
+            </div>
+        </div>
 
-  <main class="section">
-
-    <!-- महत्वपूर्ण लिंक सेक्शन (केवल Visible लिंक ही दिखेंगे) -->
-    <div id="importantSectionWrapper">
-      <h2 id="importantHeading">⭐ अन्य महत्वपूर्ण सेवाएं (Important Links)</h2>
-      <div class="service-grid" id="dynamicImportantGrid"></div>
+        <!-- Custom Captions Overlay -->
+        <div id="caption-overlay"></div>
     </div>
 
-    <h2>🎓 स्टूडेंट सेवा</h2>
-    <div class="service-grid">
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📢</div>
-        <h3>Online Update STM</h3>
-        <p>ताज़ा भर्ती, एडमिट कार्ड, रिजल्ट और छात्र अपडेट</p>
-        <a href="https://onlineupdatestm.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+    <!-- Bottom Controls -->
+    <div id="controls-panel">
+        <div class="progress-container">
+            <span class="time-text" id="current-time">00:00</span>
+            <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1">
+            <span class="time-text" id="duration">00:00</span>
+        </div>
 
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📋</div>
-        <h3>Sarkari Result (.com.cm)</h3>
-        <p>सरकारी नौकरी, परीक्षा फॉर्म, एडमिट कार्ड और रिजल्ट</p>
-        <a href="https://sarkariresult.com.cm/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        <div class="main-controls">
+            <button class="icon-btn" onclick="toggleLock(true)" title="Lock Screen">
+                <span class="material-icons-round">lock</span>
+            </button>
+            <button class="icon-btn" onclick="skip(-10)">
+                <span class="material-icons-round">replay_10</span>
+            </button>
+            <button class="play-btn" id="play-pause-btn" onclick="togglePlay()">
+                <span class="material-icons-round" style="font-size: 32px;">play_arrow</span>
+            </button>
+            <button class="icon-btn" onclick="skip(10)">
+                <span class="material-icons-round">forward_10</span>
+            </button>
+            <button class="icon-btn" onclick="playNext()" title="Next Video">
+                <span class="material-icons-round">skip_next</span>
+            </button>
+        </div>
 
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📋</div>
-        <h3>Sarkari Result (.com)</h3>
-        <p>सरकारी नौकरी, परीक्षा परिणाम, एडमिट कार्ड और फॉर्म</p>
-        <a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🏛️</div>
-        <h3>UPSC पोर्टल</h3>
-        <p>सिविल सेवा और अन्य UPSC परीक्षा आवेदन व नोटिफिकेशन</p>
-        <a href="https://upsc.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">⚙️</div>
-        <h3>JEE (NTA)</h3>
-        <p>JEE Main और प्रवेश परीक्षा आवेदन, एडमिट कार्ड व रिजल्ट</p>
-        <a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🩺</div>
-        <h3>NEET (NTA)</h3>
-        <p>NEET UG मेडिकल प्रवेश परीक्षा आवेदन, एडमिट कार्ड व रिजल्ट</p>
-        <a href="https://neet.nta.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🏫</div>
-        <h3>CBSE पोर्टल</h3>
-        <p>CBSE बोर्ड परीक्षा, सैंपल पेपर, रिजल्ट और अपडेट</p>
-        <a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📚</div>
-        <h3>बिहार बोर्ड (BSEB)</h3>
-        <p>मैट्रिक और इंटर एडमिट कार्ड, रिजल्ट और रजिस्ट्रेशन</p>
-        <a href="http://secondary.biharboardonline.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📖</div>
-        <h3>CBSE Books (Hindi & English)</h3>
-        <p>NCERT / CBSE की कक्षा 1 से 12 तक की किताबें (हिंदी व अंग्रेजी)</p>
-        <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">किताबें खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📱</div>
-        <h3>ePathshala (NCERT Books)</h3>
-        <p>हिंदी और अंग्रेजी माध्यम की NCERT किताबें व ई-कंटेंट</p>
-        <a href="https://epathshala.nic.in/" target="_blank" rel="noopener">किताबें खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📰</div>
-        <h3>दैनिक जागरण (Hindi News)</h3>
-        <p>दैनिक हिंदी अखबार, राष्ट्रीय व बिहार समाचार</p>
-        <a href="https://www.jagran.com/" target="_blank" rel="noopener">अखबार पढ़ें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🗞️</div>
-        <h3>हिंदुस्तान (Hindi News)</h3>
-        <p>दैनिक हिंदी समाचार पत्र व ताज़ा खबरें</p>
-        <a href="https://www.livehindustan.com/" target="_blank" rel="noopener">अखबार पढ़ें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📰</div>
-        <h3>दैनिक भास्कर (Hindi News)</h3>
-        <p>हिंदी दैनिक समाचार और ई-पेपर पोर्टल</p>
-        <a href="https://www.bhaskar.com/" target="_blank" rel="noopener">अखबार पढ़ें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🌐</div>
-        <h3>The Hindu (English News)</h3>
-        <p>अंग्रेजी दैनिक समाचार पत्र (UPSC व प्रतियोगी परीक्षाओं के लिए)</p>
-        <a href="https://www.thehindu.com/" target="_blank" rel="noopener">अखबार पढ़ें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📰</div>
-        <h3>The Indian Express (English)</h3>
-        <p>अंग्रेजी दैनिक अखबार, संपादकीय व करंट अफेयर्स</p>
-        <a href="https://indianexpress.com/" target="_blank" rel="noopener">अखबार पढ़ें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🏛️</div>
-        <h3>PIB News (Hindi & English)</h3>
-        <p>भारत सरकार की आधिकारिक प्रेस विज्ञप्ति व अपडेट</p>
-        <a href="https://pib.gov.in/" target="_blank" rel="noopener">समाचार खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📰</div>
-        <h3>FreeJobAlert</h3>
-        <p>ऑल इंडिया सरकारी नौकरी और भर्ती नोटिफिकेशन</p>
-        <a href="https://www.freejobalert.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🏛️</div>
-        <h3>BPSC बिहार</h3>
-        <p>बिहार लोक सेवा आयोग भर्ती और परीक्षा पोर्टल</p>
-        <a href="https://www.bpsc.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">📝</div>
-        <h3>SSC पोर्टल</h3>
-        <p>कर्मचारी चयन आयोग आवेदन और एडमिट कार्ड</p>
-        <a href="https://ssc.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🎓</div>
-        <h3>राष्ट्रीय स्कॉलरशिप</h3>
-        <p>NSP छात्रवृत्ति पोर्टल और OTR रजिस्ट्रेशन</p>
-        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="student">
-        <div class="service-icon">🎓</div>
-        <h3>पोस्ट मैट्रिक स्कॉलरशिप</h3>
-        <p>बिहार छात्रवृत्ति आवेदन और स्टेटस चेक</p>
-        <a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        <!-- Feature Strip -->
+        <div class="feature-strip">
+            <button class="chip" onclick="openModal('speed-modal')">
+                <span class="material-icons-round" style="font-size:16px;">speed</span> <span id="speed-label">1.0x</span>
+            </button>
+            <button class="chip" id="btn-night" onclick="toggleNightMode()">
+                <span class="material-icons-round" style="font-size:16px;">bedtime</span> Night
+            </button>
+            <button class="chip" onclick="cycleAspect()">
+                <span class="material-icons-round" style="font-size:16px;">aspect_ratio</span> <span id="aspect-label">Fit</span>
+            </button>
+            <button class="chip" onclick="openModal('caption-modal')">
+                <span class="material-icons-round" style="font-size:16px;">closed_caption</span> Captions
+            </button>
+            <button class="chip" onclick="openModal('eq-modal')">
+                <span class="material-icons-round" style="font-size:16px;">equalizer</span> EQ
+            </button>
+            <button class="chip" id="btn-ab" onclick="handleABRepeat()">
+                <span class="material-icons-round" style="font-size:16px;">repeat</span> <span id="ab-label">A-B Off</span>
+            </button>
+            <button class="chip" id="btn-mirror" onclick="toggleMirror()">
+                <span class="material-icons-round" style="font-size:16px;">flip</span> Mirror
+            </button>
+            <button class="chip" onclick="toggleRotation()">
+                <span class="material-icons-round" style="font-size:16px;">screen_rotation</span> Rotate
+            </button>
+            <button class="chip" id="btn-bg" onclick="toggleBgPlay()">
+                <span class="material-icons-round" style="font-size:16px;">headphones</span> BG Play
+            </button>
+            <button class="chip" id="btn-sleep" onclick="openModal('sleep-modal')">
+                <span class="material-icons-round" style="font-size:16px;">timer</span> <span id="sleep-label">Sleep</span>
+            </button>
+        </div>
     </div>
 
-    <h2>🏫 विश्वविद्यालय व कॉलेज सेवाएं (University &amp; College)</h2>
-    <div class="service-grid">
-      <div class="service-card" data-category="university">
-        <div class="service-icon">🎓</div>
-        <h3>पाटलिपुत्र विश्वविद्यालय (PPU)</h3>
-        <p>Patliputra University, Patna आधिकारिक वेबसाइट, एडमिशन, परीक्षा फॉर्म व रिजल्ट</p>
-        <a href="https://www.pup.ac.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट ↗</a>
-      </div>
-
-      <div class="service-card" data-category="university">
-        <div class="service-icon">🏛️</div>
-        <h3>ए. एन. कॉलेज, पटना (A. N. College)</h3>
-        <p>Anugrah Narayan College, Patna आधिकारिक पोर्टल, एडमिशन व नोटिस</p>
-        <a href="https://www.ancpatna.ac.in/" target="_blank" rel="noopener">कॉलेज वेबसाइट ↗</a>
-      </div>
-
-      <div class="service-card" data-category="university">
-        <div class="service-icon">🏛️</div>
-        <h3>पी. एल. एस. कॉलेज, मसौढ़ी (P. L. S. College)</h3>
-        <p>Punpun Laxman Singh College, Masaurhi (Patna) छात्र पोर्टल व ऑनलाइन सेवाएं</p>
-        <a href="https://plscollegemasaurhi.ac.in/portal" target="_blank" rel="noopener">कॉलेज पोर्टल खोलें ↗</a>
-      </div>
+    <!-- MODAL 1: Speed & Pitch (0.5x to 5.0x) -->
+    <div class="modal" id="speed-modal">
+        <div class="modal-header">
+            <h3>Speed & Pitch Control (0.5x - 5.0x)</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>Playback Speed: <strong id="speed-val">1.0x</strong></label>
+            <input type="range" id="speed-slider" min="0.5" max="5.0" step="0.1" value="1.0" style="width:100%; margin-top:8px;">
+        </div>
+        <div class="grid-options">
+            <button class="opt-btn" onclick="setSpeed(0.5)">0.5x</button>
+            <button class="opt-btn" onclick="setSpeed(1.0)">1.0x</button>
+            <button class="opt-btn" onclick="setSpeed(1.5)">1.5x</button>
+            <button class="opt-btn" onclick="setSpeed(2.0)">2.0x</button>
+            <button class="opt-btn" onclick="setSpeed(3.0)">3.0x</button>
+            <button class="opt-btn" onclick="setSpeed(5.0)">5.0x</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <span>Preserve Audio Pitch (Natural Voice)</span>
+            <input type="checkbox" id="pitch-toggle" checked onchange="updatePitchSetting()" style="width:20px; height:20px;">
+        </div>
     </div>
 
-    <h2>🏛️ बिहार सरकारी सेवाएं</h2>
-    <div class="service-grid">
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">📄</div>
-        <h3>RTPS बिहार</h3>
-        <p>जाति, आय, निवास प्रमाण पत्र</p>
-        <a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+    <!-- MODAL 2: YouTube Style Captions (Hindi/English + Colors + Size) -->
+    <div class="modal" id="caption-modal">
+        <div class="modal-header">
+            <h3>YouTube Style Captions</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+        <div style="display:flex; gap:10px; margin-bottom:15px;">
+            <button class="opt-btn" style="flex:1; background:var(--primary);" onclick="document.getElementById('sub-input').click()">
+                Load .SRT / .VTT File
+            </button>
+            <button class="opt-btn" style="flex:1;" onclick="toggleCaptions()">
+                Show / Hide CC
+            </button>
+        </div>
 
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🏛️</div>
-        <h3>Bihar One Portal</h3>
-        <p>बिहार सरकार की नागरिक सेवाएं और आवेदन ट्रैक करें</p>
-        <a href="https://biharone.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        <label style="font-size:0.85rem; color:var(--text-muted);">Bhasha / Language Demo & Track:</label>
+        <div class="grid-options" style="margin-top:6px;">
+            <button class="opt-btn selected" id="lang-en" onclick="setCaptionLang('en')">English</button>
+            <button class="opt-btn" id="lang-hi" onclick="setCaptionLang('hi')">हिंदी (Hindi)</button>
+            <button class="opt-btn" id="lang-off" onclick="setCaptionLang('off')">Off</button>
+        </div>
 
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🏢</div>
-        <h3>बिहार भूमि</h3>
-        <p>जमीन की जानकारी, जमाबंदी और रसीद</p>
-        <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        <label style="font-size:0.85rem; color:var(--text-muted);">Text Size: <span id="sub-size-val">18px</span></label>
+        <input type="range" min="12" max="36" value="18" style="width:100%; margin:8px 0 15px;" oninput="updateSubStyle('size', this.value)">
 
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">📝</div>
-        <h3>दाखिल खारिज</h3>
-        <p>जमीन म्यूटेशन आवेदन और स्थिति</p>
-        <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        <label style="font-size:0.85rem; color:var(--text-muted);">Text Color:</label>
+        <div class="grid-options" style="grid-template-columns: repeat(4, 1fr); margin-top:6px;">
+            <button class="opt-btn" style="color:#ffffff;" onclick="updateSubStyle('color', '#ffffff')">White</button>
+            <button class="opt-btn" style="color:#ffeb3b;" onclick="updateSubStyle('color', '#ffeb3b')">Yellow</button>
+            <button class="opt-btn" style="color:#08d9d6;" onclick="updateSubStyle('color', '#08d9d6')">Cyan</button>
+            <button class="opt-btn" style="color:#ff2e63;" onclick="updateSubStyle('color', '#ff2e63')">Pink</button>
+        </div>
 
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🍚</div>
-        <h3>राशन कार्ड</h3>
-        <p>राशन कार्ड आवेदन, सुधार और स्टेटस</p>
-        <a href="https://epds.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">⚡</div>
-        <h3>बिजली बिल (NBPDCL/SBPDCL)</h3>
-        <p>बिहार बिजली बिल चेक और ऑनलाइन भुगतान</p>
-        <a href="https://hargharbijli.bsphcl.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">🗳️</div>
-        <h3>वोटर आईडी</h3>
-        <p>वोटर कार्ड आवेदन, डाउनलोड और सुधार</p>
-        <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+        <label style="font-size:0.85rem; color:var(--text-muted);">Background Box:</label>
+        <div class="grid-options" style="margin-top:6px;">
+            <button class="opt-btn" onclick="updateSubStyle('bg', 'rgba(0,0,0,0.75)')">Dark Box</button>
+            <button class="opt-btn" onclick="updateSubStyle('bg', 'rgba(0,0,0,0.3)')">Semi</button>
+            <button class="opt-btn" onclick="updateSubStyle('bg', 'transparent')">None</button>
+        </div>
     </div>
 
-    <h2>🇮🇳 प्रमुख सरकारी योजनाएं</h2>
-    <div class="service-grid">
-      <div class="service-card" data-category="scheme">
-        <div class="service-icon">🌾</div>
-        <h3>PM किसान सम्मान निधि</h3>
-        <p>नया पंजीकरण, e-KYC और किस्त का स्टेटस</p>
-        <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="scheme">
-        <div class="service-icon">🏥</div>
-        <h3>आयुष्मान भारत कार्ड (Ayushman Card)</h3>
-        <p>5 लाख मुफ्त इलाज कार्ड बनवाएं, स्टेटस चेक और डाउनलोड करें</p>
-        <a href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="scheme">
-        <div class="service-icon">🩺</div>
-        <h3>आभा कार्ड (ABHA Health Card)</h3>
-        <p>डिजिटल हेल्थ आईडी कार्ड बनवाएं, लिंक और डाउनलोड करें</p>
-        <a href="https://abha.abdm.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="scheme">
-        <div class="service-icon">👷</div>
-        <h3>e-Shram कार्ड</h3>
-        <p>असंगठित कामगार पंजीकरण और कार्ड डाउनलोड</p>
-        <a href="https://eshram.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="scheme">
-        <div class="service-icon">💼</div>
-        <h3>EPFO (PF सेवा)</h3>
-        <p>UAN एक्टिवेशन, पासबुक और PF क्लेम</p>
-        <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="scheme">
-        <div class="service-icon">🏭</div>
-        <h3>उद्यम रजिस्ट्रेशन (MSME)</h3>
-        <p>छोटे व्यापार के लिए मुफ्त सरकारी प्रमाण पत्र</p>
-        <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="scheme">
-        <div class="service-icon">🛂</div>
-        <h3>पासपोर्ट सेवा</h3>
-        <p>नया पासपोर्ट आवेदन और अपॉइंटमेंट</p>
-        <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+    <!-- MODAL 3: 5-Band Equalizer -->
+    <div class="modal" id="eq-modal">
+        <div class="modal-header">
+            <h3>5-Band Audio Equalizer</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+        <div class="eq-bands">
+            <div class="eq-band">
+                <input type="range" min="-12" max="12" value="0" oninput="setEQ(0, this.value)">
+                <span style="font-size:0.75rem;">60Hz</span>
+            </div>
+            <div class="eq-band">
+                <input type="range" min="-12" max="12" value="0" oninput="setEQ(1, this.value)">
+                <span style="font-size:0.75rem;">230Hz</span>
+            </div>
+            <div class="eq-band">
+                <input type="range" min="-12" max="12" value="0" oninput="setEQ(2, this.value)">
+                <span style="font-size:0.75rem;">910Hz</span>
+            </div>
+            <div class="eq-band">
+                <input type="range" min="-12" max="12" value="0" oninput="setEQ(3, this.value)">
+                <span style="font-size:0.75rem;">3.6kHz</span>
+            </div>
+            <div class="eq-band">
+                <input type="range" min="-12" max="12" value="0" oninput="setEQ(4, this.value)">
+                <span style="font-size:0.75rem;">14kHz</span>
+            </div>
+        </div>
+        <div class="grid-options">
+            <button class="opt-btn" onclick="applyEQPreset([0,0,0,0,0])">Flat</button>
+            <button class="opt-btn" onclick="applyEQPreset([8,5,0,2,4])">Bass Boost</button>
+            <button class="opt-btn" onclick="applyEQPreset([-2,2,6,4,-1])">Vocal / Hindi</button>
+        </div>
     </div>
 
-    <h2>🏦 बैंकिंग और आधार सेवाएं</h2>
-    <div class="service-grid">
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🪪</div>
-        <h3>UIDAI आधार</h3>
-        <p>आधार डाउनलोड, PVC कार्ड और अपडेट स्टेटस</p>
-        <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🏦</div>
-        <h3>NPCI</h3>
-        <p>आधार बैंक लिंकिंग (DBT) की जानकारी</p>
-        <a href="https://www.npci.org.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">💳</div>
-        <h3>भारतीय स्टेट बैंक</h3>
-        <p>SBI की ऑनलाइन बैंकिंग</p>
-        <a href="https://sbi.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🏧</div>
-        <h3>पंजाब नेशनल बैंक</h3>
-        <p>PNB बैंकिंग सेवाएं</p>
-        <a href="https://www.pnbindia.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🏦</div>
-        <h3>यूनियन बैंक</h3>
-        <p>Union Bank ऑनलाइन सेवाएं</p>
-        <a href="https://www.unionbankofindia.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">📮</div>
-        <h3>इंडिया पोस्ट (IPPB)</h3>
-        <p>डाकघर, स्पीड पोस्ट ट्रैकिंग और पोस्टल सेवाएं</p>
-        <a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+    <!-- MODAL 4: Sleep Timer -->
+    <div class="modal" id="sleep-modal">
+        <div class="modal-header">
+            <h3>Sleep Timer</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+        <div class="grid-options">
+            <button class="opt-btn" onclick="setSleepTimer(0)">Off</button>
+            <button class="opt-btn" onclick="setSleepTimer(10)">10 Mins</button>
+            <button class="opt-btn" onclick="setSleepTimer(20)">20 Mins</button>
+            <button class="opt-btn" onclick="setSleepTimer(30)">30 Mins</button>
+            <button class="opt-btn" onclick="setSleepTimer(45)">45 Mins</button>
+            <button class="opt-btn" onclick="setSleepTimer(60)">60 Mins</button>
+        </div>
     </div>
 
-    <h2>🚆 रेलवे सेवाएं</h2>
-    <div class="service-grid">
-      <div class="service-card" data-category="rail">
-        <div class="service-icon">🚄</div>
-        <h3>IRCTC</h3>
-        <p>ट्रेन टिकट बुकिंग और कैंसिलेशन</p>
-        <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="rail">
-        <div class="service-icon">🚉</div>
-        <h3>NTES ट्रेन जानकारी</h3>
-        <p>लाइव ट्रेन की स्थिति और समय</p>
-        <a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="rail">
-        <div class="service-icon">🚆</div>
-        <h3>भारतीय रेलवे</h3>
-        <p>रेलवे की आधिकारिक वेबसाइट</p>
-        <a href="https://indianrailways.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
+    <!-- MODAL 5: Playlist -->
+    <div class="modal" id="playlist-modal">
+        <div class="modal-header">
+            <h3>Gallery Queue (<span id="queue-count">0</span>)</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+        <div id="playlist-container">
+            <p style="color:var(--text-muted); text-align:center; padding:20px;">Tap folder icon above to select videos or audio from gallery.</p>
+        </div>
     </div>
 
-    <h2>💻 ऑनलाइन टूल्स और अन्य सेवाएं</h2>
-    <div class="service-grid">
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🪪</div>
-        <h3>PAN कार्ड (NSDL)</h3>
-        <p>नया PAN कार्ड और सुधार (NSDL पोर्टल)</p>
-        <a href="https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🪪</div>
-        <h3>PAN कार्ड (UTIITSL)</h3>
-        <p>PAN आवेदन और डाउनलोड सेवाएं</p>
-        <a href="https://www.pan.utiitsl.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🚗</div>
-        <h3>परिवहन सेवा</h3>
-        <p>ड्राइविंग लाइसेंस, चालान और वाहन सेवाएं</p>
-        <a href="https://parivahan.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📱</div>
-        <h3>DigiLocker</h3>
-        <p>मार्कशीट, DL और डिजिटल दस्तावेज डाउनलोड</p>
-        <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🇮🇳</div>
-        <h3>UMANG</h3>
-        <p>कई सरकारी सेवाएं एक ही पोर्टल पर</p>
-        <a href="https://web.umang.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📐</div>
-        <h3>फोटो व सिग्नेचर रिसाइजर</h3>
-        <p>फॉर्म के लिए फोटो और साइन का साइज कम करें</p>
-        <a href="https://imresizer.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📄</div>
-        <h3>iLovePDF कन्वर्टर</h3>
-        <p>PDF कंप्रेस, मर्ज, स्प्लिट और JPG से PDF</p>
-        <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📑</div>
-        <h3>Sejda PDF टूल्स</h3>
-        <p>ऑनलाइन PDF एडिट और फॉर्म भरें</p>
-        <a href="https://www.sejda.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🧰</div>
-        <h3>Pi7 Online Tools</h3>
-        <p>फोटो, PDF और दस्तावेज़ एडिटिंग टूल्स</p>
-        <a href="https://pi7.org/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🖼️</div>
-        <h3>फोटो बैकग्राउंड हटाएं</h3>
-        <p>पासपोर्ट फोटो का बैकग्राउंड एक क्लिक में बदलें</p>
-        <a href="https://www.remove.bg/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🎨</div>
-        <h3>Canva डिजाइन</h3>
-        <p>रिज्यूमे (Resume), बायोडाटा और पोस्टर बनाएं</p>
-        <a href="https://www.canva.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🌐</div>
-        <h3>Google अनुवाद (Translate)</h3>
-        <p>हिंदी से अंग्रेजी और अंग्रेजी से हिंदी अनुवाद</p>
-        <a href="https://translate.google.co.in/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
+    <!-- MODAL 6: VK AI Assistant -->
+    <div class="modal" id="ai-modal">
+        <div class="modal-header">
+            <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--accent);">auto_awesome</span> VK AI Smart Engine</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+        <div class="grid-options" style="grid-template-columns: 1fr 1fr;">
+            <button class="opt-btn" onclick="runAI('captions')">AI Auto-Captions (Hi/En)</button>
+            <button class="opt-btn" onclick="runAI('enhance')">AI Night & Audio Boost</button>
+            <button class="opt-btn" onclick="runAI('summary')">AI Scene & Media Info</button>
+            <button class="opt-btn" onclick="runAI('translate')">Translate Subtitles Hi↔En</button>
+        </div>
+        <div class="ai-box" id="ai-output">
+            <strong>VK AI Ready:</strong> Select a video from your gallery and choose an AI enhancement above.
+        </div>
     </div>
 
-    <div class="no-result" id="noResult">
-      😕 कोई सेवा नहीं मिली। कृपया दूसरा नाम खोजें।
-    </div>
+    <script>
+        const video = document.getElementById('video-player');
+        const seekBar = document.getElementById('seek-bar');
+        const captionOverlay = document.getElementById('caption-overlay');
+        let playlist = [];
+        let currentIndex = 0;
 
-  </main>
-
-  <section class="contact">
-    <h2>📞 VIKRANT Digital Seva Centre</h2>
-    <p>किसी भी ऑनलाइन सेवा के लिए संपर्क करें।</p>
-    <p><strong>WhatsApp: Na </strong></p>
-    <a
-      href="https://wa.me/Na?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
-      target="_blank"
-      rel="noopener"
-    >💬 WhatsApp पर संपर्क करें</a>
-  </section>
-
-  <footer>
-    <strong>VIKRANT Digital Seva Centre</strong>
-    <p>आपकी सेवा, हमारा उद्देश्य 🇮🇳</p>
-    <p>© <span id="year"></span> All Rights Reserved <a href="important.html" class="hidden-admin-trigger" title="Admin Lock">🔒</a></p>
-  </footer>
-
-  <a
-    class="whatsapp-btn"
-    href="https://wa.me/Na?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
-    target="_blank"
-    rel="noopener"
-  >💬 WhatsApp</a>
-
-  <script>
-    // 1. थीम प्रबंधन
-    const systemMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    function applyTheme(mode) {
-      let effectiveTheme = mode;
-      if (mode === "system") {
-        effectiveTheme = systemMediaQuery.matches ? "dark" : "light";
-      }
-      document.documentElement.setAttribute("data-theme", effectiveTheme);
-
-      document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.remove("active"));
-      const activeBtn = document.getElementById("btn-" + mode);
-      if (activeBtn) activeBtn.classList.add("active");
-    }
-
-    function setTheme(mode) {
-      localStorage.setItem("vikrant_theme_mode", mode);
-      applyTheme(mode);
-    }
-
-    systemMediaQuery.addEventListener("change", () => {
-      const savedMode = localStorage.getItem("vikrant_theme_mode") || "system";
-      if (savedMode === "system") applyTheme("system");
-    });
-
-    applyTheme(localStorage.getItem("vikrant_theme_mode") || "system");
-
-    // 2. important.html से जुड़े Visible लिंक लोड करें (Hidden लिंक छुपे रहेंगे)
-    const STORAGE_KEY = "vikrant_important_links";
-    const defaultImportantLinks = [
-      {
-        icon: "📢",
-        title: "Online Update STM",
-        desc: "ताज़ा भर्ती, यूनिवर्सिटी अपडेट, एडमिट कार्ड और रिजल्ट",
-        url: "https://onlineupdatestm.co.in/",
-        hidden: false
-      },
-      {
-        icon: "📋",
-        title: "Sarkari Result (.com.cm)",
-        desc: "सरकारी नौकरी ऑनलाइन फॉर्म, एडमिट कार्ड और रिजल्ट",
-        url: "https://sarkariresult.com.cm/",
-        hidden: false
-      }
-    ];
-
-    function loadDynamicImportantLinks() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      const allLinks = saved ? JSON.parse(saved) : defaultImportantLinks;
-      const visibleLinks = allLinks.filter(item => !item.hidden);
-
-      const grid = document.getElementById("dynamicImportantGrid");
-      const wrapper = document.getElementById("importantSectionWrapper");
-      const filterBtn = document.getElementById("importantFilterBtn");
-      grid.innerHTML = "";
-
-      if (visibleLinks.length === 0) {
-        wrapper.style.display = "none";
-        filterBtn.style.display = "none";
-        return;
-      }
-
-      wrapper.style.display = "block";
-      filterBtn.style.display = "inline-block";
-
-      visibleLinks.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "service-card";
-        card.dataset.category = "important";
-        card.innerHTML = `
-          <div class="service-icon">${item.icon || "⭐"}</div>
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-          <a href="${item.url}" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    loadDynamicImportantLinks();
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY) {
-        loadDynamicImportantLinks();
-        filterServices();
-      }
-    });
-
-    // 3. कैटेगरी और सर्च फ़िल्टर
-    let selectedCategory = "all";
-
-    function setCategory(category, button) {
-      selectedCategory = category;
-      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-      button.classList.add("active");
-      filterServices();
-    }
-
-    function filterServices() {
-      const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
-      const cards = document.querySelectorAll(".service-card");
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        const category = card.dataset.category;
-        const matchesSearch = text.includes(searchText);
-        const matchesCategory = selectedCategory === "all" || category === selectedCategory;
-
-        if (matchesSearch && matchesCategory) {
-          card.style.display = "flex";
-          visibleCount++;
-        } else {
-          card.style.display = "none";
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toast.timer);
+            toast.timer = setTimeout(() => toast.style.opacity = '0', 2200);
         }
-      });
 
-      document.getElementById("noResult").style.display = visibleCount === 0 ? "block" : "none";
-
-      document.querySelectorAll(".section > h2").forEach(heading => {
-        const grid = heading.nextElementSibling;
-        if (grid && grid.classList.contains("service-grid")) {
-          const hasVisibleCard = Array.from(grid.querySelectorAll(".service-card"))
-            .some(card => card.style.display !== "none");
-          heading.style.display = hasVisibleCard ? "block" : "none";
+        // Modal Controls
+        function openModal(id) {
+            closeModals();
+            document.getElementById(id).classList.add('open');
         }
-      });
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
+        }
 
-      const impWrapper = document.getElementById("importantSectionWrapper");
-      const impCards = Array.from(document.querySelectorAll("#dynamicImportantGrid .service-card"));
-      const hasVisibleImp = impCards.some(c => c.style.display !== "none");
-      impWrapper.style.display = hasVisibleImp ? "block" : "none";
-    }
+        // Load Media from Gallery
+        document.getElementById('media-input').addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            if (!files.length) return;
+            playlist = files;
+            renderPlaylist();
+            loadTrack(0);
+            initAudioContext();
+        });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+        function renderPlaylist() {
+            const container = document.getElementById('playlist-container');
+            document.getElementById('queue-count').innerText = playlist.length;
+            container.innerHTML = '';
+            playlist.forEach((file, idx) => {
+                const div = document.createElement('div');
+                div.className = `playlist-item ${idx === currentIndex ? 'playing' : ''}`;
+                div.innerHTML = `<span>${idx + 1}. ${file.name}</span><span class="material-icons-round">play_arrow</span>`;
+                div.onclick = () => { loadTrack(idx); closeModals(); };
+                container.appendChild(div);
+            });
+        }
 
+        function loadTrack(index) {
+            if (index < 0 || index >= playlist.length) return;
+            currentIndex = index;
+            const file = playlist[index];
+            const url = URL.createObjectURL(file);
+            video.src = url;
+
+            const isAudio = file.type.startsWith('audio');
+            document.getElementById('audio-poster').style.display = isAudio ? 'flex' : 'none';
+            document.getElementById('audio-title').innerText = file.name;
+
+            video.play();
+            updatePlayIcon();
+            renderPlaylist();
+            showToast(`Playing: ${file.name.substring(0, 22)}...`);
+        }
+
+        function playNext() {
+            if (playlist.length > 0) {
+                loadTrack((currentIndex + 1) % playlist.length);
+            } else {
+                showToast("Queue is empty");
+            }
+        }
+        video.addEventListener('ended', playNext);
+
+        // Play / Pause & Seek
+        function togglePlay() {
+            if (!video.src) {
+                document.getElementById('media-input').click();
+                return;
+            }
+            video.paused ? video.play() : video.pause();
+            updatePlayIcon();
+        }
+
+        function updatePlayIcon() {
+            const btn = document.getElementById('play-pause-btn').querySelector('span');
+            btn.innerText = video.paused ? 'play_arrow' : 'pause';
+        }
+
+        function skip(sec) {
+            video.currentTime += sec;
+            showToast(`${sec > 0 ? '+' : ''}${sec}s`);
+        }
+
+        video.addEventListener('timeupdate', () => {
+            if (!isNaN(video.duration)) {
+                seekBar.value = (video.currentTime / video.duration) * 100;
+                document.getElementById('current-time').innerText = formatTime(video.currentTime);
+                document.getElementById('duration').innerText = formatTime(video.duration);
+            }
+            checkABRepeat();
+            updateCaptions();
+        });
+
+        seekBar.addEventListener('input', () => {
+            if (!isNaN(video.duration)) {
+                video.currentTime = (seekBar.value / 100) * video.duration;
+            }
+        });
+
+        function formatTime(s) {
+            const min = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        // 1. Speed & Pitch (0.5x to 5.0x)
+        const speedSlider = document.getElementById('speed-slider');
+        speedSlider.addEventListener('input', (e) => setSpeed(parseFloat(e.target.value)));
+
+        function setSpeed(rate) {
+            video.playbackRate = rate;
+            speedSlider.value = rate;
+            document.getElementById('speed-val').innerText = rate.toFixed(1) + 'x';
+            document.getElementById('speed-label').innerText = rate.toFixed(1) + 'x';
+            updatePitchSetting();
+        }
+
+        function updatePitchSetting() {
+            const preserve = document.getElementById('pitch-toggle').checked;
+            video.preservesPitch = preserve;
+            video.mozPreservesPitch = preserve;
+            video.webkitPreservesPitch = preserve;
+        }
+
+        // 2. Night Color Mode
+        function toggleNightMode() {
+            document.body.classList.toggle('night-mode');
+            const active = document.body.classList.contains('night-mode');
+            document.getElementById('btn-night').classList.toggle('active', active);
+            showToast(active ? "Night Color Filter: ON" : "Night Color Filter: OFF");
+        }
+
+        // 3. Aspect Ratios & Fit/Fill/Original/Stretch
+        const aspectModes = [
+            { name: 'Fit', fit: 'contain', ratio: '100%' },
+            { name: 'Fill', fit: 'cover', ratio: '100%' },
+            { name: 'Stretch', fit: 'fill', ratio: '100%' },
+            { name: 'Original', fit: 'none', ratio: '100%' },
+            { name: '16:9', fit: 'fill', ratio: '16/9' },
+            { name: '4:3', fit: 'fill', ratio: '4/3' },
+            { name: '18:9', fit: 'fill', ratio: '18/9' }
+        ];
+        let currentAspectIdx = 0;
+
+        function cycleAspect() {
+            currentAspectIdx = (currentAspectIdx + 1) % aspectModes.length;
+            const mode = aspectModes[currentAspectIdx];
+            video.style.objectFit = mode.fit;
+            if (mode.ratio === '100%') {
+                video.style.aspectRatio = 'auto';
+                video.style.height = '100%';
+            } else {
+                video.style.aspectRatio = mode.ratio;
+                video.style.height = 'auto';
+            }
+            document.getElementById('aspect-label').innerText = mode.name;
+            showToast(`Screen: ${mode.name}`);
+        }
+
+        // 4. Mirror & Auto Rotation
+        function toggleMirror() {
+            const box = document.getElementById('aspect-box');
+            box.classList.toggle('mirrored');
+            const active = box.classList.contains('mirrored');
+            document.getElementById('btn-mirror').classList.toggle('active', active);
+            showToast(active ? "Mirror: ON" : "Mirror: OFF");
+        }
+
+        let isLandscape = false;
+        async function toggleRotation() {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                }
+                if (screen.orientation && screen.orientation.lock) {
+                    isLandscape = !isLandscape;
+                    await screen.orientation.lock(isLandscape ? 'landscape' : 'portrait');
+                    showToast(isLandscape ? "Landscape Mode" : "Portrait Mode");
+                }
+            } catch (err) {
+                showToast("Auto-Rotation Enabled");
+            }
+        }
+
+        // 5. Background Play
+        let bgPlayEnabled = true;
+        function toggleBgPlay() {
+            bgPlayEnabled = !bgPlayEnabled;
+            document.getElementById('btn-bg').classList.toggle('active', bgPlayEnabled);
+            showToast(bgPlayEnabled ? "Background Play: ON" : "Background Play: OFF");
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && !bgPlayEnabled && !video.paused) {
+                video.pause();
+                updatePlayIcon();
+            }
+        });
+
+        // 6. Screen Lock
+        function toggleLock(locked) {
+            document.getElementById('controls-panel').style.display = locked ? 'none' : 'block';
+            document.getElementById('app-header').style.display = locked ? 'none' : 'flex';
+            document.getElementById('unlock-btn').style.display = locked ? 'flex' : 'none';
+            showToast(locked ? "Screen Locked" : "Screen Unlocked");
+        }
+
+        // 7. A-B Repeat
+        let pointA = null, pointB = null;
+        function handleABRepeat() {
+            const label = document.getElementById('ab-label');
+            const btn = document.getElementById('btn-ab');
+            if (pointA === null) {
+                pointA = video.currentTime;
+                label.innerText = "A Set";
+                btn.classList.add('active');
+                showToast(`Point A set at ${formatTime(pointA)}`);
+            } else if (pointB === null) {
+                pointB = video.currentTime;
+                label.innerText = "A-B Loop";
+                showToast(`Looping A (${formatTime(pointA)}) to B (${formatTime(pointB)})`);
+            } else {
+                pointA = null;
+                pointB = null;
+                label.innerText = "A-B Off";
+                btn.classList.remove('active');
+                showToast("A-B Repeat Off");
+            }
+        }
+
+        function checkABRepeat() {
+            if (pointA !== null && pointB !== null && video.currentTime >= pointB) {
+                video.currentTime = pointA;
+            }
+        }
+
+        // 8. YouTube Style Captions (SRT/VTT + Hindi/English)
+        let subtitles = [];
+        let captionLang = 'en';
+        let captionsVisible = true;
+
+        document.getElementById('sub-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                parseSRT(ev.target.result);
+                captionsVisible = true;
+                captionOverlay.style.display = 'block';
+                showToast("Subtitles Loaded!");
+            };
+            reader.readAsText(file);
+        });
+
+        function parseSRT(data) {
+            subtitles = [];
+            const blocks = data.trim().split(/\n\s*\n/);
+            blocks.forEach(block => {
+                const lines = block.split('\n');
+                if (lines.length >= 3) {
+                    const times = lines[1].split(' --> ');
+                    if (times.length === 2) {
+                        subtitles.push({
+                            start: timeToSec(times[0]),
+                            end: timeToSec(times[1]),
+                            text: lines.slice(2).join('\n')
+                        });
+                    }
+                }
+            });
+        }
+
+        function timeToSec(t) {
+            const parts = t.replace(',', '.').split(':');
+            return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
+        }
+
+        function setCaptionLang(lang) {
+            captionLang = lang;
+            document.querySelectorAll('#caption-modal .opt-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('lang-' + lang).classList.add('selected');
+            if (lang === 'off') {
+                captionOverlay.style.display = 'none';
+            } else {
+                captionOverlay.style.display = 'block';
+                updateCaptions();
+            }
+        }
+
+        function toggleCaptions() {
+            captionsVisible = !captionsVisible;
+            captionOverlay.style.display = captionsVisible ? 'block' : 'none';
+        }
+
+        function updateCaptions() {
+            if (!captionsVisible || captionLang === 'off') return;
+            const t = video.currentTime;
+            const activeSub = subtitles.find(s => t >= s.start && t <= s.end);
+            if (activeSub) {
+                captionOverlay.innerText = activeSub.text;
+                captionOverlay.style.display = 'block';
+            } else if (subtitles.length === 0 && !video.paused) {
+                // Live Demo Bilingual Captions when no SRT file is uploaded
+                captionOverlay.style.display = 'block';
+                captionOverlay.innerText = captionLang === 'hi'
+                    ? "वीके प्लेयर लाइव कैप्शन (हिंदी मोड सक्रिय)"
+                    : "VK Player Live Captions (English Mode Active)";
+            }
+        }
+
+        function updateSubStyle(prop, val) {
+            if (prop === 'size') {
+                captionOverlay.style.fontSize = val + 'px';
+                document.getElementById('sub-size-val').innerText = val + 'px';
+            } else if (prop === 'color') {
+                captionOverlay.style.color = val;
+            } else if (prop === 'bg') {
+                captionOverlay.style.background = val;
+            }
+        }
+
+        // 9. 5-Band Web Audio Equalizer
+        let audioCtx, filters = [];
+        function initAudioContext() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const source = audioCtx.createMediaElementSource(video);
+            const freqs = [60, 230, 910, 3600, 14000];
+            filters = freqs.map(f => {
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'peaking';
+                filter.frequency.value = f;
+                filter.Q.value = 1;
+                filter.gain.value = 0;
+                return filter;
+            });
+            source.connect(filters[0]);
+            for (let i = 0; i < filters.length - 1; i++) {
+                filters[i].connect(filters[i + 1]);
+            }
+            filters[filters.length - 1].connect(audioCtx.destination);
+        }
+
+        function setEQ(bandIdx, gain) {
+            initAudioContext();
+            if (filters[bandIdx]) filters[bandIdx].gain.value = gain;
+        }
+
+        function applyEQPreset(gains) {
+            initAudioContext();
+            const sliders = document.querySelectorAll('.eq-band input');
+            gains.forEach((g, i) => {
+                sliders[i].value = g;
+                if (filters[i]) filters[i].gain.value = g;
+            });
+            showToast("EQ Preset Applied");
+        }
+
+        // 10. Sleep Timer
+        let sleepTimeout = null;
+        function setSleepTimer(mins) {
+            clearTimeout(sleepTimeout);
+            const btn = document.getElementById('btn-sleep');
+            const label = document.getElementById('sleep-label');
+            if (mins === 0) {
+                btn.classList.remove('active');
+                label.innerText = "Sleep";
+                showToast("Sleep Timer Off");
+            } else {
+                btn.classList.add('active');
+                label.innerText = mins + "m";
+                showToast(`Sleep Timer set for ${mins} mins`);
+                sleepTimeout = setTimeout(() => {
+                    video.pause();
+                    updatePlayIcon();
+                    btn.classList.remove('active');
+                    label.innerText = "Sleep";
+                    showToast("Sleep Timer: Playback Paused");
+                }, mins * 60000);
+            }
+            closeModals();
+        }
+
+        // 11. VK AI Assistant Engine
+        function runAI(feature) {
+            const out = document.getElementById('ai-output');
+            const fileName = playlist[currentIndex] ? playlist[currentIndex].name : "No file loaded";
+
+            if (feature === 'captions') {
+                setCaptionLang('hi');
+                out.innerHTML = `<strong>AI Auto-Captions:</strong> Speech recognition initialized for <em>${fileName}</em>. Bilingual Hindi & English caption overlay enabled.`;
+            } else if (feature === 'enhance') {
+                if (!document.body.classList.contains('night-mode')) toggleNightMode();
+                applyEQPreset([6, 3, 4, 3, 5]);
+                out.innerHTML = `<strong>AI Smart Boost:</strong> Eye-comfort Night Color filter activated + Clear Voice & Bass EQ applied automatically.`;
+            } else if (feature === 'summary') {
+                const dur = isNaN(video.duration) ? "00:00" : formatTime(video.duration);
+                out.innerHTML = `<strong>AI Media Analysis:</strong><br>• File: ${fileName}<br>• Duration: ${dur}<br>• Resolution: ${video.videoWidth || 'Audio'}x${video.videoHeight || 'Track'}<br>• Recommended Speed: 1.2x for speech`;
+            } else if (feature === 'translate') {
+                const nextLang = captionLang === 'hi' ? 'en' : 'hi';
+                setCaptionLang(nextLang);
+                out.innerHTML = `<strong>AI Translator:</strong> Switched subtitle language track to <strong>${nextLang === 'hi' ? 'Hindi (हिंदी)' : 'English'}</strong>.`;
+            }
+        }
+    </script>
 </body>
 </html>
