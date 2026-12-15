@@ -1,93 +1,227 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vikrant Study UPSC Daily News - UPSC Civil Services previous year question papers in Hindi and English.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b75">
 <title>Vikrant Study UPSC Daily News</title>
 <style>
-:root{--navy:#102b50;--blue:#1d4f91;--gold:#e8b44c;--bg:#f4f7fb;--ink:#17263c;--muted:#68778d;--line:#e1e8f0;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit}.topbar{background:var(--navy);color:#fff;padding:12px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}.brand strong{display:block;letter-spacing:.5px}.brand small{color:#c9d8eb;letter-spacing:1.5px;font-size:10px}
-.lang{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
-.hero{background:linear-gradient(120deg,#102b50,#1d4f91);color:#fff;padding:52px 20px 44px}.wrap{max-width:1120px;margin:auto}.eyebrow{color:#f2cb78;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:10px 0}.hero p{max-width:650px;color:#d9e5f3;font-size:17px;margin:0 0 22px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;font-weight:800;text-decoration:none;cursor:pointer}.btn.gold{background:var(--gold);color:#182b43}.btn.outline{border:1px solid #ffffff88;color:#fff;background:transparent}
-main{max-width:1120px;margin:28px auto;padding:0 20px}.notice{background:#fff8e8;border:1px solid #f1d99e;border-radius:12px;padding:13px 16px;color:#684b12;margin-bottom:22px;font-size:13px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:23px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel,.paper{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 5px 18px #17375e08}.stat b{display:block;font-size:21px;color:var(--navy)}.stat span{color:var(--muted);font-size:12px}
-.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin:16px 0}.filters input,.filters select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;font-weight:700;color:#42536b}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.paper-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.paper{display:flex;flex-direction:column;gap:9px}.paper-top{display:flex;justify-content:space-between;align-items:center}.tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:#eaf1fb;color:#1d4f91}.pdf{font-size:25px}.paper h3{font-size:16px;margin:0}.paper p{font-size:13px;color:var(--muted);margin:0;flex:1}.paper a{margin-top:4px;color:var(--blue);font-weight:800;text-decoration:none}.paper a:hover{text-decoration:underline}
-.two-col{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.panel h3{margin:0 0 10px}.linkrow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.linkrow a{color:var(--blue);font-weight:700;text-decoration:none}.steps{padding-left:20px;margin:0;color:var(--muted)}.steps li{margin:8px 0}
-footer{margin-top:45px;background:#0b203b;color:#d4dfec;padding:28px 20px;text-align:center;font-size:13px}footer a{color:#f3ca77}.muted{color:var(--muted)}.empty{grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.paper-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.hero{padding:38px 20px}}
-@media(max-width:480px){.paper-grid{grid-template-columns:1fr}.topbar{padding:10px 14px}.brand small{font-size:9px}.hero h1{font-size:32px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5fb;color:#17233b}
+header{background:linear-gradient(120deg,#102d5b,#2875d6);color:white;padding:24px 15px}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:27px;margin:0 0 8px}
+header p{margin:0}
+nav{display:flex;gap:8px;overflow:auto;margin-top:20px}
+nav button{padding:11px 15px;border:0;border-radius:9px;white-space:nowrap;background:#ffffff25;color:white;font-weight:bold}
+nav button:hover{background:white;color:#173b75}
+main{max-width:1000px;margin:auto;padding:18px 14px 40px}
+section{margin-bottom:24px}
+.card{background:white;padding:17px;border-radius:15px;margin-bottom:13px;box-shadow:0 3px 12px #18365d12}
+h2{font-size:21px;color:#173b75}
+h3{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+a{color:#1767c4;font-weight:bold;text-decoration:none}
+a:hover{text-decoration:underline}
+.btn{display:inline-block;background:#173b75;color:white;padding:11px 15px;border-radius:9px;margin-top:8px}
+.pill{display:inline-block;background:#e8f1ff;color:#174b91;padding:5px 10px;border-radius:20px;font-size:12px}
+.small{color:#65738a;font-size:13px}
+.news{border-top:1px solid #e4eaf3;padding:13px 0}
+.news:first-child{border-top:0}
+select{padding:10px;border:1px solid #ccd7e7;border-radius:8px;margin:5px}
+.notice{background:#fff5df;border:1px solid #f3d89b;padding:12px;border-radius:10px;font-size:13px}
+footer{background:#102d5b;color:white;padding:24px 15px;text-align:center}
+@media(max-width:620px){.grid{grid-template-columns:1fr}h1{font-size:23px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><div class="logo">VS</div><div><strong>VIKRANT STUDY</strong><small>UPSC DAILY NEWS</small></div></div>
-  <button class="lang" id="langBtn" aria-label="Change language">English</button>
+
+<header>
+<div class="wrap">
+<h1>📚 Vikrant Study UPSC Daily News</h1>
+<p id="subtitle">हिंदी और English में Daily Current Affairs और Newspaper Analysis</p>
+<nav>
+<button onclick="go('today')">आज की खबरें</button>
+<button onclick="go('pdf')">Daily PDF</button>
+<button onclick="go('sources')">Newspaper</button>
+<button onclick="go('archive')">Archive</button>
+</nav>
+</div>
 </header>
-<section class="hero"><div class="wrap">
-  <div class="eyebrow" data-hi="UPSC की तैयारी का भरोसेमंद साथी" data-en="YOUR UPSC PREPARATION COMPANION">UPSC की तैयारी का भरोसेमंद साथी</div>
-  <h1 data-hi="सही प्रश्नपत्र। बेहतर तैयारी।" data-en="Practice Smart. Prepare Better.">सही प्रश्नपत्र। बेहतर तैयारी।</h1>
-  <p data-hi="UPSC Civil Services के Previous Year Question Papers, Prelims और Mains सामग्री—हिंदी और अंग्रेज़ी में एक ही जगह।" data-en="UPSC Civil Services previous-year question papers, Prelims and Mains resources—in Hindi and English, all in one place.">UPSC Civil Services के Previous Year Question Papers, Prelims और Mains सामग्री—हिंदी और अंग्रेज़ी में एक ही जगह।</p>
-  <div class="hero-actions"><a class="btn gold" href="https://www.upsc.gov.in/exam-documents/question-papers/" target="_blank" rel="noopener" data-hi="आधिकारिक प्रश्नपत्र देखें" data-en="View Official Papers">आधिकारिक प्रश्नपत्र देखें</a><a class="btn outline" href="#papers" data-hi="पेपर खोजें" data-en="Find Papers">पेपर खोजें</a></div>
-</div></section>
+
 <main>
-  <div class="notice"><strong data-hi="महत्वपूर्ण:" data-en="Important:">महत्वपूर्ण:</strong> <span data-hi="यह शुरुआती वेबसाइट टेम्पलेट है। आधिकारिक PDF UPSC की वेबसाइट से खुलेंगे। नए पेपर आने पर अभी आधिकारिक स्रोत पर जाकर जाँचें; स्वचालित दैनिक सिंक अभी सेट नहीं है।" data-en="This is the initial website template. Official PDFs open on the UPSC website. Check the official source for newly released papers; automatic daily syncing is not configured yet.">यह शुरुआती वेबसाइट टेम्पलेट है। आधिकारिक PDF UPSC की वेबसाइट से खुलेंगे। नए पेपर आने पर अभी आधिकारिक स्रोत पर जाकर जाँचें; स्वचालित दैनिक सिंक अभी सेट नहीं है।</span></div>
-  <div class="stats">
-    <div class="stat"><b>Prelims</b><span data-hi="GS Paper I और CSAT" data-en="GS Paper I and CSAT">GS Paper I और CSAT</span></div>
-    <div class="stat"><b>Mains</b><span data-hi="Essay और GS I–IV" data-en="Essay and GS I–IV">Essay और GS I–IV</span></div>
-    <div class="stat"><b>Hindi + English</b><span data-hi="दोनों भाषाओं के संसाधन" data-en="Resources in both languages">दोनों भाषाओं के संसाधन</span></div>
-    <div class="stat"><b>Official</b><span data-hi="UPSC स्रोत से लिंक" data-en="Links to UPSC sources">UPSC स्रोत से लिंक</span></div>
-  </div>
-  <section id="papers">
-    <div class="section-head"><div><h2 data-hi="प्रश्नपत्र लाइब्रेरी" data-en="Question Paper Library">प्रश्नपत्र लाइब्रेरी</h2><p data-hi="परीक्षा, वर्ष और भाषा के अनुसार खोजें" data-en="Search by exam, year and language">परीक्षा, वर्ष और भाषा के अनुसार खोजें</p></div></div>
-    <div class="filters">
-      <input id="search" type="search" placeholder="पेपर खोजें / Search papers" aria-label="Search papers">
-      <select id="year" aria-label="Year"><option value="all">सभी वर्ष / All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select>
-      <select id="exam" aria-label="Exam"><option value="all">सभी परीक्षा / All exams</option><option value="prelims">Prelims</option><option value="mains">Mains</option></select>
-    </div>
-    <div class="tabs"><button class="tab active" data-filter="all">All Papers</button><button class="tab" data-filter="prelims">Prelims</button><button class="tab" data-filter="mains">Mains</button></div>
-    <div class="paper-grid" id="paperGrid"></div>
-  </section>
-  <div class="two-col" style="margin-top:28px">
-    <section class="panel"><h3 data-hi="आधिकारिक UPSC लिंक" data-en="Official UPSC Links">आधिकारिक UPSC लिंक</h3>
-      <div class="linkrow"><span data-hi="नए प्रश्नपत्र" data-en="Current question papers">नए प्रश्नपत्र</span><a href="https://www.upsc.gov.in/exam-documents/question-papers/" target="_blank" rel="noopener">Open ↗</a></div>
-      <div class="linkrow"><span data-hi="पुराने प्रश्नपत्र (Archive)" data-en="Previous papers archive">पुराने प्रश्नपत्र (Archive)</span><a href="https://www.upsc.gov.in/archived-exam-documents/question-papers/" target="_blank" rel="noopener">Open ↗</a></div>
-      <div class="linkrow"><span data-hi="परीक्षा विवरण और उत्तर कुंजी" data-en="Exam details and answer keys">परीक्षा विवरण और उत्तर कुंजी</span><a href="https://www.upsc.gov.in/previous-exam-details/" target="_blank" rel="noopener">Open ↗</a></div>
-    </section>
-    <aside class="panel"><h3 data-hi="वेबसाइट को लाइव करने के चरण" data-en="Steps to launch the website">वेबसाइट को लाइव करने के चरण</h3>
-      <ol class="steps"><li data-hi="डोमेन नाम खरीदें" data-en="Register a domain name">डोमेन नाम खरीदें</li><li data-hi="वेबसाइट को होस्टिंग पर अपलोड करें" data-en="Upload the site to hosting">वेबसाइट को होस्टिंग पर अपलोड करें</li><li data-hi="ऑटो-अपडेट के लिए डेटा/API और शेड्यूलर जोड़ें" data-en="Connect a data/API source and scheduler for automatic updates">ऑटो-अपडेट के लिए डेटा/API और शेड्यूलर जोड़ें</li><li data-hi="हर PDF लिंक और भाषा की जाँच करें" data-en="Verify each PDF link and language">हर PDF लिंक और भाषा की जाँच करें</li></ol>
-    </aside>
-  </div>
+
+<div class="notice">
+समाचारों के मूल लिंक और अपने शब्दों में UPSC नोट्स दिए जाएँगे।
+अखबारों के पूरे PDF केवल अधिकृत उपलब्धता या अनुमति होने पर लिंक होंगे।
+</div>
+
+<section id="today">
+<h2>📰 आज की UPSC महत्वपूर्ण खबरें</h2>
+<select id="language" onchange="loadNews()">
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+</select>
+<select id="category" onchange="loadNews()">
+<option value="all">सभी विषय</option>
+<option value="Polity">Polity</option>
+<option value="Economy">Economy</option>
+<option value="Environment">Environment</option>
+<option value="International Relations">International Relations</option>
+<option value="Science">Science & Technology</option>
+<option value="Social Issues">Social Issues</option>
+</select>
+<div class="card" id="newsList">
+आज की खबरें डेटा अपडेट होने पर यहाँ दिखाई देंगी।
+</div>
+</section>
+
+<section id="pdf">
+<h2>📄 Daily UPSC Notes PDF</h2>
+<div class="grid">
+<div class="card">
+<h3>🇮🇳 हिंदी PDF</h3>
+<p>आज की खबरें, Prelims तथ्य, Mains विश्लेषण और महत्वपूर्ण प्रश्न।</p>
+<a class="btn" id="hindiPdf" href="#" hidden>हिंदी PDF खोलें</a>
+<p id="hindiPending" class="small">आज का PDF अभी उपलब्ध नहीं है।</p>
+</div>
+<div class="card">
+<h3>🌐 English PDF</h3>
+<p>Daily news, Prelims facts, Mains analysis and important questions.</p>
+<a class="btn" id="englishPdf" href="#" hidden>Open English PDF</a>
+<p id="englishPending" class="small">Today's PDF is not available yet.</p>
+</div>
+</div>
+</section>
+
+<section id="sources">
+<h2>🗞️ Newspaper Sources</h2>
+<div class="grid">
+<div class="card">
+<h3>English Newspapers</h3>
+<p><a href="https://www.thehindu.com/" target="_blank" rel="noopener">The Hindu ↗</a></p>
+<p><a href="https://indianexpress.com/" target="_blank" rel="noopener">The Indian Express ↗</a></p>
+</div>
+<div class="card">
+<h3>हिंदी समाचार पत्र</h3>
+<p><a href="https://www.jagran.com/" target="_blank" rel="noopener">दैनिक जागरण ↗</a></p>
+<p><a href="https://www.prabhatkhabar.com/" target="_blank" rel="noopener">प्रभात खबर ↗</a></p>
+<p><a href="https://www.jansatta.com/" target="_blank" rel="noopener">जनसत्ता ↗</a></p>
+</div>
+<div class="card">
+<h3>सरकारी स्रोत</h3>
+<p><a href="https://pib.gov.in/" target="_blank" rel="noopener">PIB ↗</a></p>
+<p><a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC ↗</a></p>
+</div>
+<div class="card">
+<h3>UPSC Current Affairs</h3>
+<p><a href="https://www.insightsonindia.com/current-affairs-upsc/" target="_blank" rel="noopener">Insights IAS ↗</a></p>
+<p><a href="https://www.nextias.com/ca/" target="_blank" rel="noopener">NEXT IAS ↗</a></p>
+</div>
+</div>
+</section>
+
+<section id="archive">
+<h2>🗂️ पुराने Daily Notes Archive</h2>
+<div class="card" id="archiveList">
+पुराने PDF उपलब्ध होने पर यहाँ तारीख के अनुसार दिखाई देंगे।
+</div>
+</section>
+
 </main>
-<footer><strong>Vikrant Study UPSC Daily News</strong><br><span data-hi="यह स्वतंत्र शैक्षिक वेबसाइट है, UPSC की आधिकारिक वेबसाइट नहीं।" data-en="This is an independent educational website, not an official UPSC website.">यह स्वतंत्र शैक्षिक वेबसाइट है, UPSC की आधिकारिक वेबसाइट नहीं।</span><br><a href="https://www.upsc.gov.in/" target="_blank" rel="noopener">Official UPSC Website</a></footer>
+
+<footer>
+<h3>Vikrant Study UPSC Daily News</h3>
+<p>आपकी UPSC तैयारी, हमारी Daily Updates</p>
+<p class="small">सभी अखबारों के अधिकार उनके मूल प्रकाशकों के पास हैं।</p>
+</footer>
+
 <script>
-const papers=[
- {title:"Civil Services Preliminary Examination",type:"prelims",year:"2026",desc:"GS Paper I and General Studies Paper II (CSAT).",langs:"Hindi / English"},
- {title:"Civil Services Main Examination",type:"mains",year:"2026",desc:"Essay and General Studies descriptive papers.",langs:"English / Hindi where published"},
- {title:"Civil Services Preliminary Examination",type:"prelims",year:"2025",desc:"GS Paper I and General Studies Paper II (CSAT).",langs:"Hindi / English"},
- {title:"Civil Services Main Examination",type:"mains",year:"2025",desc:"Essay, GS I, GS II, GS III and GS IV.",langs:"English / Hindi where published"},
- {title:"Civil Services Preliminary Examination",type:"prelims",year:"2024",desc:"GS Paper I and General Studies Paper II (CSAT).",langs:"Hindi / English"},
- {title:"Civil Services Main Examination",type:"mains",year:"2024",desc:"Essay and General Studies descriptive papers.",langs:"English / Hindi where published"},
- {title:"Civil Services Preliminary Examination",type:"prelims",year:"2023",desc:"GS Paper I and General Studies Paper II (CSAT).",langs:"Hindi / English"},
- {title:"Civil Services Main Examination",type:"mains",year:"2023",desc:"Essay and General Studies descriptive papers.",langs:"English / Hindi where published"},
- {title:"Civil Services Preliminary Examination",type:"prelims",year:"2022",desc:"GS Paper I and General Studies Paper II (CSAT).",langs:"Hindi / English"},
- {title:"Civil Services Main Examination",type:"mains",year:"2022",desc:"Essay and General Studies descriptive papers.",langs:"English / Hindi where published"}
-];
-let active="all",english=false;
-const grid=document.getElementById("paperGrid");
-function render(){
- const q=document.getElementById("search").value.toLowerCase(),y=document.getElementById("year").value,e=document.getElementById("exam").value;
- const rows=papers.filter(p=>(active==="all"||p.type===active)&&(e==="all"||p.type===e)&&(y==="all"||p.year===y)&&(p.title+" "+p.year+" "+p.type).toLowerCase().includes(q));
- grid.innerHTML=rows.length?rows.map(p=>`<article class="paper"><div class="paper-top"><span class="tag">${p.type.toUpperCase()}</span><span class="pdf">📄</span></div><h3>${p.title} ${p.year}</h3><p>${p.desc}<br><strong>${p.langs}</strong></p><a href="https://www.upsc.gov.in/exam-documents/question-papers/" target="_blank" rel="noopener">${english?"Find official PDF ↗":"आधिकारिक PDF खोजें ↗"}</a></article>`).join(""):`<div class="empty">${english?"No matching papers. Try another filter.":"कोई पेपर नहीं मिला। दूसरा फ़िल्टर चुनें।"}</div>`;
+let newsData=[];
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.filter;render()}));
-["search","year","exam"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
-document.getElementById("langBtn").addEventListener("click",()=>{english=!english;document.documentElement.lang=english?"en":"hi";document.getElementById("langBtn").textContent=english?"हिंदी":"English";document.querySelectorAll("[data-hi]").forEach(el=>el.textContent=english?el.dataset.en:el.dataset.hi);document.getElementById("search").placeholder=english?"Search papers":"पेपर खोजें / Search papers";render()});
-render();
+
+function safeLink(url){
+try{
+let u=new URL(url,location.href);
+return ["https:","http:"].includes(u.protocol)?u.href:"#";
+}catch(e){return "#";}
+}
+
+function loadNews(){
+let lang=document.getElementById("language").value;
+let cat=document.getElementById("category").value;
+let items=newsData.filter(n=>cat==="all"||n.category===cat);
+let box=document.getElementById("newsList");
+
+if(!items.length){
+box.innerHTML="आज की सत्यापित खबरें अभी उपलब्ध नहीं हैं। डेटा आने पर यहाँ दिखाई देंगी।";
+return;
+}
+
+box.innerHTML=items.map(n=>{
+let title=lang==="hi"?(n.title_hi||n.title_en):(n.title_en||n.title_hi);
+let summary=lang==="hi"?(n.summary_hi||n.summary_en):(n.summary_en||n.summary_hi);
+return `
+<div class="news">
+<span class="pill">${escapeHTML(n.category||"Current Affairs")}</span>
+<h3>${escapeHTML(title||"")}</h3>
+<p>${escapeHTML(summary||"")}</p>
+${n.source_url?`<a href="${safeLink(n.source_url)}" target="_blank" rel="noopener">मूल समाचार पढ़ें ↗</a>`:""}
+</div>`;
+}).join("");
+}
+
+function escapeHTML(value){
+return String(value||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function setPDF(id,pending,url,label){
+let a=document.getElementById(id);
+let p=document.getElementById(pending);
+if(url){
+a.href=safeLink(url);
+a.hidden=false;
+a.textContent=label;
+p.hidden=true;
+}else{
+a.hidden=true;
+p.hidden=false;
+}
+}
+
+async function updateWebsite(){
+try{
+let response=await fetch("./data/news.json?time="+Date.now());
+if(!response.ok)throw new Error("No news data");
+let data=await response.json();
+
+newsData=data.articles||[];
+setPDF("hindiPdf","hindiPending",data.hindi_pdf,"हिंदी PDF खोलें");
+setPDF("englishPdf","englishPending",data.english_pdf,"Open English PDF");
+
+if(data.archive&&data.archive.length){
+document.getElementById("archiveList").innerHTML=
+data.archive.map(a=>`
+<div class="news">
+<b>${escapeHTML(a.date)}</b><br>
+${a.hindi_pdf?`<a href="${safeLink(a.hindi_pdf)}">हिंदी PDF</a>`:""}
+${a.english_pdf?` | <a href="${safeLink(a.english_pdf)}">English PDF</a>`:""}
+</div>`).join("");
+}
+
+loadNews();
+}catch(error){
+document.getElementById("newsList").innerHTML=
+"Daily News डेटा अभी प्रकाशित नहीं हुआ है।";
+}
+}
+
+updateWebsite();
 </script>
-</body></html>
+</body>
+</html>
