@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-16",
+  "articles": [
+    {
+      "category": "Polity",
+      "title_hi": "भारतीय संविधान और शासन व्यवस्था",
+      "title_en": "Indian Constitution and Governance",
+      "summary_hi": "यह UPSC के लिए संविधान, संसद और शासन व्यवस्था का अध्ययन करने हेतु नमूना नोट है।",
+      "summary_en": "Sample study note on the Constitution, Parliament and governance for UPSC preparation.",
+      "exam": "Mains",
+      "source_url": "https://pib.gov.in/"
+    },
+    {
+      "category": "Environment",
+      "title_hi": "पर्यावरण और जलवायु परिवर्तन",
+      "title_en": "Environment and Climate Change",
+      "summary_hi": "जलवायु परिवर्तन, जैव विविधता और पर्यावरण संरक्षण UPSC के महत्वपूर्ण विषय हैं।",
+      "summary_en": "Climate change, biodiversity and environmental protection are important UPSC topics.",
+      "exam": "Prelims",
+      "source_url": "https://pib.gov.in/"
+    }
+  ],
+  "hindi_pdf": "",
+  "english_pdf": "",
+  "archive": []
+}
