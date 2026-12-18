@@ -1,227 +1,1365 @@
+```html
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#173b75">
-<title>Vikrant Study UPSC Daily News</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5fb;color:#17233b}
-header{background:linear-gradient(120deg,#102d5b,#2875d6);color:white;padding:24px 15px}
-.wrap{max-width:1000px;margin:auto}
-h1{font-size:27px;margin:0 0 8px}
-header p{margin:0}
-nav{display:flex;gap:8px;overflow:auto;margin-top:20px}
-nav button{padding:11px 15px;border:0;border-radius:9px;white-space:nowrap;background:#ffffff25;color:white;font-weight:bold}
-nav button:hover{background:white;color:#173b75}
-main{max-width:1000px;margin:auto;padding:18px 14px 40px}
-section{margin-bottom:24px}
-.card{background:white;padding:17px;border-radius:15px;margin-bottom:13px;box-shadow:0 3px 12px #18365d12}
-h2{font-size:21px;color:#173b75}
-h3{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-a{color:#1767c4;font-weight:bold;text-decoration:none}
-a:hover{text-decoration:underline}
-.btn{display:inline-block;background:#173b75;color:white;padding:11px 15px;border-radius:9px;margin-top:8px}
-.pill{display:inline-block;background:#e8f1ff;color:#174b91;padding:5px 10px;border-radius:20px;font-size:12px}
-.small{color:#65738a;font-size:13px}
-.news{border-top:1px solid #e4eaf3;padding:13px 0}
-.news:first-child{border-top:0}
-select{padding:10px;border:1px solid #ccd7e7;border-radius:8px;margin:5px}
-.notice{background:#fff5df;border:1px solid #f3d89b;padding:12px;border-radius:10px;font-size:13px}
-footer{background:#102d5b;color:white;padding:24px 15px;text-align:center}
-@media(max-width:620px){.grid{grid-template-columns:1fr}h1{font-size:23px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VP Test Online</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-size='26' font-weight='800'%3EVP%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            urdu: ['Noto Nastaliq Urdu', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #070b18;
+      --bg-secondary: #0d152a;
+      --accent-1: #8b5cf6;
+      --accent-2: #ec4899;
+      --accent-3: #06b6d4;
+      --card-bg: rgba(16, 23, 46, 0.78);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent-1) 24%, transparent), transparent 38%),
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent-3) 20%, transparent), transparent 36%),
+        radial-gradient(circle at 50% 92%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 42%),
+        linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 12px 35px rgba(2, 6, 23, 0.45);
+    }
+
+    .neon-border {
+      position: relative;
+      background: linear-gradient(160deg, rgba(16, 23, 44, 0.94), rgba(10, 15, 30, 0.94));
+      border: 1px solid transparent;
+      background-clip: padding-box;
+    }
+    .neon-border::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-3), var(--accent-2));
+      opacity: 0.75;
+    }
+
+    .gradient-btn {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      background-size: 200% auto;
+      transition: background-position 0.35s ease, transform 0.15s ease, box-shadow 0.25s ease;
+    }
+    .gradient-btn:hover {
+      background-position: right center;
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--accent-2) 45%, transparent);
+    }
+    .gradient-btn:active {
+      transform: scale(0.98);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      #app-shell, #welcome-gate, #welcome-banner, #sticky-cta, #toast-container, .no-print { display: none !important; }
+      #print-preview { display: block !important; color: #111827 !important; }
+    }
+    #print-preview { display: none; }
+  </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
 
-<header>
-<div class="wrap">
-<h1>📚 Vikrant Study UPSC Daily News</h1>
-<p id="subtitle">हिंदी और English में Daily Current Affairs और Newspaper Analysis</p>
-<nav>
-<button onclick="go('today')">आज की खबरें</button>
-<button onclick="go('pdf')">Daily PDF</button>
-<button onclick="go('sources')">Newspaper</button>
-<button onclick="go('archive')">Archive</button>
-</nav>
-</div>
-</header>
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
 
-<main>
+  <!-- Welcome / Student Name Gate -->
+  <div id="welcome-gate" class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#070b18]/92 backdrop-blur-xl">
+    <div class="w-full max-w-md glass-card neon-border rounded-3xl p-6 sm:p-8 animate-pop text-center">
+      <div class="flex justify-center mb-4">
+        <div id="gate-logo-box" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-violet-500/30 overflow-hidden">
+          <span class="text-2xl font-extrabold text-white tracking-tight">VP</span>
+        </div>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-violet-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">
+        VP Test Online
+      </h1>
+      <p id="gate-subtitle" class="mt-2 text-sm text-slate-300">
+        Enter your name to unlock tests, folders, and PDF exports.
+      </p>
+      <form id="welcome-form" class="mt-6 space-y-4">
+        <div class="text-left">
+          <label for="student-name-input" class="block text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1.5">
+            Student Name
+          </label>
+          <input id="student-name-input" type="text" maxlength="32" required placeholder="e.g. Rahul Kumar"
+            class="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 transition" />
+        </div>
+        <button type="submit" class="w-full gradient-btn rounded-xl py-3.5 font-bold text-white shadow-lg flex items-center justify-center gap-2">
+          <span>Enter App</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </form>
+      <div class="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400">
+        <span>🌐</span>
+        <select id="gate-lang-select" class="bg-slate-900/80 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-cyan-400">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="ur">اردو (Urdu)</option>
+        </select>
+      </div>
+    </div>
+  </div>
 
-<div class="notice">
-समाचारों के मूल लिंक और अपने शब्दों में UPSC नोट्स दिए जाएँगे।
-अखबारों के पूरे PDF केवल अधिकृत उपलब्धता या अनुमति होने पर लिंक होंगे।
-</div>
+  <!-- Welcome Celebration Banner -->
+  <div id="welcome-banner" class="hidden fixed inset-0 z-[88] flex items-center justify-center p-4 bg-[#070b18]/80 backdrop-blur-md">
+    <div class="glass-card neon-border rounded-3xl p-8 text-center animate-pop max-w-sm w-full">
+      <div class="text-5xl mb-3">🎉</div>
+      <h2 id="welcome-banner-title" class="text-2xl font-extrabold text-white">Welcome!</h2>
+      <p class="text-sm text-cyan-300 mt-1">All features & SSC CHSL 100 MCQ Test unlocked.</p>
+    </div>
+  </div>
 
-<section id="today">
-<h2>📰 आज की UPSC महत्वपूर्ण खबरें</h2>
-<select id="language" onchange="loadNews()">
-<option value="hi">हिंदी</option>
-<option value="en">English</option>
-</select>
-<select id="category" onchange="loadNews()">
-<option value="all">सभी विषय</option>
-<option value="Polity">Polity</option>
-<option value="Economy">Economy</option>
-<option value="Environment">Environment</option>
-<option value="International Relations">International Relations</option>
-<option value="Science">Science & Technology</option>
-<option value="Social Issues">Social Issues</option>
-</select>
-<div class="card" id="newsList">
-आज की खबरें डेटा अपडेट होने पर यहाँ दिखाई देंगी।
-</div>
-</section>
+  <!-- Main App Shell -->
+  <div id="app-shell" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-28">
+    <!-- Top Header -->
+    <header class="glass-card rounded-2xl p-3 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3 sticky top-2 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="switch-student-btn" title="Switch Student" class="relative shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center text-white font-extrabold text-lg shadow-lg overflow-hidden hover:scale-105 transition">
+          <img id="header-logo-img" class="hidden w-full h-full object-cover" alt="Logo" />
+          <span id="header-avatar-initial">S</span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="header-student-name" class="font-bold text-white text-base sm:text-lg truncate">Student</h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">VP Test Online</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-cyan-300 flex items-center gap-1 truncate">
+            <span>🔒</span> <span data-i18n="savedOnDevice">Saved safely on this device</span>
+          </p>
+        </div>
+      </div>
 
-<section id="pdf">
-<h2>📄 Daily UPSC Notes PDF</h2>
-<div class="grid">
-<div class="card">
-<h3>🇮🇳 हिंदी PDF</h3>
-<p>आज की खबरें, Prelims तथ्य, Mains विश्लेषण और महत्वपूर्ण प्रश्न।</p>
-<a class="btn" id="hindiPdf" href="#" hidden>हिंदी PDF खोलें</a>
-<p id="hindiPending" class="small">आज का PDF अभी उपलब्ध नहीं है।</p>
-</div>
-<div class="card">
-<h3>🌐 English PDF</h3>
-<p>Daily news, Prelims facts, Mains analysis and important questions.</p>
-<a class="btn" id="englishPdf" href="#" hidden>Open English PDF</a>
-<p id="englishPending" class="small">Today's PDF is not available yet.</p>
-</div>
-</div>
-</section>
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+        <select id="app-lang-select" aria-label="Language" class="bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs font-semibold rounded-xl px-2 py-2 focus:outline-none focus:border-cyan-400">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="ur">اردو</option>
+        </select>
 
-<section id="sources">
-<h2>🗞️ Newspaper Sources</h2>
-<div class="grid">
-<div class="card">
-<h3>English Newspapers</h3>
-<p><a href="https://www.thehindu.com/" target="_blank" rel="noopener">The Hindu ↗</a></p>
-<p><a href="https://indianexpress.com/" target="_blank" rel="noopener">The Indian Express ↗</a></p>
-</div>
-<div class="card">
-<h3>हिंदी समाचार पत्र</h3>
-<p><a href="https://www.jagran.com/" target="_blank" rel="noopener">दैनिक जागरण ↗</a></p>
-<p><a href="https://www.prabhatkhabar.com/" target="_blank" rel="noopener">प्रभात खबर ↗</a></p>
-<p><a href="https://www.jansatta.com/" target="_blank" rel="noopener">जनसत्ता ↗</a></p>
-</div>
-<div class="card">
-<h3>सरकारी स्रोत</h3>
-<p><a href="https://pib.gov.in/" target="_blank" rel="noopener">PIB ↗</a></p>
-<p><a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC ↗</a></p>
-</div>
-<div class="card">
-<h3>UPSC Current Affairs</h3>
-<p><a href="https://www.insightsonindia.com/current-affairs-upsc/" target="_blank" rel="noopener">Insights IAS ↗</a></p>
-<p><a href="https://www.nextias.com/ca/" target="_blank" rel="noopener">NEXT IAS ↗</a></p>
-</div>
-</div>
-</section>
+        <button id="open-theme-btn" title="Customize Theme" class="p-2.5 rounded-xl bg-slate-900/80 border border-fuchsia-500/40 text-fuchsia-300 hover:bg-fuchsia-500/20 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        </button>
 
-<section id="archive">
-<h2>🗂️ पुराने Daily Notes Archive</h2>
-<div class="card" id="archiveList">
-पुराने PDF उपलब्ध होने पर यहाँ तारीख के अनुसार दिखाई देंगे।
-</div>
-</section>
+        <button id="open-export-btn" title="Export MCQ Paper" class="p-2.5 rounded-xl bg-cyan-950/70 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/20 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 4h4"/></svg>
+        </button>
 
-</main>
+        <button id="open-admin-btn" title="Admin Panel" class="p-2.5 rounded-xl bg-slate-900/80 border border-violet-500/40 text-violet-300 hover:bg-violet-500/20 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </button>
 
-<footer>
-<h3>Vikrant Study UPSC Daily News</h3>
-<p>आपकी UPSC तैयारी, हमारी Daily Updates</p>
-<p class="small">सभी अखबारों के अधिकार उनके मूल प्रकाशकों के पास हैं।</p>
-</footer>
+        <div class="flex items-center gap-1.5 rounded-full border border-amber-400/70 bg-amber-500/10 px-3 py-1.5 text-amber-300 font-bold text-xs sm:text-sm">
+          <span>🪙</span>
+          <span id="header-pts">0 PTS</span>
+        </div>
+      </div>
+    </header>
 
-<script>
-let newsData=[];
+    <!-- VIEW 1: DASHBOARD -->
+    <main id="view-dashboard" class="space-y-4">
+      <!-- My Test History Bar -->
+      <button id="open-history-btn" class="w-full glass-card rounded-2xl px-4 py-3.5 flex items-center justify-between border border-slate-700/80 hover:border-cyan-400/60 transition group">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">📜</span>
+          <span class="font-semibold text-white text-sm sm:text-base" data-i18n="myTestHistory">My Test History</span>
+        </div>
+        <span class="text-xs sm:text-sm font-semibold text-cyan-300 group-hover:translate-x-0.5 transition" data-i18n="viewAll">View All →</span>
+      </button>
 
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
+      <!-- Stats Database Card -->
+      <section class="glass-card rounded-2xl p-4 sm:p-5 border border-cyan-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1">
+            <span>✨</span> <span data-i18n="freePlatform">100% FREE PLATFORM</span>
+          </span>
+          <div class="flex items-center gap-2 text-xs text-emerald-300">
+            <span>• No Data Loss Protected</span>
+            <button id="refresh-data-btn" title="Refresh" class="text-cyan-300 hover:rotate-180 transition duration-500">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+        </div>
+        <h2 class="text-base sm:text-lg font-bold text-white mb-4" data-i18n="availableTestsDb">Available Tests Database</h2>
 
-function safeLink(url){
-try{
-let u=new URL(url,location.href);
-return ["https:","http:"].includes(u.protocol)?u.href:"#";
-}catch(e){return "#";}
-}
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="rounded-xl bg-slate-900/70 border border-cyan-400/50 p-3 text-center">
+            <div id="stat-subjects" class="text-lg sm:text-2xl font-extrabold text-cyan-300">0</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase mt-0.5" data-i18n="subjects">Folders</div>
+          </div>
+          <div class="rounded-xl bg-emerald-950/40 border border-emerald-400/50 p-3 text-center">
+            <div id="stat-tests" class="text-lg sm:text-2xl font-extrabold text-emerald-400">FREE</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase mt-0.5" data-i18n="allTests">All Tests</div>
+          </div>
+          <div class="rounded-xl bg-fuchsia-950/40 border border-pink-400/50 p-3 text-center">
+            <div id="stat-solved" class="text-lg sm:text-2xl font-extrabold text-pink-400">0/0</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase mt-0.5" data-i18n="qsSolved">QS Solved</div>
+          </div>
+        </div>
+      </section>
 
-function loadNews(){
-let lang=document.getElementById("language").value;
-let cat=document.getElementById("category").value;
-let items=newsData.filter(n=>cat==="all"||n.category===cat);
-let box=document.getElementById("newsList");
+      <!-- Folders & Files Section -->
+      <section class="glass-card rounded-2xl p-4 sm:p-5 border border-violet-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span>📂</span> <span data-i18n="foldersAndFiles">Folders & Study Files</span>
+            </h2>
+            <p class="text-xs text-slate-400" data-i18n="clickFolderHint">Click a folder to filter files, or tap any test to launch immediately.</p>
+          </div>
+          <div class="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl p-1">
+            <button id="layout-oneline-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-violet-600 text-white" data-i18n="oneLine">One Line</button>
+            <button id="layout-multiline-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white" data-i18n="multiLine">Multi-Line</button>
+          </div>
+        </div>
 
-if(!items.length){
-box.innerHTML="आज की सत्यापित खबरें अभी उपलब्ध नहीं हैं। डेटा आने पर यहाँ दिखाई देंगी।";
-return;
-}
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-cyan-300" data-i18n="foldersLabel">Folders</span>
+          <button id="clear-folder-filter-btn" class="hidden text-xs text-pink-300 hover:underline">Show All Files</button>
+        </div>
+        <div id="folders-container" class="mb-5"></div>
 
-box.innerHTML=items.map(n=>{
-let title=lang==="hi"?(n.title_hi||n.title_en):(n.title_en||n.title_hi);
-let summary=lang==="hi"?(n.summary_hi||n.summary_en):(n.summary_en||n.summary_hi);
-return `
-<div class="news">
-<span class="pill">${escapeHTML(n.category||"Current Affairs")}</span>
-<h3>${escapeHTML(title||"")}</h3>
-<p>${escapeHTML(summary||"")}</p>
-${n.source_url?`<a href="${safeLink(n.source_url)}" target="_blank" rel="noopener">मूल समाचार पढ़ें ↗</a>`:""}
-</div>`;
-}).join("");
-}
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300" data-i18n="filesLabel">Files & Tests</span>
+          <span id="files-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0</span>
+        </div>
+        <div id="files-container"></div>
+      </section>
 
-function escapeHTML(value){
-return String(value||"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
+      <!-- Global Toppers -->
+      <section class="glass-card neon-border rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-2">
+            <span>🏆</span> <span data-i18n="globalToppers">GLOBAL TOPPERS</span>
+          </h2>
+          <span class="text-xs text-amber-300">• <span data-i18n="cachedInstant">Cached Instant</span></span>
+        </div>
+        <div id="toppers-list" class="space-y-2.5"></div>
+      </section>
 
-function setPDF(id,pending,url,label){
-let a=document.getElementById(id);
-let p=document.getElementById(pending);
-if(url){
-a.href=safeLink(url);
-a.hidden=false;
-a.textContent=label;
-p.hidden=true;
-}else{
-a.hidden=true;
-p.hidden=false;
-}
-}
+      <footer class="text-center text-xs text-slate-400 pt-2 pb-4">
+        <span class="font-semibold text-slate-300">VP Test Online</span> • Colorful Dark Learning Platform
+      </footer>
+    </main>
 
-async function updateWebsite(){
-try{
-let response=await fetch("./data/news.json?time="+Date.now());
-if(!response.ok)throw new Error("No news data");
-let data=await response.json();
+    <!-- VIEW 2: TEST HISTORY -->
+    <section id="view-history" class="hidden space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <button data-back="dashboard" class="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-white hover:border-cyan-400 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span class="text-sm font-semibold" data-i18n="back">Back</span>
+        </button>
+        <h2 class="text-lg font-bold text-white" data-i18n="myTestHistory">My Test History</h2>
+        <div class="w-10"></div>
+      </div>
+      <div id="history-list" class="space-y-3"></div>
+    </section>
 
-newsData=data.articles||[];
-setPDF("hindiPdf","hindiPending",data.hindi_pdf,"हिंदी PDF खोलें");
-setPDF("englishPdf","englishPending",data.english_pdf,"Open English PDF");
+    <!-- VIEW 3: EXPORT MCQ PAPER -->
+    <section id="view-export" class="hidden space-y-4 animate-pop pb-8">
+      <div class="flex items-center justify-between">
+        <button data-back="dashboard" class="p-2.5 rounded-xl glass-card text-white hover:border-cyan-400 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="text-center">
+          <h2 class="text-base sm:text-lg font-bold text-white">📄 Export MCQ Paper</h2>
+          <p class="text-[11px] text-cyan-300">VP Test Online • A4 Printable PDF</p>
+        </div>
+        <span id="export-ready-pill" class="px-3 py-1 rounded-full bg-slate-900 border border-violet-400/50 text-xs font-bold text-violet-300">25 MCQs</span>
+      </div>
 
-if(data.archive&&data.archive.length){
-document.getElementById("archiveList").innerHTML=
-data.archive.map(a=>`
-<div class="news">
-<b>${escapeHTML(a.date)}</b><br>
-${a.hindi_pdf?`<a href="${safeLink(a.hindi_pdf)}">हिंदी PDF</a>`:""}
-${a.english_pdf?` | <a href="${safeLink(a.english_pdf)}">English PDF</a>`:""}
-</div>`).join("");
-}
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <label class="block text-xs font-semibold text-cyan-300 uppercase">Select Source Quiz File</label>
+        <select id="export-source-select" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm text-white"></select>
+        <label class="block text-xs font-semibold text-slate-400">Header Subtitle</label>
+        <input id="export-subtitle" type="text" value="SSC CHSL Tier-I Mock Paper" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm text-white" />
+      </div>
 
-loadNews();
-}catch(error){
-document.getElementById("newsList").innerHTML=
-"Daily News डेटा अभी प्रकाशित नहीं हुआ है।";
-}
-}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <h3 class="font-bold text-sm text-white">Answer Key Position</h3>
+          <button type="button" data-ans-style="table" class="ans-style-btn w-full text-left p-3 rounded-xl border border-cyan-400 bg-cyan-950/25 text-xs font-semibold text-white">📊 At End (Answer Key Table)</button>
+          <button type="button" data-ans-style="below" class="ans-style-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-900/60 text-xs font-semibold text-slate-200">💡 Below Each MCQ (Teaching Style)</button>
+        </div>
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <h3 class="font-bold text-sm text-white">Page Column Format</h3>
+          <button type="button" data-page-fmt="one" class="page-fmt-btn w-full text-left p-3 rounded-xl border border-cyan-400 bg-cyan-950/25 text-xs font-semibold text-white">📄 One Way (Single Column)</button>
+          <button type="button" data-page-fmt="two" class="page-fmt-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-900/60 text-xs font-semibold text-slate-200">📰 Two Way (2 Side-by-Side Columns)</button>
+        </div>
+      </div>
 
-updateWebsite();
-</script>
+      <div class="glass-card rounded-2xl p-4 space-y-2">
+        <label class="block text-xs font-semibold text-slate-300">Number of MCQs to Export</label>
+        <input id="export-count-input" type="number" min="1" max="100" value="25" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white font-semibold" />
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-cyan-400/40">
+        <div>
+          <div id="export-summary-title" class="font-bold text-white text-sm">25 MCQs Ready</div>
+          <div id="export-summary-sub" class="text-xs text-slate-400">One Way • Answer Table</div>
+        </div>
+        <button id="submit-export-btn" class="gradient-btn px-5 py-2.5 rounded-xl font-bold text-sm text-white shadow-lg">📄 Print / Save PDF</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FULL INTERACTIVE QUIZ PLAYER (WITH PALETTE, TIMER, SKIP, BACK, NEXT) -->
+    <section id="view-quiz" class="hidden space-y-4 animate-pop">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button id="quit-quiz-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-sm font-semibold text-white hover:border-rose-400">
+          <span>←</span> <span>Exit Test</span>
+        </button>
+        <div id="quiz-title-banner" class="font-bold text-sm sm:text-base text-cyan-300 truncate max-w-[220px] sm:max-w-md">Mock Test</div>
+        <div class="flex items-center gap-2">
+          <span id="quiz-progress-badge" class="px-3 py-1 rounded-full bg-violet-500/20 border border-violet-400/40 text-violet-200 text-xs font-bold">1 / 100</span>
+          <span id="quiz-timer-badge" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold tabular-nums">60:00</span>
+        </div>
+      </div>
+
+      <div id="tab-warning" class="hidden px-4 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 text-xs font-semibold">
+        ⚠️ टेस्ट के दौरान दूसरी टैब/ऐप पर जाने का प्रयास हुआ।
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-4">
+        <!-- Main Question Panel -->
+        <div class="glass-card neon-border rounded-2xl p-4 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="quiz-subject-tag" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300">Section</span>
+            <span id="quiz-q-counter" class="text-xs text-slate-400">प्रश्न 1 / 100</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-5">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-pink-500 transition-all duration-200" style="width:1%"></div>
+          </div>
+
+          <h3 id="quiz-question-text" class="text-base sm:text-xl font-bold text-white mb-5 leading-relaxed">Question loads here...</h3>
+          <div id="quiz-options-list" class="space-y-2.5"></div>
+
+          <div class="mt-6 flex flex-wrap gap-2 justify-between items-center">
+            <div class="flex gap-2">
+              <button id="quiz-back-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-semibold text-white disabled:opacity-40">← पिछला</button>
+              <button id="quiz-skip-btn" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-sm font-semibold text-amber-200">छोड़ें / Skip</button>
+            </div>
+            <div class="flex gap-2">
+              <button id="quiz-next-btn" class="px-4 py-2.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/60 text-sm font-bold text-cyan-200 disabled:opacity-40">अगला →</button>
+              <button id="quiz-submit-btn" class="gradient-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white">जमा करें</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <aside class="glass-card rounded-2xl p-4 h-fit">
+          <h4 class="font-bold text-sm text-white mb-2">प्रश्न सूची (Palette)</h4>
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-300 mb-3">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></i>उत्तर दिया</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></i>वर्तमान</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></i>छोड़ा</span>
+          </div>
+          <div id="quiz-palette" class="grid grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sticky Bottom START TEST Button -->
+  <div id="sticky-cta" class="hidden fixed bottom-0 inset-x-0 z-30 p-3 bg-gradient-to-t from-[#070b18] via-[#070b18]/90 to-transparent">
+    <div class="max-w-6xl mx-auto">
+      <button id="start-test-btn" class="w-full gradient-btn py-3.5 sm:py-4 rounded-2xl font-extrabold text-white text-base tracking-wide shadow-2xl flex items-center justify-center gap-2">
+        <span>▶</span> <span data-i18n="startTest">START SSC CHSL 100 MCQ TEST</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: QUIZ RESULT -->
+  <div id="result-modal" class="hidden fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-md glass-card neon-border rounded-3xl p-6 text-center animate-pop">
+      <div class="text-5xl mb-2">🏁</div>
+      <h3 class="text-2xl font-extrabold text-white">टेस्ट पूरा हुआ!</h3>
+      <div id="result-score-big" class="text-4xl font-extrabold text-emerald-400 my-3">0 / 100</div>
+      <p id="result-summary-text" class="text-sm text-slate-300 mb-5"></p>
+      <div class="flex gap-2 justify-center">
+        <button id="result-history-btn" class="gradient-btn px-5 py-2.5 rounded-xl font-bold text-white text-sm">View History</button>
+        <button id="result-home-btn" class="px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 font-semibold text-white text-sm">Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THEME CUSTOMIZER -->
+  <div id="theme-modal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md glass-card neon-border rounded-3xl p-5 sm:p-6 animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">🎨 Main Theme Customizer</h3>
+        <button data-close="theme-modal" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5" id="theme-options-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN PASSWORD -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-sm glass-card neon-border rounded-3xl p-6 animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-bold text-white">🔐 Admin Login</h3>
+        <button data-close="admin-login-modal" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">Default password: <code class="text-cyan-300 font-bold">admin123</code></p>
+      <form id="admin-login-form" class="space-y-3">
+        <input id="admin-pass-input" type="password" placeholder="Enter Admin Password" required class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 text-white focus:outline-none focus:border-violet-400" />
+        <button type="submit" class="w-full gradient-btn py-2.5 rounded-xl font-bold text-white">Unlock Admin Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN PANEL (FULL CRUD + JSON BACKUP/RESTORE) -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-[86] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto glass-card neon-border rounded-3xl p-5 sm:p-6 animate-pop">
+      <div class="flex items-center justify-between mb-4 sticky top-0 bg-[#0f162d]/95 py-2 z-10 border-b border-slate-700/60">
+        <h3 class="text-lg font-bold text-white">🛠️ Admin Panel (No Data Loss)</h3>
+        <button data-close="admin-panel-modal" class="text-slate-300 hover:text-white text-2xl font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Backup / Restore JSON -->
+        <div class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/40 space-y-2.5">
+          <h4 class="font-bold text-sm text-emerald-300">💾 No Data Loss Backup & Restore (JSON)</h4>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-json-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">⬇ Export All Data (JSON)</button>
+            <label class="cursor-pointer px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">
+              ⬆ Import / Restore Backup (JSON)
+              <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Upload Web Icon / Logo -->
+        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700/70">
+          <h4 class="font-bold text-sm text-cyan-300 mb-2">Web Icon / Logo Photo Upload</h4>
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="logo-upload-input" type="file" accept="image/*" class="text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-violet-600 file:text-white file:font-semibold cursor-pointer" />
+            <button id="remove-logo-btn" class="px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-semibold">Reset Logo</button>
+          </div>
+        </div>
+
+        <!-- Add / Edit Folder -->
+        <form id="admin-folder-form" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700/70 space-y-3">
+          <h4 id="admin-folder-form-title" class="font-bold text-sm text-emerald-300">Add New Folder</h4>
+          <input id="edit-folder-id" type="hidden" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="new-folder-name" type="text" required placeholder="Folder Name (e.g. SSC CGL)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white" />
+            <input id="new-folder-category" type="text" placeholder="Category (e.g. Exam Prep)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white" />
+            <select id="new-folder-color" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white">
+              <option value="cyan">Cyan Glow</option>
+              <option value="violet">Violet Glow</option>
+              <option value="emerald">Emerald Glow</option>
+              <option value="pink">Pink Glow</option>
+              <option value="amber">Amber Glow</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" id="admin-folder-submit-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Save Folder</button>
+            <button type="button" id="admin-folder-cancel-btn" class="hidden px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-semibold">Cancel Edit</button>
+          </div>
+        </form>
+
+        <!-- Add / Edit File or Link -->
+        <form id="admin-file-form" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700/70 space-y-3">
+          <h4 id="admin-file-form-title" class="font-bold text-sm text-pink-300">Add New File / Direct Link</h4>
+          <input id="edit-file-id" type="hidden" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="new-file-title" type="text" required placeholder="File / Test Title" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white" />
+            <input id="new-file-url" type="url" placeholder="https://example.com/notes.pdf (Optional for Quiz)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white" />
+            <select id="new-file-folder" required class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white"></select>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" id="admin-file-submit-btn" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold">+ Save File</button>
+            <button type="button" id="admin-file-cancel-btn" class="hidden px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-semibold">Cancel Edit</button>
+          </div>
+        </form>
+
+        <!-- Manage Folders -->
+        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700/70">
+          <h4 class="font-bold text-sm text-white mb-2">Manage Folders (Edit / Remove)</h4>
+          <div id="admin-folders-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Manage Files -->
+        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700/70">
+          <h4 class="font-bold text-sm text-white mb-2">Manage Files & Tests (Edit / Remove)</h4>
+          <div id="admin-files-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+        </div>
+
+        <!-- Security -->
+        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700/70 space-y-3">
+          <h4 class="font-bold text-sm text-amber-300">Admin Password</h4>
+          <form id="admin-change-pass-form" class="flex flex-wrap gap-2">
+            <input id="new-admin-pass" type="text" required minlength="4" placeholder="New password (min 4 chars)" class="flex-1 min-w-[160px] rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Export Area -->
+  <div id="print-preview" class="p-8 max-w-4xl mx-auto"></div>
+
+  <script>
+    const STORAGE_KEY = 'vp_test_online_state_v2';
+
+    /* Complete 100-Question SSC CHSL Tier-I Hindi Mock Test */
+    const SSC_CHSL_100_MCQS = [
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the synonym of 'Abundant'.","o":["Scarce","Plentiful","Tiny","Empty"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the antonym of 'Diligent'.","o":["Hardworking","Careful","Lazy","Active"],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the correctly spelt word.","o":["Accomodation","Accommodation","Acommodation","Accommadation"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the correct meaning of the idiom 'Break the ice'.","o":["Start a conversation","Break something","Become angry","Stop working"],"a":0},
+      {"s":"अंग्रेज़ी भाषा","q":"Fill in the blank: She _____ to the library every Sunday.","o":["go","goes","going","gone"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the antonym of 'Ancient'.","o":["Old","Historic","Modern","Antique"],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the synonym of 'Rapid'.","o":["Slow","Quick","Weak","Late"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Identify the grammatically correct sentence.","o":["He do not know me.","He does not knows me.","He does not know me.","He don't knows me."],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Fill in the blank: I have been waiting _____ two hours.","o":["since","for","from","by"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the correct passive voice: 'The chef prepared the meal.'","o":["The meal prepared the chef.","The meal was prepared by the chef.","The meal is preparing by the chef.","The chef was prepared by the meal."],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the one-word substitution: A person who writes poems.","o":["Novelist","Poet","Editor","Painter"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the correct article: He is _____ honest man.","o":["a","an","the","no article"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the antonym of 'Expand'.","o":["Enlarge","Extend","Contract","Increase"],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the synonym of 'Brief'.","o":["Short","Long","Wide","Heavy"],"a":0},
+      {"s":"अंग्रेज़ी भाषा","q":"Fill in the blank: Neither Rina nor her friends _____ present.","o":["was","is","were","has"],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the correctly spelt word.","o":["Separate","Seperate","Seperete","Sepparate"],"a":0},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the meaning of 'Once in a blue moon'.","o":["Very often","Very rarely","Every day","At night"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the correct preposition: The book is _____ the table.","o":["in","at","on","by"],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Change into indirect speech: He said, 'I am tired.'","o":["He said that I am tired.","He said that he was tired.","He says he tired.","He told that he is tired."],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the antonym of 'Generous'.","o":["Kind","Helpful","Stingy","Noble"],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the synonym of 'Courage'.","o":["Fear","Bravery","Doubt","Anger"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Fill in the blank: If I _____ rich, I would travel the world.","o":["am","was","were","be"],"a":2},
+      {"s":"अंग्रेज़ी भाषा","q":"Identify the error: 'She do her homework every evening.'","o":["She","do","her homework","every evening"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the plural of 'Criterion'.","o":["Criterions","Criteria","Criteriones","Criterias"],"a":1},
+      {"s":"अंग्रेज़ी भाषा","q":"Choose the correct meaning of 'Hit the nail on the head'.","o":["Make a mistake","Say exactly the right thing","Work slowly","Avoid a problem"],"a":1},
+      {"s":"रीजनिंग","q":"श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?","o":["36","40","42","44"],"a":2},
+      {"s":"रीजनिंग","q":"अलग शब्द चुनें।","o":["सेब","आम","गाजर","केला"],"a":2},
+      {"s":"रीजनिंग","q":"यदि CAT = DBU, तो DOG = ?","o":["EPH","FQI","CNG","EOG"],"a":0},
+      {"s":"रीजनिंग","q":"एक व्यक्ति पूर्व की ओर 4 किमी और फिर उत्तर की ओर 3 किमी चलता है। प्रारंभिक बिंदु से वह किस दिशा में है?","o":["उत्तर-पश्चिम","उत्तर-पूर्व","दक्षिण-पूर्व","दक्षिण-पश्चिम"],"a":1},
+      {"s":"रीजनिंग","q":"पुस्तक : पढ़ना :: भोजन : ?","o":["लिखना","खाना","चलना","देखना"],"a":1},
+      {"s":"रीजनिंग","q":"श्रृंखला पूरी करें: A, C, F, J, O, ?","o":["T","U","V","W"],"a":1},
+      {"s":"रीजनिंग","q":"यदि आज सोमवार है, तो 45 दिन बाद कौन-सा दिन होगा?","o":["मंगलवार","बुधवार","गुरुवार","शुक्रवार"],"a":2},
+      {"s":"रीजनिंग","q":"राहुल की माँ की बहन, राहुल की क्या होगी?","o":["मौसी","दादी","बहन","भाभी"],"a":0},
+      {"s":"रीजनिंग","q":"संख्या जोड़ी में संबंध पहचानें: 4 : 16 :: 7 : ?","o":["21","28","49","56"],"a":2},
+      {"s":"रीजनिंग","q":"अलग संख्या चुनें।","o":["9","16","25","30"],"a":3},
+      {"s":"रीजनिंग","q":"यदि SOUTH को TPVUI लिखा जाए, तो NORTH को कैसे लिखेंगे?","o":["OPSUI","OPSTI","MPSUI","OPRUI"],"a":0},
+      {"s":"रीजनिंग","q":"एक पंक्ति में मोहन बाएँ से 12वाँ और दाएँ से 9वाँ है। कुल कितने व्यक्ति हैं?","o":["19","20","21","22"],"a":1},
+      {"s":"रीजनिंग","q":"घड़ी में 3 बजे घंटे और मिनट की सुई के बीच कोण कितना होता है?","o":["60°","90°","120°","180°"],"a":1},
+      {"s":"रीजनिंग","q":"कल से एक दिन पहले शुक्रवार था। आज कौन-सा दिन है?","o":["शनिवार","रविवार","सोमवार","मंगलवार"],"a":1},
+      {"s":"रीजनिंग","q":"यदि 1 जनवरी को बुधवार है, तो गैर-लीप वर्ष में 1 फरवरी को कौन-सा दिन होगा?","o":["शुक्रवार","शनिवार","रविवार","सोमवार"],"a":1},
+      {"s":"रीजनिंग","q":"अक्षरों के क्रम में अगला अक्षर चुनें: B, E, H, K, ?","o":["L","M","N","O"],"a":2},
+      {"s":"रीजनिंग","q":"कथन: सभी गुलाब फूल हैं। कुछ फूल लाल हैं। निश्चित निष्कर्ष कौन-सा है?","o":["सभी गुलाब लाल हैं","कुछ लाल वस्तुएँ फूल हैं","कोई गुलाब फूल नहीं","सभी फूल गुलाब हैं"],"a":1},
+      {"s":"रीजनिंग","q":"यदि A=1, B=2 ... तो BAD का मान क्या होगा?","o":["6","7","8","9"],"a":1},
+      {"s":"रीजनिंग","q":"एक घन की कितनी सतहें होती हैं?","o":["4","5","6","8"],"a":2},
+      {"s":"रीजनिंग","q":"दर्पण में 2:30 का समय कैसा दिखाई देगा? (12 घंटे की घड़ी)","o":["9:30","8:30","10:30","7:30"],"a":0},
+      {"s":"रीजनिंग","q":"श्रृंखला पूरी करें: 5, 10, 20, 40, ?","o":["60","70","80","90"],"a":2},
+      {"s":"रीजनिंग","q":"अलग चुनें।","o":["वर्ग","त्रिभुज","वृत्त","घन"],"a":3},
+      {"s":"रीजनिंग","q":"P, Q का भाई है और Q, R की बहन है। P का R से क्या संबंध है?","o":["भाई","बहन","पिता","माता"],"a":0},
+      {"s":"रीजनिंग","q":"यदि किसी कूट में DELHI को EFMIJ लिखा जाए, तो PATNA को क्या लिखेंगे?","o":["QBUOB","QATOB","PBUOB","QBVOB"],"a":0},
+      {"s":"रीजनिंग","q":"एक व्यक्ति दक्षिण की ओर मुख करके खड़ा है। वह बाएँ मुड़ता है। अब उसका मुख किस दिशा में है?","o":["पूर्व","पश्चिम","उत्तर","दक्षिण"],"a":0},
+      {"s":"गणित","q":"240 का 15% कितना है?","o":["24","30","36","40"],"a":2},
+      {"s":"गणित","q":"यदि 4x + 7 = 31, तो x = ?","o":["5","6","7","8"],"a":1},
+      {"s":"गणित","q":"800 रुपये की वस्तु 920 रुपये में बेची गई। लाभ प्रतिशत कितना है?","o":["10%","12%","15%","20%"],"a":2},
+      {"s":"गणित","q":"12 और 18 का लघुत्तम समापवर्त्य (LCM) क्या है?","o":["24","30","36","72"],"a":2},
+      {"s":"गणित","q":"एक ट्रेन 60 किमी/घंटा की गति से 2.5 घंटे चलती है। दूरी कितनी है?","o":["120 किमी","140 किमी","150 किमी","160 किमी"],"a":2},
+      {"s":"गणित","q":"किसी संख्या का 3/5 भाग 45 है। संख्या क्या है?","o":["60","75","80","90"],"a":1},
+      {"s":"गणित","q":"एक वर्ग की भुजा 9 सेमी है। उसका क्षेत्रफल कितना है?","o":["18","36","72","81 वर्ग सेमी"],"a":3},
+      {"s":"गणित","q":"₹2,000 पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?","o":["₹100","₹150","₹200","₹250"],"a":2},
+      {"s":"गणित","q":"औसत निकालें: 10, 20, 30, 40, 50","o":["25","30","35","40"],"a":1},
+      {"s":"गणित","q":"यदि अनुपात 3:5 है और कुल 64 है, तो छोटा भाग कितना है?","o":["20","24","30","40"],"a":1},
+      {"s":"गणित","q":"25 × 16 का मान क्या है?","o":["300","350","400","450"],"a":2},
+      {"s":"गणित","q":"एक वस्तु पर 20% छूट के बाद मूल्य ₹800 है। अंकित मूल्य क्या था?","o":["₹900","₹960","₹1,000","₹1,200"],"a":2},
+      {"s":"गणित","q":"√144 का मान क्या है?","o":["10","11","12","14"],"a":2},
+      {"s":"गणित","q":"एक आयत की लंबाई 12 सेमी और चौड़ाई 5 सेमी है। परिमाप कितना है?","o":["17 सेमी","34 सेमी","60 सेमी","30 सेमी"],"a":1},
+      {"s":"गणित","q":"दो संख्याओं का योग 48 और अंतर 12 है। बड़ी संख्या क्या है?","o":["18","24","30","36"],"a":2},
+      {"s":"गणित","q":"एक काम A अकेले 10 दिन में करता है। उसकी एक दिन की कार्यक्षमता क्या है?","o":["1/5","1/10","1/15","1/20"],"a":1},
+      {"s":"गणित","q":"0.75 को भिन्न में लिखें।","o":["1/2","2/3","3/4","4/5"],"a":2},
+      {"s":"गणित","q":"7² + 6² का मान क्या है?","o":["75","80","85","90"],"a":2},
+      {"s":"गणित","q":"यदि किसी वृत्त की त्रिज्या 7 सेमी है, तो परिधि (π=22/7) कितनी होगी?","o":["22 सेमी","44 सेमी","49 सेमी","154 सेमी"],"a":1},
+      {"s":"गणित","q":"एक संख्या में 20% वृद्धि करने पर 120 प्राप्त होता है। मूल संख्या क्या है?","o":["90","96","100","110"],"a":2},
+      {"s":"गणित","q":"15 मजदूर किसी काम को 8 दिन में करते हैं। समान दर पर 10 मजदूर कितने दिन लेंगे?","o":["10","12","14","16"],"a":1},
+      {"s":"गणित","q":"5,000 रुपये का 8% कितना है?","o":["300","350","400","450"],"a":2},
+      {"s":"गणित","q":"यदि 2x = 3y और y = 8, तो x = ?","o":["8","10","12","16"],"a":2},
+      {"s":"गणित","q":"एक पासे को फेंकने पर सम संख्या आने की प्रायिकता क्या है?","o":["1/6","1/3","1/2","2/3"],"a":2},
+      {"s":"गणित","q":"किसी वस्तु का क्रय मूल्य ₹500 और हानि 10% है। विक्रय मूल्य क्या होगा?","o":["₹400","₹425","₹450","₹475"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"भारत का संविधान कब लागू हुआ?","o":["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"भारत की राजधानी कौन-सी है?","o":["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?","o":["पृथ्वी","शनि","बृहस्पति","मंगल"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"'जय जवान, जय किसान' का नारा किसने दिया?","o":["जवाहरलाल नेहरू","लाल बहादुर शास्त्री","सरदार पटेल","महात्मा गांधी"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"भारत का राष्ट्रीय पशु कौन है?","o":["सिंह","हाथी","बाघ","तेंदुआ"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"मानव शरीर में रक्त को छानने का मुख्य कार्य कौन-सा अंग करता है?","o":["हृदय","गुर्दे","फेफड़े","आमाशय"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"पौधों में प्रकाश संश्लेषण मुख्यतः किसमें होता है?","o":["जड़","तना","पत्ती","फूल"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"भारत की सबसे लंबी नदी (भारत के भीतर प्रवाह के आधार पर सामान्य GK संदर्भ) कौन-सी मानी जाती है?","o":["यमुना","गंगा","गोदावरी","नर्मदा"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"'लौह पुरुष' के नाम से कौन प्रसिद्ध हैं?","o":["भगत सिंह","सुभाष चंद्र बोस","सरदार वल्लभभाई पटेल","बाल गंगाधर तिलक"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"विटामिन C का अच्छा स्रोत कौन-सा है?","o":["नींबू","चावल","घी","दूध"],"a":0},
+      {"s":"सामान्य जागरूकता","q":"भारत में हरित क्रांति मुख्यतः किससे संबंधित है?","o":["दूध उत्पादन","खाद्यान्न उत्पादन","मत्स्य पालन","वन संरक्षण"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"लोकसभा का सामान्य कार्यकाल कितने वर्ष का होता है?","o":["4","5","6","7"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"कंप्यूटर का मस्तिष्क किसे कहा जाता है?","o":["RAM","CPU","Monitor","Keyboard"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"पानी का रासायनिक सूत्र क्या है?","o":["CO2","O2","H2O","NaCl"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"भारत का राष्ट्रीय गान किसने लिखा?","o":["बंकिमचंद्र चट्टोपाध्याय","रवीन्द्रनाथ टैगोर","मुंशी प्रेमचंद","सरोजिनी नायडू"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"पृथ्वी का प्राकृतिक उपग्रह कौन है?","o":["मंगल","चंद्रमा","शुक्र","सूर्य"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"भारतीय रिज़र्व बैंक की स्थापना किस वर्ष हुई?","o":["1935","1947","1950","1955"],"a":0},
+      {"s":"सामान्य जागरूकता","q":"'गीतांजलि' के लेखक कौन हैं?","o":["प्रेमचंद","रवीन्द्रनाथ टैगोर","महादेवी वर्मा","हरिवंश राय बच्चन"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"ओलंपिक खेल सामान्यतः कितने वर्ष के अंतराल पर आयोजित होते हैं?","o":["2","3","4","5"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"भारत का राष्ट्रीय जलीय जीव कौन है?","o":["मगरमच्छ","गंगा डॉल्फिन","कछुआ","नीली व्हेल"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"किस गैस को सामान्यतः हँसाने वाली गैस कहा जाता है?","o":["ऑक्सीजन","नाइट्रोजन","नाइट्रस ऑक्साइड","हाइड्रोजन"],"a":2},
+      {"s":"सामान्य जागरूकता","q":"भारतीय संसद के कितने सदन हैं?","o":["एक","दो","तीन","चार"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"काजीरंगा राष्ट्रीय उद्यान किस राज्य में है?","o":["असम","बिहार","गुजरात","राजस्थान"],"a":0},
+      {"s":"सामान्य जागरूकता","q":"विश्व पर्यावरण दिवस कब मनाया जाता है?","o":["22 अप्रैल","5 जून","16 सितंबर","10 दिसंबर"],"a":1},
+      {"s":"सामान्य जागरूकता","q":"भारत छोड़ो आंदोलन किस वर्ष शुरू हुआ?","o":["1930","1942","1946","1947"],"a":1}
+    ];
+
+    const THEMES = {
+      neon: { name: 'Neon Cyan-Purple', bg1: '#070b18', bg2: '#0d152a', a1: '#8b5cf6', a2: '#ec4899', a3: '#06b6d4' },
+      amoled: { name: 'Dark AMOLED', bg1: '#000000', bg2: '#09090b', a1: '#38bdf8', a2: '#a855f7', a3: '#22d3ee' },
+      emerald: { name: 'Emerald Matrix', bg1: '#061411', bg2: '#0a1f1c', a1: '#10b981', a2: '#06b6d4', a3: '#84cc16' },
+      sunset: { name: 'Sunset Gradient', bg1: '#140c1f', bg2: '#1f1024', a1: '#f97316', a2: '#ec4899', a3: '#eab308' }
+    };
+
+    const I18N = {
+      en: {
+        savedOnDevice: 'Saved safely on this device', myTestHistory: 'My Test History', viewAll: 'View All →',
+        freePlatform: '100% FREE PLATFORM', availableTestsDb: 'Available Tests Database', subjects: 'Folders',
+        allTests: 'All Tests', qsSolved: 'QS Solved', foldersAndFiles: 'Folders & Study Files',
+        clickFolderHint: 'Click a folder to filter files, or tap any test to launch immediately.',
+        oneLine: 'One Line', multiLine: 'Multi-Line', foldersLabel: 'Folders', filesLabel: 'Files & Tests',
+        globalToppers: 'GLOBAL TOPPERS', cachedInstant: 'Cached Instant', startTest: 'START SSC CHSL 100 MCQ TEST',
+        back: 'Back', noHistory: 'You have not completed any tests yet.'
+      },
+      hi: {
+        savedOnDevice: 'इस डिवाइस पर सुरक्षित', myTestHistory: 'मेरा टेस्ट इतिहास', viewAll: 'सभी देखें →',
+        freePlatform: '100% मुफ्त प्लेटफॉर्म', availableTestsDb: 'उपलब्ध टेस्ट डेटाबेस', subjects: 'फ़ोल्डर',
+        allTests: 'सभी टेस्ट', qsSolved: 'हल किए गए प्रश्न', foldersAndFiles: 'फ़ोल्डर और स्टडी फ़ाइलें',
+        clickFolderHint: 'फ़ाइलों को फ़िल्टर करने के लिए फ़ोल्डर पर क्लिक करें।',
+        oneLine: 'एक लाइन', multiLine: 'मल्टी-लाइन', foldersLabel: 'फ़ोल्डर', filesLabel: 'फ़ाइलें और टेस्ट',
+        globalToppers: 'ग्लोबल टॉपर्स', cachedInstant: 'तुरंत लोड', startTest: 'SSC CHSL 100 MCQ टेस्ट शुरू करें',
+        back: 'वापस', noHistory: 'आपने अभी तक कोई टेस्ट पूरा नहीं किया है।'
+      },
+      hinglish: {
+        savedOnDevice: 'Is device par safe hai', myTestHistory: 'Mera Test History', viewAll: 'Sab Dekhein →',
+        freePlatform: '100% FREE PLATFORM', availableTestsDb: 'Available Tests Database', subjects: 'Folders',
+        allTests: 'Sabhi Tests', qsSolved: 'QS Solved', foldersAndFiles: 'Folders & Study Files',
+        clickFolderHint: 'Folder par click karke files filter karein.',
+        oneLine: 'One Line', multiLine: 'Multi-Line', foldersLabel: 'Folders', filesLabel: 'Files & Tests',
+        globalToppers: 'GLOBAL TOPPERS', cachedInstant: 'Instant Cache', startTest: 'START SSC CHSL 100 MCQ TEST',
+        back: 'Wapas', noHistory: 'Aapne abhi tak koi test complete nahi kiya hai.'
+      },
+      ur: {
+        savedOnDevice: 'اس ڈیوائس پر محفوظ', myTestHistory: 'میری ٹیسٹ ہسٹری', viewAll: 'سب دیکھیں ←',
+        freePlatform: '100% مفت پلیٹ فارم', availableTestsDb: 'دستیاب ٹیسٹ ڈیٹابیس', subjects: 'فولڈرز',
+        allTests: 'تمام ٹیسٹ', qsSolved: 'حل شدہ سوالات', foldersAndFiles: 'فولڈرز اور اسٹڈی فائلیں',
+        clickFolderHint: 'فائلوں کو فلٹر کرنے کے لیے فولڈر پر کلک کریں۔',
+        oneLine: 'ایک لائن', multiLine: 'ملٹی لائن', foldersLabel: 'فولڈرز', filesLabel: 'فائلیں اور ٹیسٹ',
+        globalToppers: 'گلوبل ٹاپرز', cachedInstant: 'فوری کیش', startTest: 'SSC CHSL 100 MCQ ٹیسٹ شروع کریں',
+        back: 'واپس', noHistory: 'آپ نے ابھی تک کوئی ٹیسٹ مکمل نہیں کیا ہے۔'
+      }
+    };
+
+    const defaultState = {
+      studentName: '',
+      pts: 0,
+      solvedQs: 0,
+      totalQs: 0,
+      lang: 'en',
+      theme: 'neon',
+      layout: 'oneline',
+      logoDataUrl: '',
+      adminPassword: 'admin123',
+      selectedFolderId: null,
+      folders: [
+        { id: 'f_ssc_chsl', name: 'SSC CHSL', category: 'Competitive Exam', color: 'cyan' },
+        { id: 'f_gk', name: 'General Knowledge', category: 'Study Notes', color: 'violet' }
+      ],
+      files: [
+        {
+          id: 'fl_ssc_chsl_100',
+          folderId: 'f_ssc_chsl',
+          title: 'SSC CHSL Tier-I Mock Test (100 MCQ Hindi)',
+          type: 'quiz',
+          durationSeconds: 3600,
+          questions: SSC_CHSL_100_MCQS
+        },
+        {
+          id: 'fl_gk_notes',
+          folderId: 'f_gk',
+          title: 'Indian Constitution Reference',
+          type: 'link',
+          url: 'https://en.wikipedia.org/wiki/Constitution_of_India'
+        }
+      ],
+      history: [],
+      exportConfig: { ansStyle: 'table', pageFmt: 'one', count: 25, sourceId: 'fl_ssc_chsl_100' }
+    };
+
+    /* Safe localStorage loader with No Data Loss Merging */
+    function loadState() {
+      let s = JSON.parse(JSON.stringify(defaultState));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vp_test_online_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          s = { ...s, ...parsed };
+          s.folders = Array.isArray(parsed.folders) ? parsed.folders : s.folders;
+          s.files = Array.isArray(parsed.files) ? parsed.files : s.files;
+          s.history = Array.isArray(parsed.history) ? parsed.history : [];
+        }
+      } catch (e) { console.warn('State load warning:', e); }
+
+      // Always ensure 'SSC CHSL' folder exists without overwriting user data
+      let sscFolder = s.folders.find(f => f.id === 'f_ssc_chsl' || (f.name && f.name.toLowerCase() === 'ssc chsl'));
+      if (!sscFolder) {
+        sscFolder = { id: 'f_ssc_chsl', name: 'SSC CHSL', category: 'Competitive Exam', color: 'cyan' };
+        s.folders.unshift(sscFolder);
+      }
+
+      // Always ensure the 100-question SSC CHSL Mock Test file exists
+      if (!s.files.some(fl => fl.id === 'fl_ssc_chsl_100')) {
+        s.files.unshift({
+          id: 'fl_ssc_chsl_100',
+          folderId: sscFolder.id,
+          title: 'SSC CHSL Tier-I Mock Test (100 MCQ Hindi)',
+          type: 'quiz',
+          durationSeconds: 3600,
+          questions: SSC_CHSL_100_MCQS
+        });
+      }
+      return s;
+    }
+
+    let state = loadState();
+    let quizState = { file: null, idx: 0, answers: [], skipped: new Set(), left: 3600, timer: null, started: false };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { toast('Storage almost full!', 'error'); }
+    }
+
+    function toast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success' ? 'border-emerald-400/70 bg-emerald-950/90 text-emerald-200'
+        : type === 'error' ? 'border-rose-400/70 bg-rose-950/90 text-rose-200'
+        : 'border-cyan-400/70 bg-slate-900/95 text-cyan-200';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-sm font-semibold shadow-xl animate-pop ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function applyTheme(key) {
+      const t = THEMES[key] || THEMES.neon;
+      const r = document.documentElement.style;
+      r.setProperty('--bg-primary', t.bg1);
+      r.setProperty('--bg-secondary', t.bg2);
+      r.setProperty('--accent-1', t.a1);
+      r.setProperty('--accent-2', t.a2);
+      r.setProperty('--accent-3', t.a3);
+      state.theme = key;
+      saveState();
+      renderThemeOptions();
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      document.getElementById('app-lang-select').value = lang;
+      document.getElementById('gate-lang-select').value = lang;
+      document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      renderHistory();
+    }
+
+    function applyLogo() {
+      const img = document.getElementById('header-logo-img');
+      const init = document.getElementById('header-avatar-initial');
+      const fav = document.getElementById('dynamic-favicon');
+      const gateBox = document.getElementById('gate-logo-box');
+      if (state.logoDataUrl) {
+        img.src = state.logoDataUrl;
+        img.classList.remove('hidden');
+        init.classList.add('hidden');
+        fav.href = state.logoDataUrl;
+        gateBox.innerHTML = `<img src="${state.logoDataUrl}" class="w-full h-full object-cover" alt="Logo"/>`;
+      } else {
+        img.classList.add('hidden');
+        init.classList.remove('hidden');
+        init.textContent = (state.studentName || 'S').charAt(0).toUpperCase();
+        gateBox.innerHTML = `<span class="text-2xl font-extrabold text-white tracking-tight">VP</span>`;
+      }
+    }
+
+    function showView(id) {
+      ['view-dashboard', 'view-history', 'view-export', 'view-quiz'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+      document.getElementById('sticky-cta').classList.toggle('hidden', id !== 'view-dashboard');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function colorClasses(color) {
+      switch (color) {
+        case 'emerald': return 'border-emerald-400/60 bg-emerald-500/10 text-emerald-300';
+        case 'violet': return 'border-violet-400/60 bg-violet-500/10 text-violet-300';
+        case 'pink': return 'border-pink-400/60 bg-pink-500/10 text-pink-300';
+        case 'amber': return 'border-amber-400/60 bg-amber-500/10 text-amber-300';
+        default: return 'border-cyan-400/60 bg-cyan-500/10 text-cyan-300';
+      }
+    }
+
+    function renderDashboard() {
+      document.getElementById('header-student-name').textContent = state.studentName || 'Student';
+      document.getElementById('header-pts').textContent = `${state.pts} PTS`;
+      document.getElementById('stat-subjects').textContent = state.folders.length;
+      document.getElementById('stat-solved').textContent = `${state.solvedQs}/${state.totalQs}`;
+      applyLogo();
+
+      const oneBtn = document.getElementById('layout-oneline-btn');
+      const multiBtn = document.getElementById('layout-multiline-btn');
+      oneBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.layout === 'oneline' ? 'bg-violet-600 text-white' : 'text-slate-300 hover:text-white'}`;
+      multiBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.layout === 'multiline' ? 'bg-violet-600 text-white' : 'text-slate-300 hover:text-white'}`;
+
+      const fContainer = document.getElementById('folders-container');
+      fContainer.className = state.layout === 'oneline'
+        ? 'flex gap-2.5 overflow-x-auto no-scrollbar pb-1 mb-5'
+        : 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 mb-5';
+
+      fContainer.innerHTML = state.folders.map(f => {
+        const active = state.selectedFolderId === f.id;
+        const count = state.files.filter(fl => fl.folderId === f.id).length;
+        return `
+          <button onclick="selectFolder('${f.id}')" class="${state.layout === 'oneline' ? 'shrink-0 min-w-[160px]' : 'w-full'} text-left rounded-xl border p-3 transition hover:scale-[1.02] ${active ? 'ring-2 ring-white ' : ''}${colorClasses(f.color)}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-lg">📁</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/30 text-white">${count}</span>
+            </div>
+            <div class="font-bold text-sm text-white mt-1.5 truncate">${f.name}</div>
+            <div class="text-[11px] opacity-80 truncate">${f.category || 'Folder'}</div>
+          </button>`;
+      }).join('');
+
+      document.getElementById('clear-folder-filter-btn').classList.toggle('hidden', !state.selectedFolderId);
+
+      const filtered = state.selectedFolderId
+        ? state.files.filter(fl => fl.folderId === state.selectedFolderId)
+        : state.files;
+      document.getElementById('files-count-badge').textContent = filtered.length;
+
+      const filesEl = document.getElementById('files-container');
+      filesEl.className = state.layout === 'oneline' ? 'flex flex-col gap-2' : 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5';
+
+      filesEl.innerHTML = filtered.map(fl => {
+        const folder = state.folders.find(f => f.id === fl.folderId);
+        const isQuiz = fl.type === 'quiz' && Array.isArray(fl.questions) && fl.questions.length > 0;
+        if (isQuiz) {
+          return `
+            <button onclick="launchQuizById('${fl.id}')" class="w-full text-left flex items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-violet-950/60 to-cyan-950/50 border border-cyan-400/50 hover:border-cyan-300 px-3.5 py-3 transition group">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">📝</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white truncate group-hover:text-cyan-300">${fl.title}</div>
+                  <div class="text-[11px] text-cyan-300 truncate">${folder ? folder.name : 'Mock Test'} • ${fl.questions.length} MCQs</div>
+                </div>
+              </div>
+              <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-200">START</span>
+            </button>`;
+        }
+        return `
+          <a href="${fl.url || '#'}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/75 border border-slate-700/80 hover:border-cyan-400/70 px-3.5 py-3 transition group">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-lg shrink-0">📄</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white truncate group-hover:text-cyan-300">${fl.title}</div>
+                <div class="text-[11px] text-slate-400 truncate">${folder ? folder.name : 'Link'}</div>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-cyan-400 shrink-0">↗</span>
+          </a>`;
+      }).join('') || `<p class="text-xs text-slate-400 py-2">No files in this folder yet.</p>`;
+
+      const toppers = [
+        { name: state.studentName || 'You', pts: state.pts, isMe: true },
+        { name: 'Aarav Sharma', pts: 240 },
+        { name: 'Priya Verma', pts: 190 },
+        { name: 'Zaid Khan', pts: 160 }
+      ].sort((a, b) => b.pts - a.pts);
+
+      document.getElementById('toppers-list').innerHTML = toppers.map((t, i) => `
+        <div class="flex items-center justify-between rounded-xl px-3.5 py-2.5 ${t.isMe ? 'bg-cyan-500/15 border border-cyan-400/50' : 'bg-slate-900/60 border border-slate-800'}">
+          <div class="flex items-center gap-3">
+            <span class="w-6 text-center font-extrabold text-sm ${i === 0 ? 'text-amber-300' : i === 1 ? 'text-slate-200' : 'text-amber-600'}">#${i + 1}</span>
+            <span class="font-semibold text-sm text-white">${t.name} ${t.isMe ? '<span class="text-[10px] text-cyan-300 ml-1">(You)</span>' : ''}</span>
+          </div>
+          <span class="font-bold text-xs text-amber-300">🪙 ${t.pts} PTS</span>
+        </div>`).join('');
+
+      renderExportSources();
+    }
+
+    window.selectFolder = id => { state.selectedFolderId = state.selectedFolderId === id ? null : id; saveState(); renderDashboard(); };
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      const dict = I18N[state.lang] || I18N.en;
+      if (!state.history.length) {
+        list.innerHTML = `<div class="glass-card rounded-2xl p-10 text-center text-slate-300 text-sm">${dict.noHistory}</div>`;
+        return;
+      }
+      list.innerHTML = state.history.slice().reverse().map(h => `
+        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 border border-slate-700/80">
+          <div>
+            <div class="font-bold text-white text-sm">${h.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${h.date} • Attempted: ${h.attempted}/${h.total} • Accuracy: <span class="text-emerald-400 font-semibold">${h.accuracy}%</span></div>
+          </div>
+          <div class="text-right">
+            <div class="font-extrabold text-cyan-300 text-base">${h.score}/${h.total}</div>
+            <div class="text-[11px] text-amber-300 font-semibold">+${h.pts} PTS</div>
+          </div>
+        </div>`).join('');
+    }
+
+    /* ---------------- Full Interactive Quiz Engine ---------------- */
+    window.launchQuizById = function(fileId) {
+      const file = state.files.find(f => f.id === fileId && f.type === 'quiz');
+      if (!file || !file.questions || !file.questions.length) return toast('No MCQs found in this file', 'error');
+      clearInterval(quizState.timer);
+      quizState = {
+        file,
+        idx: 0,
+        answers: Array(file.questions.length).fill(null),
+        skipped: new Set(),
+        left: file.durationSeconds || file.questions.length * 36,
+        started: true,
+        timer: null
+      };
+      document.getElementById('tab-warning').classList.add('hidden');
+      document.getElementById('quiz-title-banner').textContent = file.title;
+      showView('view-quiz');
+      renderQuiz();
+      quizState.timer = setInterval(() => {
+        quizState.left--;
+        const m = String(Math.floor(quizState.left / 60)).padStart(2, '0');
+        const s = String(quizState.left % 60).padStart(2, '0');
+        document.getElementById('quiz-timer-badge').textContent = `${m}:${s}`;
+        if (quizState.left <= 0) finishQuiz();
+      }, 1000);
+    };
+
+    function renderQuiz() {
+      const qs = quizState.file.questions;
+      const q = qs[quizState.idx];
+      document.getElementById('quiz-progress-badge').textContent = `${quizState.idx + 1} / ${qs.length}`;
+      document.getElementById('quiz-q-counter').textContent = `प्रश्न ${quizState.idx + 1} / ${qs.length}`;
+      document.getElementById('quiz-subject-tag').textContent = q.s || 'Mock Test';
+      document.getElementById('quiz-question-text').textContent = q.q;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizState.idx + 1) / qs.length) * 100}%`;
+
+      document.getElementById('quiz-options-list').innerHTML = q.o.map((opt, i) => {
+        const selected = quizState.answers[quizState.idx] === i;
+        return `
+          <button onclick="selectQuizOption(${i})" class="w-full flex items-center gap-3 text-left rounded-xl px-4 py-3 text-sm sm:text-base font-medium border transition ${selected ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'bg-slate-900/80 border-slate-700 hover:border-cyan-400 text-slate-100'}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${selected ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">${'ABCD'[i]}</span>
+            <span>${opt}</span>
+          </button>`;
+      }).join('');
+
+      document.getElementById('quiz-back-btn').disabled = quizState.idx === 0;
+      document.getElementById('quiz-next-btn').disabled = quizState.idx === qs.length - 1;
+
+      document.getElementById('quiz-palette').innerHTML = qs.map((_, i) => {
+        let cls = 'bg-slate-800 border-slate-700 text-slate-200';
+        if (quizState.answers[i] !== null) cls = 'bg-emerald-600/30 border-emerald-400 text-emerald-200';
+        else if (quizState.skipped.has(i)) cls = 'bg-amber-600/30 border-amber-400 text-amber-200';
+        if (i === quizState.idx) cls += ' ring-2 ring-cyan-400';
+        return `<button onclick="jumpQuiz(${i})" class="h-8 rounded-lg border text-xs font-bold transition ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    window.selectQuizOption = i => { quizState.answers[quizState.idx] = i; quizState.skipped.delete(quizState.idx); renderQuiz(); };
+    window.jumpQuiz = i => { quizState.idx = i; renderQuiz(); };
+
+    function finishQuiz() {
+      if (!quizState.started) return;
+      quizState.started = false;
+      clearInterval(quizState.timer);
+      const qs = quizState.file.questions;
+      const attempted = quizState.answers.filter(x => x !== null).length;
+      const correct = quizState.answers.reduce((t, x, i) => t + (x === qs[i].a ? 1 : 0), 0);
+      const pts = correct * 5;
+      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+      state.pts += pts;
+      state.solvedQs += correct;
+      state.totalQs += qs.length;
+      state.history.push({
+        title: quizState.file.title,
+        date: new Date().toLocaleString(),
+        attempted, score: correct, total: qs.length, accuracy: acc, pts
+      });
+      saveState();
+      renderDashboard();
+      renderHistory();
+
+      document.getElementById('result-score-big').textContent = `${correct} / ${qs.length}`;
+      document.getElementById('result-summary-text').textContent = `उत्तर दिए: ${attempted} • सही: ${correct} • गलत/अनुत्तरित: ${qs.length - correct} • +${pts} PTS Earned`;
+      document.getElementById('result-modal').classList.remove('hidden');
+    }
+
+    /* ---------------- Admin Panel CRUD + JSON Backup ---------------- */
+    function renderThemeOptions() {
+      document.getElementById('theme-options-grid').innerHTML = Object.entries(THEMES).map(([k, t]) => `
+        <button onclick="applyTheme('${k}')" class="flex items-center justify-between p-3 rounded-xl border transition ${state.theme === k ? 'border-white bg-white/10' : 'border-slate-700 bg-slate-900/70'}">
+          <span class="font-semibold text-sm text-white">${t.name}</span>
+          <div class="flex gap-1.5">
+            <span class="w-4 h-4 rounded-full" style="background:${t.a1}"></span>
+            <span class="w-4 h-4 rounded-full" style="background:${t.a2}"></span>
+            <span class="w-4 h-4 rounded-full" style="background:${t.a3}"></span>
+          </div>
+        </button>`).join('');
+    }
+
+    function renderAdminPanel() {
+      document.getElementById('new-file-folder').innerHTML = state.folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+
+      document.getElementById('admin-folders-list').innerHTML = state.folders.map(f => `
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2">
+          <span class="text-sm font-semibold text-white truncate">📁 ${f.name}</span>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="adminEditFolder('${f.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold">Edit</button>
+            <button onclick="adminDeleteFolder('${f.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">Delete</button>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('admin-files-list').innerHTML = state.files.map(fl => `
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-white truncate">${fl.type === 'quiz' ? '📝 ' : '📄 '}${fl.title}</div>
+            <div class="text-[10px] text-slate-400 truncate">${fl.type === 'quiz' ? `${fl.questions.length} MCQs Built-in` : (fl.url || 'Link')}</div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="adminEditFile('${fl.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold">Edit</button>
+            <button onclick="adminDeleteFile('${fl.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    window.adminEditFolder = id => {
+      const f = state.folders.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('edit-folder-id').value = f.id;
+      document.getElementById('new-folder-name').value = f.name;
+      document.getElementById('new-folder-category').value = f.category || '';
+      document.getElementById('new-folder-color').value = f.color || 'cyan';
+      document.getElementById('admin-folder-form-title').textContent = 'Edit Folder';
+      document.getElementById('admin-folder-submit-btn').textContent = 'Update Folder';
+      document.getElementById('admin-folder-cancel-btn').classList.remove('hidden');
+    };
+
+    window.adminDeleteFolder = id => {
+      state.folders = state.folders.filter(f => f.id !== id);
+      state.files = state.files.filter(fl => fl.folderId !== id);
+      if (state.selectedFolderId === id) state.selectedFolderId = null;
+      saveState(); renderDashboard(); renderAdminPanel(); toast('Folder removed', 'success');
+    };
+
+    window.adminEditFile = id => {
+      const fl = state.files.find(x => x.id === id);
+      if (!fl) return;
+      document.getElementById('edit-file-id').value = fl.id;
+      document.getElementById('new-file-title').value = fl.title;
+      document.getElementById('new-file-url').value = fl.url || '';
+      document.getElementById('new-file-folder').value = fl.folderId;
+      document.getElementById('admin-file-form-title').textContent = 'Edit File / Test';
+      document.getElementById('admin-file-submit-btn').textContent = 'Update File';
+      document.getElementById('admin-file-cancel-btn').classList.remove('hidden');
+    };
+
+    window.adminDeleteFile = id => {
+      state.files = state.files.filter(fl => fl.id !== id);
+      saveState(); renderDashboard(); renderAdminPanel(); toast('File removed', 'success');
+    };
+
+    /* ---------------- PDF Export ---------------- */
+    function renderExportSources() {
+      const sel = document.getElementById('export-source-select');
+      const quizzes = state.files.filter(f => f.type === 'quiz' && f.questions && f.questions.length);
+      sel.innerHTML = quizzes.map(q => `<option value="${q.id}">${q.title} (${q.questions.length} MCQs)</option>`).join('');
+    }
+
+    function updateExportSummary() {
+      const c = state.exportConfig;
+      document.getElementById('export-ready-pill').textContent = `${c.count} MCQs`;
+      document.getElementById('export-summary-title').textContent = `${c.count} MCQs Ready`;
+      document.getElementById('export-summary-sub').textContent = `${c.pageFmt === 'one' ? 'One Way' : 'Two Way'} • ${c.ansStyle === 'table' ? 'Answer Table' : 'Below Each MCQ'}`;
+    }
+
+    /* ---------------- Event Listeners ---------------- */
+    document.getElementById('welcome-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('student-name-input').value.trim();
+      if (!name) return;
+      state.studentName = name;
+      saveState();
+      document.getElementById('welcome-gate').classList.add('hidden');
+      document.getElementById('welcome-banner-title').textContent = `Welcome, ${name}!`;
+      document.getElementById('welcome-banner').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('welcome-banner').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        document.getElementById('sticky-cta').classList.remove('hidden');
+        renderDashboard();
+      }, 1100);
+    });
+
+    document.getElementById('switch-student-btn').addEventListener('click', () => {
+      document.getElementById('student-name-input').value = state.studentName;
+      document.getElementById('welcome-gate').classList.remove('hidden');
+    });
+
+    ['app-lang-select', 'gate-lang-select'].forEach(id => {
+      document.getElementById(id).addEventListener('change', e => applyLanguage(e.target.value));
+    });
+
+    document.getElementById('open-history-btn').addEventListener('click', () => { renderHistory(); showView('view-history'); });
+    document.getElementById('open-export-btn').addEventListener('click', () => { renderExportSources(); showView('view-export'); });
+    document.getElementById('start-test-btn').addEventListener('click', () => launchQuizById('fl_ssc_chsl_100'));
+
+    document.getElementById('quit-quiz-btn').addEventListener('click', () => { clearInterval(quizState.timer); quizState.started = false; showView('view-dashboard'); });
+    document.getElementById('quiz-back-btn').addEventListener('click', () => { if (quizState.idx > 0) { quizState.idx--; renderQuiz(); } });
+    document.getElementById('quiz-next-btn').addEventListener('click', () => { if (quizState.idx < quizState.file.questions.length - 1) { quizState.idx++; renderQuiz(); } });
+    document.getElementById('quiz-skip-btn').addEventListener('click', () => { quizState.skipped.add(quizState.idx); if (quizState.idx < quizState.file.questions.length - 1) quizState.idx++; renderQuiz(); });
+    document.getElementById('quiz-submit-btn').addEventListener('click', finishQuiz);
+
+    document.getElementById('result-history-btn').addEventListener('click', () => { document.getElementById('result-modal').classList.add('hidden'); showView('view-history'); });
+    document.getElementById('result-home-btn').addEventListener('click', () => { document.getElementById('result-modal').classList.add('hidden'); showView('view-dashboard'); });
+
+    document.querySelectorAll('[data-back="dashboard"]').forEach(b => b.addEventListener('click', () => showView('view-dashboard')));
+    document.getElementById('layout-oneline-btn').addEventListener('click', () => { state.layout = 'oneline'; saveState(); renderDashboard(); });
+    document.getElementById('layout-multiline-btn').addEventListener('click', () => { state.layout = 'multiline'; saveState(); renderDashboard(); });
+    document.getElementById('clear-folder-filter-btn').addEventListener('click', () => { state.selectedFolderId = null; saveState(); renderDashboard(); });
+    document.getElementById('refresh-data-btn').addEventListener('click', () => { renderDashboard(); toast('All data synced safely'); });
+
+    document.getElementById('open-theme-btn').addEventListener('click', () => { renderThemeOptions(); document.getElementById('theme-modal').classList.remove('hidden'); });
+    document.getElementById('open-admin-btn').addEventListener('click', () => document.getElementById('admin-login-modal').classList.remove('hidden'));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.close).classList.add('hidden')));
+
+    document.getElementById('admin-login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (document.getElementById('admin-pass-input').value === state.adminPassword) {
+        document.getElementById('admin-login-modal').classList.add('hidden');
+        document.getElementById('admin-pass-input').value = '';
+        renderAdminPanel();
+        document.getElementById('admin-panel-modal').classList.remove('hidden');
+        toast('Admin unlocked', 'success');
+      } else { toast('Wrong admin password!', 'error'); }
+    });
+
+    document.getElementById('admin-folder-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-folder-id').value;
+      const name = document.getElementById('new-folder-name').value.trim();
+      const category = document.getElementById('new-folder-category').value.trim() || 'General';
+      const color = document.getElementById('new-folder-color').value;
+      if (editId) {
+        const f = state.folders.find(x => x.id === editId);
+        if (f) { f.name = name; f.category = category; f.color = color; }
+      } else {
+        state.folders.push({ id: 'f_' + Date.now(), name, category, color });
+      }
+      resetFolderForm();
+      saveState(); renderDashboard(); renderAdminPanel(); toast('Folder saved', 'success');
+    });
+
+    function resetFolderForm() {
+      document.getElementById('admin-folder-form').reset();
+      document.getElementById('edit-folder-id').value = '';
+      document.getElementById('admin-folder-form-title').textContent = 'Add New Folder';
+      document.getElementById('admin-folder-submit-btn').textContent = '+ Save Folder';
+      document.getElementById('admin-folder-cancel-btn').classList.add('hidden');
+    }
+    document.getElementById('admin-folder-cancel-btn').addEventListener('click', resetFolderForm);
+
+    document.getElementById('admin-file-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-file-id').value;
+      const title = document.getElementById('new-file-title').value.trim();
+      const url = document.getElementById('new-file-url').value.trim();
+      const folderId = document.getElementById('new-file-folder').value;
+      if (editId) {
+        const fl = state.files.find(x => x.id === editId);
+        if (fl) { fl.title = title; fl.folderId = folderId; if (url) fl.url = url; }
+      } else {
+        state.files.push({ id: 'fl_' + Date.now(), title, url: url || '#', folderId, type: 'link' });
+      }
+      resetFileForm();
+      saveState(); renderDashboard(); renderAdminPanel(); toast('File saved', 'success');
+    });
+
+    function resetFileForm() {
+      document.getElementById('admin-file-form').reset();
+      document.getElementById('edit-file-id').value = '';
+      document.getElementById('admin-file-form-title').textContent = 'Add New File / Direct Link';
+      document.getElementById('admin-file-submit-btn').textContent = '+ Save File';
+      document.getElementById('admin-file-cancel-btn').classList.add('hidden');
+    }
+    document.getElementById('admin-file-cancel-btn').addEventListener('click', resetFileForm);
+
+    document.getElementById('logo-upload-input').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { state.logoDataUrl = ev.target.result; saveState(); applyLogo(); toast('Logo updated!', 'success'); };
+      r.readAsDataURL(f);
+    });
+    document.getElementById('remove-logo-btn').addEventListener('click', () => { state.logoDataUrl = ''; saveState(); applyLogo(); toast('Logo reset'); });
+
+    document.getElementById('admin-change-pass-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.adminPassword = document.getElementById('new-admin-pass').value.trim();
+      e.target.reset(); saveState(); toast('Admin password updated!', 'success');
+    });
+
+    /* JSON Backup & Restore */
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `vp-test-online-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      toast('Backup JSON downloaded!', 'success');
+    });
+
+    document.getElementById('import-json-input').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (imported && typeof imported === 'object') {
+            state = { ...defaultState, ...imported };
+            saveState();
+            applyTheme(state.theme);
+            applyLanguage(state.lang);
+            renderDashboard();
+            renderAdminPanel();
+            toast('Backup restored successfully!', 'success');
+          }
+        } catch (err) { toast('Invalid JSON backup file!', 'error'); }
+      };
+      r.readAsText(f);
+    });
+
+    /* Export Paper Events */
+    document.querySelectorAll('.ans-style-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.exportConfig.ansStyle = btn.dataset.ansStyle;
+      document.querySelectorAll('.ans-style-btn').forEach(b => b.className = 'ans-style-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-900/60 text-xs font-semibold text-slate-200');
+      btn.className = 'ans-style-btn w-full text-left p-3 rounded-xl border border-cyan-400 bg-cyan-950/25 text-xs font-semibold text-white';
+      updateExportSummary();
+    }));
+
+    document.querySelectorAll('.page-fmt-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.exportConfig.pageFmt = btn.dataset.pageFmt;
+      document.querySelectorAll('.page-fmt-btn').forEach(b => b.className = 'page-fmt-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-900/60 text-xs font-semibold text-slate-200');
+      btn.className = 'page-fmt-btn w-full text-left p-3 rounded-xl border border-cyan-400 bg-cyan-950/25 text-xs font-semibold text-white';
+      updateExportSummary();
+    }));
+
+    document.getElementById('export-count-input').addEventListener('input', e => {
+      state.exportConfig.count = Math.max(1, Math.min(100, Number(e.target.value) || 1));
+      updateExportSummary();
+    });
+
+    document.getElementById('submit-export-btn').addEventListener('click', () => {
+      const srcId = document.getElementById('export-source-select').value;
+      const file = state.files.find(f => f.id === srcId && f.type === 'quiz');
+      if (!file) return toast('No quiz selected', 'error');
+      const mcqs = file.questions.slice(0, state.exportConfig.count);
+      const sub = document.getElementById('export-subtitle').value || file.title;
+      const cols = state.exportConfig.pageFmt === 'two' ? 'grid-template-columns:1fr 1fr;' : 'grid-template-columns:1fr;';
+      const printEl = document.getElementById('print-preview');
+      printEl.innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #111; padding-bottom:10px; margin-bottom:16px;">
+          <h1 style="font-size:22px; margin:0;">VP Test Online</h1>
+          <p style="margin:4px 0 0; font-size:13px;">${sub} • Student: ${state.studentName || 'Student'}</p>
+        </div>
+        <div style="display:grid; ${cols} gap:14px;">
+          ${mcqs.map((m, i) => `
+            <div style="break-inside:avoid; font-size:13px;">
+              <div><strong>Q${i + 1}.</strong> ${m.q}</div>
+              <div style="margin-top:3px;">(a) ${m.o[0]} &nbsp; (b) ${m.o[1]} &nbsp; (c) ${m.o[2]} &nbsp; (d) ${m.o[3]}</div>
+              ${state.exportConfig.ansStyle === 'below' ? `<div style="font-weight:bold; color:#0f766e;">Ans: (${String.fromCharCode(97 + m.a)})</div>` : ''}
+            </div>`).join('')}
+        </div>
+        ${state.exportConfig.ansStyle === 'table' ? `
+          <div style="margin-top:20px; border-top:1px solid #333; padding-top:10px; font-size:12px;">
+            <h3 style="margin:0 0 6px;">Answer Key</h3>
+            <div>${mcqs.map((m, i) => `<span style="display:inline-block; min-width:65px; margin:2px 6px 2px 0;">Q${i + 1}=${String.fromCharCode(97 + m.a)}</span>`).join('')}</div>
+          </div>` : ''}`;
+      window.print();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (quizState.started && document.hidden) {
+        document.getElementById('tab-warning').classList.remove('hidden');
+      }
+    });
+
+    /* Init */
+    applyTheme(state.theme);
+    applyLanguage(state.lang);
+    updateExportSummary();
+    if (state.studentName) {
+      document.getElementById('welcome-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('sticky-cta').classList.remove('hidden');
+      renderDashboard();
+    }
+  </script>
 </body>
 </html>
+```
