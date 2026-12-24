@@ -33,7 +33,6 @@
       padding-bottom: 80px;
     }
 
-    /* Fireworks & Fuljari Canvas */
     #fxCanvas {
       position: fixed;
       top: 0;
@@ -44,7 +43,6 @@
       z-index: 999;
     }
 
-    /* Floating Background Icons */
     .floating-icons {
       position: fixed;
       inset: 0;
@@ -68,7 +66,6 @@
       100% { transform: translateY(-115vh) rotate(360deg) scale(1.2); opacity: 0; }
     }
 
-    /* Container */
     .container {
       max-width: 960px;
       margin: 0 auto;
@@ -80,7 +77,6 @@
       gap: 28px;
     }
 
-    /* Colorful Outer Border Cards */
     .colorful-box {
       position: relative;
       border-radius: 22px;
@@ -105,7 +101,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Header Section */
     .hero-title {
       font-size: clamp(1.8rem, 5vw, 3rem);
       font-weight: 800;
@@ -135,7 +130,6 @@
       text-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
     }
 
-    /* Cake Cutting Section */
     .cake-stage {
       position: relative;
       display: flex;
@@ -155,9 +149,7 @@
       transition: transform 0.3s ease;
     }
 
-    .cake:hover {
-      transform: scale(1.03);
-    }
+    .cake:hover { transform: scale(1.03); }
 
     .plate {
       position: absolute;
@@ -201,7 +193,6 @@
       border-top: 6px solid #fff;
     }
 
-    /* Cake Cut Slices Animation */
     .cut-line {
       position: absolute;
       top: 10px;
@@ -220,7 +211,6 @@
     .cake.cut-2 .layer-middle { transform: translateX(-42%) rotate(4deg); }
     .cake.cut-2 .layer-bottom { transform: translateX(-55%); }
 
-    /* Candles */
     .candles {
       position: absolute;
       bottom: 156px;
@@ -251,10 +241,7 @@
       animation: flicker 0.2s infinite alternate;
     }
 
-    .cake.cut-2 .flame {
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
+    .cake.cut-2 .flame { opacity: 0; transition: opacity 0.3s ease; }
 
     @keyframes flicker {
       from { transform: translateX(-50%) scale(1); }
@@ -272,17 +259,9 @@
       color: #070714;
       background: linear-gradient(90deg, var(--gold), var(--cyan));
       box-shadow: 0 6px 20px rgba(0, 245, 212, 0.35);
-      transition: transform 0.2s ease;
     }
 
-    .knife-btn:hover { transform: translateY(-2px); }
-
-    .cut-status {
-      margin-top: 12px;
-      font-size: 1rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
+    .cut-status { margin-top: 12px; font-size: 1rem; color: var(--gold); font-weight: 600; }
 
     .wish-reveal {
       display: none;
@@ -301,7 +280,6 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* Birthday Boy Photo */
     .main-photo-wrap {
       display: inline-block;
       padding: 6px;
@@ -320,7 +298,6 @@
       background: #141432;
     }
 
-    /* Video Section */
     .video-box {
       width: 100%;
       max-width: 720px;
@@ -338,7 +315,6 @@
       border: none;
     }
 
-    /* Multiple Photo Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -360,14 +336,7 @@
       display: block;
     }
 
-    /* Share Wish Form */
-    .form-row {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    .form-row { display: flex; flex-direction: column; gap: 12px; max-width: 560px; margin: 0 auto; }
 
     input, textarea {
       width: 100%;
@@ -380,17 +349,9 @@
       outline: none;
     }
 
-    input:focus, textarea:focus {
-      border-color: var(--cyan);
-    }
+    input:focus, textarea:focus { border-color: var(--cyan); }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 6px;
-    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
 
     .btn {
       padding: 11px 20px;
@@ -399,10 +360,8 @@
       font-weight: 700;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
     .btn-primary { background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff; }
     .btn-whatsapp { background: #25D366; color: #052e16; }
     .btn-gold { background: var(--gold); color: #1e1b4b; }
@@ -425,7 +384,6 @@
 
     .wish-card strong { color: var(--gold); display: block; margin-bottom: 4px; }
 
-    /* Christmas Section */
     .xmas-img {
       width: 100%;
       max-width: 560px;
@@ -452,7 +410,6 @@
 
     .xmas-card h4 { color: var(--gold); margin-bottom: 6px; }
 
-    /* Admin Floating Button & Modal */
     .admin-fab {
       position: fixed;
       bottom: 20px;
@@ -465,7 +422,6 @@
       color: var(--gold);
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
     }
 
     .modal-overlay {
@@ -498,19 +454,15 @@
     .admin-field label { display: block; font-size: 0.88rem; color: var(--cyan); margin-bottom: 4px; }
     .gallery-admin-item { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
     .gallery-admin-item span { flex: 1; font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .upload-status { font-size: 0.85rem; color: var(--gold); margin-top: 6px; min-height: 18px; }
   </style>
 </head>
 <body>
 
-  <!-- Fireworks & Fuljari Canvas -->
   <canvas id="fxCanvas"></canvas>
-
-  <!-- Floating Icons Across Whole Page -->
   <div class="floating-icons" id="floatingIcons"></div>
 
   <div class="container">
-
-    <!-- 1. Top Birthday Name & Date Section -->
     <div class="colorful-box">
       <div class="colorful-inner">
         <div style="font-size: 1.1rem; color: var(--gold); margin-bottom: 6px;">🎉✨ जन्मदिन की ढेर सारी शुभकामनाएँ ✨🎉</div>
@@ -519,7 +471,6 @@
       </div>
     </div>
 
-    <!-- 2. Interactive Cake Cutting (2 Cuts -> Pataka & Fuljari) -->
     <div class="colorful-box">
       <div class="colorful-inner">
         <h2 class="section-title">🎂 चाकू से केक काटें (2 बार काटें और धमाका देखें!)</h2>
@@ -550,7 +501,6 @@
       </div>
     </div>
 
-    <!-- 3. Birthday Boy Photo -->
     <div class="colorful-box">
       <div class="colorful-inner">
         <h2 class="section-title">📸 बर्थडे बॉय फोटो</h2>
@@ -560,7 +510,6 @@
       </div>
     </div>
 
-    <!-- 4. Video Section -->
     <div class="colorful-box">
       <div class="colorful-inner">
         <h2 class="section-title">🎬 स्पेशल बर्थडे वीडियो</h2>
@@ -570,7 +519,6 @@
       </div>
     </div>
 
-    <!-- 5. Multiple Photos Gallery -->
     <div class="colorful-box">
       <div class="colorful-inner">
         <h2 class="section-title">🖼️ यादगार फोटो गैलरी</h2>
@@ -578,7 +526,6 @@
       </div>
     </div>
 
-    <!-- 6. Share Wish & Sender Name -->
     <div class="colorful-box">
       <div class="colorful-inner">
         <h2 class="section-title">💌 अपनी शुभकामनाएँ भेजें और शेयर करें</h2>
@@ -594,7 +541,6 @@
       </div>
     </div>
 
-    <!-- 7. Happy Christmas Photo & Multiple Wishes (Hindi & English) -->
     <div class="colorful-box">
       <div class="colorful-inner">
         <h2 class="section-title">🎄 Merry Christmas & क्रिसमस की शुभकामनाएँ 🎅</h2>
@@ -616,16 +562,12 @@
         </div>
       </div>
     </div>
-
   </div>
 
-  <!-- Admin Button -->
   <button class="admin-fab" onclick="openAdminModal()">⚙️ Admin</button>
 
-  <!-- Admin Modal -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal-content">
-      <!-- Login View -->
       <div id="adminLoginView">
         <h3>🔐 एडमिन लॉगिन</h3>
         <div class="admin-field">
@@ -638,29 +580,29 @@
         </div>
       </div>
 
-      <!-- Panel View -->
       <div id="adminPanelView" style="display: none;">
-        <h3>⚙️ वेबसाइट सेटिंग्स (Admin Panel)</h3>
+        <h3>⚙️ एडमिन पैनल (Firebase Storage Upload)</h3>
 
         <div class="admin-field">
-          <label>बर्थडे का नाम (ऊपर दिखने वाला नाम)</label>
+          <label>बर्थडे बॉय का नाम</label>
           <input type="text" id="editName" />
         </div>
 
         <div class="admin-field">
-          <label>तारीख (नाम के ठीक नीचे)</label>
+          <label>जन्मदिन की तारीख</label>
           <input type="text" id="editDate" placeholder="जैसे: 📅 24 दिसंबर 2026" />
         </div>
 
         <div class="admin-field">
-          <label>मुख्य बर्थडे विश (केक कटने के बाद दिखेगा)</label>
+          <label>मुख्य बर्थडे विश</label>
           <textarea id="editMainWish" rows="3"></textarea>
         </div>
 
         <div class="admin-field">
-          <label>बर्थडे बॉय फोटो (URL या फ़ाइल अपलोड करें)</label>
+          <label>बर्थडे बॉय फोटो (URL या सीधे Firebase Storage में अपलोड करें)</label>
           <input type="text" id="editMainPhotoUrl" placeholder="इमेज लिंक पेस्ट करें..." />
           <input type="file" id="editMainPhotoFile" accept="image/*" style="margin-top:6px;" onchange="handleMainPhotoUpload(event)" />
+          <div id="mainUploadStatus" class="upload-status"></div>
         </div>
 
         <div class="admin-field">
@@ -669,11 +611,13 @@
         </div>
 
         <div class="admin-field">
-          <label>गैलरी में नई फोटो जोड़ें (Multiple Photos)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="newGalleryUrl" placeholder="फोटो लिंक पेस्ट करें..." />
+          <label>मल्टीपल फ़ोटो गैलरी (लिंक जोड़ें या एक साथ कई फ़ाइलें Storage में अपलोड करें)</label>
+          <div style="display:flex; gap:8px; margin-bottom:6px;">
+            <input type="text" id="newGalleryUrl" placeholder="फ़ोटो लिंक पेस्ट करें..." />
             <button class="btn btn-primary" onclick="addGalleryPhoto()">जोड़ें</button>
           </div>
+          <input type="file" id="multiGalleryFiles" accept="image/*" multiple onchange="handleMultiGalleryUpload(event)" />
+          <div id="galleryUploadStatus" class="upload-status"></div>
           <div id="adminGalleryList" style="margin-top:8px;"></div>
         </div>
 
@@ -695,13 +639,12 @@
     </div>
   </div>
 
-  <!-- Firebase + App Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref as dbRef, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-    // आपकी Firebase Config (अपनी असली वैल्यू यहाँ भरें)
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "vikrant-study--portal.firebaseapp.com",
@@ -713,20 +656,18 @@
       measurementId: "G-3Y3DQ51RFX"
     };
 
-    let app, analytics, db = null;
+    let app, analytics, db = null, storage = null;
     const isFirebaseConfigured = !firebaseConfig.apiKey.includes("YOUR_") && !firebaseConfig.databaseURL.includes("YOUR_");
 
     if (isFirebaseConfigured) {
       app = initializeApp(firebaseConfig);
       db = getDatabase(app);
+      storage = getStorage(app);
       isSupported().then((supported) => {
-        if (supported) {
-          analytics = getAnalytics(app);
-        }
+        if (supported) analytics = getAnalytics(app);
       });
     }
 
-    // Default Data
     const defaultData = {
       name: "विक्की कुमार (Birthday Boy)",
       date: "📅 24 दिसंबर 2026",
@@ -754,7 +695,6 @@
       document.getElementById("displayMainPhoto").src = siteData.mainPhoto || defaultData.mainPhoto;
       document.getElementById("displayXmasPhoto").src = siteData.xmasPhoto || defaultData.xmasPhoto;
 
-      // Render Video
       const vBox = document.getElementById("videoContainer");
       const vUrl = (siteData.videoUrl || "").trim();
       if (vUrl.includes("youtube.com/watch?v=")) {
@@ -769,7 +709,6 @@
         vBox.innerHTML = `<p style="padding: 40px 16px; color: #94a3b8;">अभी कोई वीडियो नहीं जोड़ा गया है। एडमिन पैनल (⚙️) से वीडियो लिंक जोड़ें।</p>`;
       }
 
-      // Render Gallery
       const gGrid = document.getElementById("galleryGrid");
       const photos = Array.isArray(siteData.gallery) ? siteData.gallery : [];
       gGrid.innerHTML = photos.map(url => `
@@ -789,9 +728,8 @@
       `).join("");
     }
 
-    // Load from Firebase if configured
     if (db) {
-      onValue(ref(db, "birthdaySite/settings"), (snapshot) => {
+      onValue(dbRef(db, "birthdaySite/settings"), (snapshot) => {
         if (snapshot.exists()) {
           siteData = { ...defaultData, ...snapshot.val() };
           localStorage.setItem("bdaySiteData", JSON.stringify(siteData));
@@ -799,7 +737,7 @@
         }
       });
 
-      onValue(ref(db, "birthdaySite/wishes"), (snapshot) => {
+      onValue(dbRef(db, "birthdaySite/wishes"), (snapshot) => {
         if (snapshot.exists()) {
           const vals = Object.values(snapshot.val()).reverse();
           renderWishes(vals);
@@ -812,7 +750,23 @@
       renderWishes(localWishes);
     }
 
-    // Make functions globally accessible for HTML onclick
+    // Helper: Upload single file to Firebase Storage (or base64 fallback if not configured)
+    async function uploadFileToStorage(file, folder = "gallery") {
+      if (storage) {
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = `birthdaySite/${folder}/${Date.now()}_${cleanName}`;
+        const fileRef = storageRef(storage, path);
+        const snapshot = await uploadBytes(fileRef, file);
+        return await getDownloadURL(snapshot.ref);
+      }
+      return await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve(ev.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     let cutCount = 0;
     window.cutCake = function () {
       const cake = document.getElementById("birthdayCake");
@@ -839,15 +793,13 @@
         alert("कृपया अपना नाम और विश दोनों लिखें!");
         return;
       }
-
       if (db) {
-        push(ref(db, "birthdaySite/wishes"), { sender, wish, time: Date.now() });
+        push(dbRef(db, "birthdaySite/wishes"), { sender, wish, time: Date.now() });
       } else {
         localWishes.unshift({ sender, wish });
         localStorage.setItem("bdayWishes", JSON.stringify(localWishes));
         renderWishes(localWishes);
       }
-
       document.getElementById("senderName").value = "";
       document.getElementById("senderWish").value = "";
       alert("आपकी शुभकामनाएँ सेव हो गईं! 🎉");
@@ -860,12 +812,13 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     };
 
-    // Admin Modal Controls
     window.openAdminModal = function () {
       document.getElementById("adminModal").classList.add("open");
       document.getElementById("adminLoginView").style.display = "block";
       document.getElementById("adminPanelView").style.display = "none";
       document.getElementById("adminPassInput").value = "";
+      document.getElementById("mainUploadStatus").textContent = "";
+      document.getElementById("galleryUploadStatus").textContent = "";
     };
 
     window.closeAdminModal = function () {
@@ -891,14 +844,42 @@
       }
     };
 
-    window.handleMainPhotoUpload = function (e) {
+    window.handleMainPhotoUpload = async function (e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        document.getElementById("editMainPhotoUrl").value = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      const statusEl = document.getElementById("mainUploadStatus");
+      statusEl.textContent = storage ? "⏳ Firebase Storage में अपलोड हो रहा है..." : "⏳ फ़ोटो लोड हो रही है...";
+      try {
+        const url = await uploadFileToStorage(file, "mainPhoto");
+        document.getElementById("editMainPhotoUrl").value = url;
+        statusEl.textContent = storage ? "✅ मुख्य फ़ोटो Firebase Storage में अपलोड हो गई!" : "✅ फ़ोटो लोड हो गई (Local)।";
+      } catch (err) {
+        statusEl.textContent = "❌ अपलोड फेल हुआ: " + err.message;
+      }
+    };
+
+    window.handleMultiGalleryUpload = async function (e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      if (!Array.isArray(siteData.gallery)) siteData.gallery = [];
+
+      const statusEl = document.getElementById("galleryUploadStatus");
+      let uploaded = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        statusEl.textContent = `⏳ अपलोड हो रहा है (${i + 1}/${files.length})...`;
+        try {
+          const url = await uploadFileToStorage(files[i], "gallery");
+          siteData.gallery.push(url);
+          uploaded++;
+          renderAdminGalleryList();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      statusEl.textContent = `✅ ${uploaded}/${files.length} फ़ोटो तैयार हैं! अब 'सेव करें' दबाएँ।`;
+      e.target.value = "";
     };
 
     window.addGalleryPhoto = function () {
@@ -921,7 +902,7 @@
       const photos = Array.isArray(siteData.gallery) ? siteData.gallery : [];
       el.innerHTML = photos.map((url, idx) => `
         <div class="gallery-admin-item">
-          <span>${idx + 1}. ${url}</span>
+          <span>${idx + 1}. ${url.startsWith("data:") ? "Local Photo" : url}</span>
           <button class="btn btn-danger" style="padding:4px 10px; font-size:0.78rem;" onclick="removeGalleryPhoto(${idx})">हटाएँ</button>
         </div>
       `).join("");
@@ -936,20 +917,15 @@
       siteData.xmasPhoto = document.getElementById("editXmasPhotoUrl").value.trim() || defaultData.xmasPhoto;
 
       const newPass = document.getElementById("editNewPass").value.trim();
-      if (newPass) {
-        siteData.adminPass = newPass;
-      }
+      if (newPass) siteData.adminPass = newPass;
 
       localStorage.setItem("bdaySiteData", JSON.stringify(siteData));
-      if (db) {
-        set(ref(db, "birthdaySite/settings"), siteData);
-      }
+      if (db) set(dbRef(db, "birthdaySite/settings"), siteData);
       renderSite();
       alert("सेटिंग्स सफलतापूर्वक सेव हो गईं! ✅");
       closeAdminModal();
     };
 
-    // Floating Icons Generator
     const iconsList = ["🎈", "🎉", "🎂", "✨", "🎁", "🎄", "❄️", "⭐", "❤️", "🥳", "🎆"];
     const floatContainer = document.getElementById("floatingIcons");
     for (let i = 0; i < 24; i++) {
@@ -962,7 +938,6 @@
       floatContainer.appendChild(span);
     }
 
-    // Fireworks (Pataka) & Sparklers (Fuljari) Canvas
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
