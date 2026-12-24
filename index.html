@@ -1,55 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday & Merry Christmas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c0822" />
+  <title>जन्मदिन की हार्दिक शुभकामनाएं & Merry Christmas</title>
   <style>
     :root {
       --bg-1: #0c0412;
       --bg-2: #240b24;
       --gold: #ffd166;
       --rose: #ff4d8d;
-      --cyan: #00f5d4;
-      --violet: #9b5de5;
-      --card: rgba(20, 10, 26, 0.88);
+      --card: rgba(20, 10, 26, 0.92);
       --border: rgba(255, 255, 255, 0.2);
       --text: #fff8fb;
       --muted: #f2d4e3;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    /* Animated Colorful Outer Page Border */
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
+      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 72%);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
-      padding: 8px;
+      padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
       position: relative;
     }
 
+    /* Animated full outer rainbow border */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      padding: 6px;
-      background: linear-gradient(
-        135deg,
-        #ff4d8d,
-        #ffd166,
-        #06d6a0,
-        #4cc9f0,
-        #9b5de5,
-        #ff4d8d
-      );
+      padding: 5px;
+      background: linear-gradient(135deg, #ff4d8d, #ffd166, #06d6a0, #4cc9f0, #9b5de5, #ff4d8d);
       background-size: 300% 300%;
       animation: rainbowBorder 6s linear infinite;
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
@@ -62,7 +51,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Falling flowers & canvas overlays */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -70,6 +58,7 @@
       z-index: 40;
     }
 
+    /* Flowing flowers */
     .petals-layer {
       position: fixed;
       inset: 0;
@@ -80,19 +69,20 @@
 
     .petal {
       position: absolute;
-      top: -40px;
-      font-size: 24px;
-      animation: fall linear infinite;
-      opacity: 0.9;
+      top: -45px;
+      animation: flowerFlow linear infinite;
+      opacity: 0.92;
+      will-change: transform;
     }
 
-    @keyframes fall {
-      0% { transform: translateY(-40px) rotate(0deg) translateX(0); }
-      50% { transform: translateY(50vh) rotate(180deg) translateX(28px); }
-      100% { transform: translateY(108vh) rotate(360deg) translateX(-24px); }
+    @keyframes flowerFlow {
+      0% { transform: translateY(-45px) translateX(0) rotate(0deg); }
+      33% { transform: translateY(35vh) translateX(34px) rotate(120deg); }
+      66% { transform: translateY(70vh) translateX(-30px) rotate(240deg); }
+      100% { transform: translateY(110vh) translateX(20px) rotate(360deg); }
     }
 
-    /* Stage 1: Cake Cutting Overlay */
+    /* Cake stage */
     #cake-stage {
       position: fixed;
       inset: 0;
@@ -101,50 +91,49 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       text-align: center;
       background: radial-gradient(circle at center, #391237, #0c0412 75%);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     #cake-stage.hidden {
       opacity: 0;
-      transform: scale(1.05);
+      transform: scale(1.04);
       pointer-events: none;
     }
 
     .stage-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-size: clamp(1.6rem, 6vw, 2.7rem);
       color: var(--gold);
       margin-bottom: 8px;
-      text-shadow: 0 0 24px rgba(255, 209, 102, 0.45);
     }
 
     .stage-sub {
       color: var(--muted);
-      margin-bottom: 28px;
-      font-size: 1rem;
+      margin-bottom: 24px;
+      font-size: clamp(0.92rem, 3.5vw, 1.05rem);
+      max-width: 440px;
     }
 
     .cake-wrap {
       position: relative;
-      width: 240px;
-      height: 210px;
+      width: 220px;
+      height: 195px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       cursor: pointer;
     }
 
     .cake {
       position: relative;
-      width: 200px;
-      height: 120px;
+      width: 190px;
+      height: 114px;
       background: linear-gradient(180deg, #ff85b3, #d93872);
       border-radius: 18px 18px 12px 12px;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
-      transition: transform 0.45s ease;
     }
 
     .cake::before {
@@ -153,23 +142,23 @@
       top: -10px;
       left: 0;
       right: 0;
-      height: 36px;
+      height: 34px;
       background: #fff3f8;
       border-radius: 18px 18px 26px 26px;
     }
 
     .candles {
       position: absolute;
-      top: -54px;
+      top: -50px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 20px;
+      gap: 18px;
     }
 
     .candle {
       width: 12px;
-      height: 44px;
+      height: 42px;
       background: repeating-linear-gradient(45deg, #ffd166, #ffd166 6px, #ff4d8d 6px, #ff4d8d 12px);
       border-radius: 4px;
       position: relative;
@@ -177,11 +166,11 @@
 
     .flame {
       position: absolute;
-      top: -20px;
+      top: -19px;
       left: 50%;
       transform: translateX(-50%);
       width: 14px;
-      height: 22px;
+      height: 21px;
       background: radial-gradient(circle at 50% 70%, #fff, #ffd166 55%, #ff5e00 100%);
       border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
       animation: flicker 0.2s infinite alternate;
@@ -194,85 +183,45 @@
 
     .knife-slice {
       position: absolute;
-      top: 32px;
+      top: 30px;
       left: 50%;
       width: 4px;
-      height: 115px;
+      height: 110px;
       background: linear-gradient(180deg, #fff, #ff2e63);
       transform: translateX(-50%) scaleY(0);
       transform-origin: top;
       border-radius: 4px;
-      box-shadow: 0 0 14px #ff85b3;
       transition: transform 0.35s ease;
     }
 
-    .cake-wrap.cut .knife-slice {
-      transform: translateX(-50%) scaleY(1);
-    }
+    .cake-wrap.cut .knife-slice { transform: translateX(-50%) scaleY(1); }
+    .cake-wrap.cut .flame { display: none; }
 
-    .cake-wrap.cut .flame {
-      display: none;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--rose), var(--gold));
-      color: #190717;
-      box-shadow: 0 8px 24px rgba(255, 77, 141, 0.35);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    /* Main Content */
     .container {
       position: relative;
       z-index: 10;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 28px 16px 72px;
+      padding: 20px 10px 76px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 20px;
     }
 
-    /* Colorful Glowing Outer Border on Cards */
     .card-frame {
       padding: 3px;
-      border-radius: 27px;
-      background: linear-gradient(
-        125deg,
-        #ff4d8d,
-        #ffd166,
-        #06d6a0,
-        #4cc9f0,
-        #9b5de5,
-        #ff4d8d
-      );
+      border-radius: 24px;
+      background: linear-gradient(125deg, #ff4d8d, #ffd166, #06d6a0, #4cc9f0, #9b5de5, #ff4d8d);
       background-size: 300% 300%;
       animation: rainbowBorder 7s ease infinite;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(14px);
-      border-radius: 24px;
-      padding: 28px 22px;
+      backdrop-filter: blur(12px);
+      border-radius: 21px;
+      padding: 20px 16px;
     }
 
     .sync-badge {
@@ -280,7 +229,7 @@
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(6, 214, 160, 0.16);
       color: #06d6a0;
@@ -293,93 +242,179 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 22px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .bday-name {
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-size: clamp(1.45rem, 5.5vw, 2.3rem);
       font-weight: 800;
       color: var(--gold);
+      line-height: 1.25;
     }
 
     .bday-date {
       background: rgba(255, 209, 102, 0.16);
       color: var(--gold);
       border: 1px solid rgba(255, 209, 102, 0.35);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
-    .hero-photo-box {
-      width: 100%;
-      max-height: 440px;
-      border-radius: 18px;
-      overflow: hidden;
+    .featured-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .photo-card {
+      border-radius: 16px;
       padding: 3px;
       background: linear-gradient(135deg, #ffd166, #ff4d8d, #4cc9f0);
-      margin-bottom: 20px;
     }
 
-    .hero-photo-box img {
+    .photo-card img {
       width: 100%;
-      height: 414px;
+      height: clamp(240px, 55vw, 340px);
       object-fit: cover;
+      object-position: center top;
       display: block;
-      border-radius: 15px;
+      border-radius: 13px;
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--gold);
+      padding: 8px 6px 4px;
+      font-weight: 600;
     }
 
     .wish-quote {
-      font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-      line-height: 1.65;
+      font-size: clamp(1rem, 3.8vw, 1.28rem);
+      line-height: 1.7;
       text-align: center;
-      color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .wish-by {
       text-align: right;
       font-style: italic;
       color: var(--gold);
-      font-size: 1.05rem;
-      margin-bottom: 22px;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .share-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .share-bar { grid-template-columns: 1fr 1fr auto; }
+      .card { padding: 26px 22px; }
+    }
+
+    .share-bar input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
     }
 
-    /* Gallery */
+    .btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      color: #190717;
+      box-shadow: 0 8px 22px rgba(255, 77, 141, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .song-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .song-lyrics {
+      text-align: center;
+      line-height: 1.85;
+      color: #ffe8f2;
+      font-size: clamp(0.98rem, 3.6vw, 1.1rem);
+    }
+
     .section-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .section-title {
-      font-size: 1.35rem;
-      color: var(--gold);
-    }
+    .section-title { font-size: clamp(1.15rem, 4.5vw, 1.35rem); color: var(--gold); }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
     }
 
     .gallery-item {
       position: relative;
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 3px;
       background: linear-gradient(135deg, #ff4d8d, #ffd166, #06d6a0);
       aspect-ratio: 1 / 1;
@@ -389,138 +424,68 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
-      border-radius: 13px;
+      border-radius: 11px;
     }
 
     .del-photo-btn {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 26px;
-      height: 26px;
+      top: 7px;
+      right: 7px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       color: #fff;
-      font-weight: bold;
+      font-size: 1.1rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    /* Christmas Section */
     .xmas-card {
-      background: linear-gradient(160deg, rgba(16, 78, 52, 0.9), rgba(110, 20, 38, 0.9));
+      background: linear-gradient(160deg, rgba(16, 78, 52, 0.92), rgba(110, 20, 38, 0.92));
       text-align: center;
     }
 
-    .tree-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 14px auto 18px;
-      gap: 4px;
-    }
+    .tree-box { display: flex; flex-direction: column; align-items: center; margin: 14px auto 16px; gap: 4px; }
+    .star { font-size: 2rem; }
+    .tree-tier { width: 0; height: 0; border-left: solid transparent; border-right: solid transparent; border-bottom: solid #1ea968; }
+    .tier-1 { border-left-width: 44px; border-right-width: 44px; border-bottom-width: 56px; }
+    .tier-2 { border-left-width: 68px; border-right-width: 68px; border-bottom-width: 70px; margin-top: -22px; }
+    .tier-3 { border-left-width: 92px; border-right-width: 92px; border-bottom-width: 86px; margin-top: -26px; }
+    .trunk { width: 32px; height: 34px; background: #6f3b1e; border-radius: 0 0 8px 8px; }
 
-    .star {
-      font-size: 2rem;
-      animation: pulse 1.4s infinite alternate;
-    }
-
-    @keyframes pulse {
-      from { transform: scale(0.95); filter: drop-shadow(0 0 6px gold); }
-      to { transform: scale(1.15); filter: drop-shadow(0 0 18px gold); }
-    }
-
-    .tree-tier {
-      width: 0;
-      height: 0;
-      border-left: solid transparent;
-      border-right: solid transparent;
-      border-bottom: solid #1ea968;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-    }
-
-    .tier-1 { border-left-width: 46px; border-right-width: 46px; border-bottom-width: 58px; }
-    .tier-2 { border-left-width: 72px; border-right-width: 72px; border-bottom-width: 74px; margin-top: -22px; }
-    .tier-3 { border-left-width: 98px; border-right-width: 98px; border-bottom-width: 90px; margin-top: -26px; }
-
-    .trunk {
-      width: 34px;
-      height: 36px;
-      background: #6f3b1e;
-      border-radius: 0 0 8px 8px;
-    }
-
-    .lights-row {
-      font-size: 1.3rem;
-      letter-spacing: 6px;
-      margin-bottom: 12px;
-      animation: blink 1s infinite alternate;
-    }
-
-    @keyframes blink {
-      from { opacity: 0.55; }
-      to { opacity: 1; }
-    }
-
-    /* Edit Modal */
     dialog {
       margin: auto;
       border: 2px solid var(--gold);
       border-radius: 20px;
       background: #1b0a1f;
       color: var(--text);
-      padding: 24px;
-      width: min(92vw, 460px);
-      box-shadow: 0 0 32px rgba(255, 77, 141, 0.35);
+      padding: 20px;
+      width: min(94vw, 480px);
+      max-height: 90dvh;
+      overflow-y: auto;
     }
 
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.72);
-    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
 
-    .form-grid {
-      display: grid;
-      gap: 12px;
-      margin: 14px 0 18px;
-    }
-
-    .form-grid label {
-      display: grid;
-      gap: 5px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
+    .form-grid { display: grid; gap: 12px; margin: 14px 0 18px; }
+    .form-grid label { display: grid; gap: 5px; font-size: 0.9rem; color: var(--muted); }
     .form-grid input, .form-grid textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-family: inherit; font-size: 1rem;
     }
 
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #141414;
-      color: #fff;
-      border: 1px solid var(--gold);
-      padding: 10px 18px;
-      border-radius: 999px;
-      z-index: 60;
-      transition: transform 0.25s ease;
+      position: fixed; bottom: 20px; left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #141414; color: #fff; border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; z-index: 60;
+      transition: transform 0.25s ease; white-space: nowrap;
     }
-
     .toast.show { transform: translateX(-50%) translateY(0); }
-
     input[type="file"] { display: none; }
   </style>
 </head>
@@ -528,12 +493,11 @@
   <canvas id="fx-canvas"></canvas>
   <div class="petals-layer" id="petals-layer"></div>
 
-  <!-- Stage 1: Cake Cutting + Pataka Sound -->
+  <!-- Stage 1: Cake Cut -->
   <section id="cake-stage">
-    <h1 class="stage-title">🎂 Tap to Cut the Cake!</h1>
-    <p class="stage-sub">Pataka sound, fireworks &amp; rose petals will burst on cut</p>
-
-    <div class="cake-wrap" id="cake-wrap" title="Click to cut cake">
+    <h1 class="stage-title">🎂 केक काटें और जश्न मनाएं!</h1>
+    <p class="stage-sub">Tap to cut cake — फूलों की बारिश, पटाखा और हिंदी जन्मदिन गीत शुरू होगा</p>
+    <div class="cake-wrap" id="cake-wrap">
       <div class="cake">
         <div class="candles">
           <div class="candle"><span class="flame"></span></div>
@@ -543,67 +507,99 @@
         <div class="knife-slice"></div>
       </div>
     </div>
-
-    <button class="btn btn-primary" id="cut-btn">Cut Cake &amp; Burst Pataka 🎆</button>
+    <button class="btn btn-primary" id="cut-btn">Cut Cake &amp; Play Song 🎆</button>
   </section>
 
-  <!-- Stage 2: Birthday & Christmas Wish -->
   <main class="container">
+    <!-- Main Birthday Card -->
     <div class="card-frame">
       <section class="card">
-        <div class="sync-badge" id="sync-status">💾 Local auto-save active</div>
-
+        <div class="sync-badge" id="sync-status">🛡️ IndexedDB Offline Zero-Loss Save</div>
         <div class="top-meta">
-          <h2 class="bday-name" id="display-name">Happy Birthday, Aarav! 🎉</h2>
+          <h2 class="bday-name" id="display-name">जन्मदिन मुबारक हो, Vikrant! 🎉</h2>
           <span class="bday-date" id="display-date">24 December 2026</span>
         </div>
 
-        <div class="hero-photo-box">
-          <img id="hero-photo" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80" alt="Birthday celebration" />
+        <div class="featured-pair">
+          <div class="photo-card">
+            <img id="hero-photo-1" alt="Birthday Photo 1" />
+            <div class="photo-caption">✨ Birthday Photo 1 (226391.jpg)</div>
+          </div>
+          <div class="photo-card">
+            <img id="hero-photo-2" alt="Birthday Photo 2" />
+            <div class="photo-caption">🚗 Special Photo 2 (226386.jpg)</div>
+          </div>
         </div>
 
         <p class="wish-quote" id="display-wish">
-          May your life be filled with endless laughter, good health, big dreams, and unforgettable moments. Keep shining bright!
+          जन्मदिन की ढेर सारी शुभकामनाएं! ईश्वर आपको उत्तम स्वास्थ्य, अपार सफलता, खुशियां और हर सपना पूरा करने की शक्ति दें।
         </p>
-        <p class="wish-by" id="display-by">— With love, Your Family &amp; Friends</p>
+        <p class="wish-by" id="display-by">— आपके परिवार और दोस्तों की ओर से</p>
+
+        <div class="share-bar">
+          <input id="share-to-name" type="text" placeholder="जिसका जन्मदिन है उसका नाम..." />
+          <input id="share-from-name" type="text" placeholder="आपका नाम (भेजने वाले का नाम)..." />
+          <button class="btn btn-primary" id="share-btn">📤 Share Wish</button>
+        </div>
 
         <div class="actions">
-          <button class="btn btn-primary" id="share-btn">📤 Share Wish</button>
-          <button class="btn btn-ghost" id="replay-btn">🎂 Replay Cake &amp; Pataka</button>
-          <button class="btn btn-ghost" id="edit-btn">✏️ Edit Name / Wish</button>
+          <button class="btn btn-ghost" id="replay-btn">🎂 Replay Cake</button>
+          <button class="btn btn-ghost" id="edit-btn">✏️ Edit Wish / Photos</button>
+          <button class="btn btn-ghost" id="export-btn">⬇️ Backup JSON</button>
+          <label class="btn btn-ghost" for="import-input">⬆️ Restore JSON</label>
+          <input type="file" id="import-input" accept="application/json" />
         </div>
       </section>
     </div>
 
-    <!-- Multiple Photos Section -->
+    <!-- Hindi Birthday Song -->
     <div class="card-frame">
       <section class="card">
         <div class="section-head">
-          <h3 class="section-title">📸 Memories Gallery</h3>
-          <label class="btn btn-primary" for="multi-photo-input">+ Add Multiple Photos</label>
+          <h3 class="section-title">🎶 हिंदी जन्मदिन गीत</h3>
+          <div class="actions">
+            <button class="btn btn-primary" id="play-song-btn">▶ Play Tune</button>
+            <button class="btn btn-ghost" id="stop-song-btn">⏹ Stop</button>
+            <label class="btn btn-ghost" for="song-file-input">🎵 Upload MP3</label>
+            <input type="file" id="song-file-input" accept="audio/*" />
+          </div>
+        </div>
+        <div class="song-box">
+          <p class="song-lyrics">
+            बार-बार यह दिन आए, बार-बार यह दिल गाए,<br />
+            तुम जियो हज़ारों साल, यह है मेरी आरज़ू —<br />
+            <strong>Happy Birthday to You, <span id="song-name">Vikrant</span>! 🎂🌸</strong>
+          </p>
+          <audio id="custom-audio" controls style="width: 100%; display: none;"></audio>
+        </div>
+      </section>
+    </div>
+
+    <!-- All Photos Gallery -->
+    <div class="card-frame">
+      <section class="card">
+        <div class="section-head">
+          <h3 class="section-title">📸 सभी यादें (All Photos)</h3>
+          <label class="btn btn-primary" for="multi-photo-input">+ Add Photos</label>
           <input type="file" id="multi-photo-input" accept="image/*" multiple />
         </div>
-
         <div class="gallery-grid" id="gallery-grid"></div>
       </section>
     </div>
 
-    <!-- Christmas Wish Section -->
+    <!-- Christmas -->
     <div class="card-frame">
       <section class="card xmas-card">
         <h3 class="section-title">🎄 Merry Christmas!</h3>
-        <div class="lights-row">🔴 🟡 🔵 🟢 🟣</div>
-
-        <div class="tree-box" aria-label="Christmas Tree">
+        <div class="tree-box">
           <div class="star">⭐</div>
           <div class="tree-tier tier-1"></div>
           <div class="tree-tier tier-2"></div>
           <div class="tree-tier tier-3"></div>
           <div class="trunk"></div>
         </div>
-
         <p class="wish-quote" id="display-xmas">
-          Wishing you a cozy, joyful Christmas 🌲 filled with warmth, peace, gifts, and happiness all year long!
+          क्रिसमस की हार्दिक शुभकामनाएं! आपके जीवन में शांति, प्रेम और खुशियों की रोशनी बनी रहे।
         </p>
       </section>
     </div>
@@ -611,26 +607,15 @@
 
   <!-- Edit Modal -->
   <dialog id="edit-dialog">
-    <h3>Customize Birthday &amp; Christmas Wish</h3>
+    <h3>Customize Wish &amp; Photos</h3>
     <div class="form-grid">
-      <label>Birthday Person Name
-        <input id="input-name" type="text" value="Aarav" />
-      </label>
-      <label>Birthday Date
-        <input id="input-date" type="text" value="24 December 2026" />
-      </label>
-      <label>Birthday Wish Quote
-        <textarea id="input-wish" rows="3"></textarea>
-      </label>
-      <label>Wisher Name (shown below wish)
-        <input id="input-by" type="text" value="Your Family & Friends" />
-      </label>
-      <label>Christmas Wish
-        <textarea id="input-xmas" rows="2"></textarea>
-      </label>
-      <label>Main Birthday Photo (optional)
-        <input id="input-hero-file" type="file" accept="image/*" style="display:block;" />
-      </label>
+      <label>नाम (Name)<input id="input-name" type="text" /></label>
+      <label>तारीख (Date)<input id="input-date" type="text" /></label>
+      <label>हिंदी जन्मदिन संदेश<textarea id="input-wish" rows="3"></textarea></label>
+      <label>भेजने वाले का नाम<input id="input-by" type="text" /></label>
+      <label>Christmas Wish<textarea id="input-xmas" rows="2"></textarea></label>
+      <label>Photo 1 बदलें<input id="input-photo-1" type="file" accept="image/*" style="display:block;" /></label>
+      <label>Photo 2 बदलें<input id="input-photo-2" type="file" accept="image/*" style="display:block;" /></label>
     </div>
     <div class="actions">
       <button class="btn btn-primary" id="save-edit-btn">Save</button>
@@ -640,75 +625,108 @@
 
   <div class="toast" id="toast">Saved!</div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  <script>
+    const DB_NAME = "BirthdayWishDB";
+    const STORE_NAME = "stateStore";
+    const LOCAL_BACKUP_KEY = "bday_wish_text_backup_v1";
 
-    // Your Firebase Config (replace placeholders with real values to enable cloud sync)
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "vikrant-study--portal.firebaseapp.com",
-      databaseURL: "YOUR_DATABASE_URL",
-      projectId: "vikrant-study--portal",
-      storageBucket: "vikrant-study--portal.firebasestorage.app",
-      messagingSenderId: "415342933896",
-      appId: "YOUR_APP_ID",
-      measurementId: "G-3Y3DQ51RFX"
-    };
-
-    const LOCAL_KEY = "bday_xmas_wish_v1";
-    const syncStatus = document.getElementById("sync-status");
+    const photoFiles = [
+      "226391.jpg",
+      "226386.jpg",
+      "226388.jpg",
+      "226385.jpg",
+      "226383.jpg",
+      "226384.jpg",
+      "226382.jpg",
+      "226387.jpg",
+      "226389.jpg"
+    ];
 
     const defaultState = {
-      name: "Aarav",
+      name: "Vikrant",
       date: "24 December 2026",
-      wish: "May your life be filled with endless laughter, good health, big dreams, and unforgettable moments. Keep shining bright!",
-      by: "Your Family & Friends",
-      xmas: "Wishing you a cozy, joyful Christmas 🌲 filled with warmth, peace, gifts, and happiness all year long!",
-      heroPhoto: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
-      gallery: [
-        "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80",
-        "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80",
-        "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=700&q=80"
-      ]
+      wish: "जन्मदिन की ढेर सारी शुभकामनाएं! ईश्वर आपको उत्तम स्वास्थ्य, अपार सफलता, खुशियां और हर सपना पूरा करने की शक्ति दें।",
+      by: "आपके परिवार और दोस्तों की ओर से",
+      xmas: "क्रिसमस की हार्दिक शुभकामनाएं! आपके जीवन में शांति, प्रेम और खुशियों की रोशनी बनी रहे।",
+      photo1: photoFiles[0],
+      photo2: photoFiles[1],
+      gallery: [...photoFiles]
     };
 
     let state = { ...defaultState };
-    let db = null;
-    const isFirebaseConfigured =
-      firebaseConfig.apiKey &&
-      firebaseConfig.apiKey !== "YOUR_API_KEY" &&
-      firebaseConfig.databaseURL &&
-      firebaseConfig.databaseURL !== "YOUR_DATABASE_URL";
-
-    if (isFirebaseConfigured) {
-      try {
-        const app = initializeApp(firebaseConfig);
-        isSupported().then((ok) => {
-          if (ok) getAnalytics(app);
-        });
-        db = getDatabase(app);
-        syncStatus.textContent = "☁️ Firebase + Local auto-save active";
-      } catch (err) {
-        console.warn("Firebase init skipped:", err);
-      }
-    }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2400);
+      setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToIDB(data) {
+      try {
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({
+          name: data.name, date: data.date, wish: data.wish, by: data.by, xmas: data.xmas
+        }));
+      } catch (_) {}
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(data, "main");
+        await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        document.getElementById("sync-status").textContent = "🛡️ Saved Offline (IndexedDB)";
+      } catch (_) {
+        document.getElementById("sync-status").textContent = "💾 Saved Locally";
+      }
+    }
+
+    async function loadFromIDB() {
+      try {
+        const txt = localStorage.getItem(LOCAL_BACKUP_KEY);
+        if (txt) state = { ...state, ...JSON.parse(txt) };
+      } catch (_) {}
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get("main");
+        const saved = await new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
+        if (saved) state = { ...defaultState, ...saved };
+      } catch (_) {}
+      renderState();
+    }
+
+    function fallbackSvg(label) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#260e2c"/><text x="50%" y="50%" fill="#ffd166" font-size="28" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`
+      );
+    }
+
+    function attachImg(img, src, label) {
+      img.src = src;
+      img.onerror = () => { img.onerror = null; img.src = fallbackSvg(label); };
     }
 
     function renderState() {
-      document.getElementById("display-name").textContent = `Happy Birthday, ${state.name}! 🎉`;
+      document.getElementById("display-name").textContent = `जन्मदिन मुबारक हो, ${state.name}! 🎉`;
       document.getElementById("display-date").textContent = state.date;
       document.getElementById("display-wish").textContent = state.wish;
       document.getElementById("display-by").textContent = `— ${state.by}`;
       document.getElementById("display-xmas").textContent = state.xmas;
-      document.getElementById("hero-photo").src = state.heroPhoto;
+      document.getElementById("song-name").textContent = state.name;
 
       document.getElementById("input-name").value = state.name;
       document.getElementById("input-date").value = state.date;
@@ -716,264 +734,241 @@
       document.getElementById("input-by").value = state.by;
       document.getElementById("input-xmas").value = state.xmas;
 
-      const galleryGrid = document.getElementById("gallery-grid");
-      galleryGrid.innerHTML = "";
-      (state.gallery || []).forEach((src, index) => {
-        const wrap = document.createElement("div");
-        wrap.className = "gallery-item";
+      attachImg(document.getElementById("hero-photo-1"), state.photo1, "Photo 1");
+      attachImg(document.getElementById("hero-photo-2"), state.photo2, "Photo 2");
 
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = "";
+      (state.gallery || []).forEach((src, idx) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
         const img = document.createElement("img");
-        img.src = src;
-        img.alt = `Memory ${index + 1}`;
+        attachImg(img, src, `Photo ${idx + 1}`);
 
-        const delBtn = document.createElement("button");
-        delBtn.className = "del-photo-btn";
-        delBtn.title = "Remove photo";
-        delBtn.textContent = "×";
-        delBtn.addEventListener("click", () => {
-          state.gallery.splice(index, 1);
-          persistState();
+        const del = document.createElement("button");
+        del.className = "del-photo-btn";
+        del.textContent = "×";
+        del.addEventListener("click", () => {
+          state.gallery.splice(idx, 1);
+          saveToIDB(state);
           renderState();
-          showToast("Photo removed");
         });
 
-        wrap.appendChild(img);
-        wrap.appendChild(delBtn);
-        galleryGrid.appendChild(wrap);
+        item.appendChild(img);
+        item.appendChild(del);
+        grid.appendChild(item);
       });
     }
 
-    async function persistState() {
-      // 1. Always save locally first so data is never lost
-      try {
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Local storage quota reached:", e);
-        showToast("Image too large for local storage—use fewer/smaller photos");
-      }
+    loadFromIDB();
 
-      // 2. Sync to Firebase if configured
-      if (db) {
-        try {
-          await set(ref(db, "birthdayWishes/main"), state);
-          syncStatus.textContent = "☁️ Saved to Firebase & Local";
-        } catch (err) {
-          console.warn("Firebase save failed:", err);
-          syncStatus.textContent = "💾 Saved locally (Firebase offline)";
-        }
-      }
+    // Compress uploaded images slightly so mobile IndexedDB stays fast & never runs out of space
+    function compressImage(file, maxSize = 1100, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    async function loadState() {
-      // Load local first for instant display
-      try {
-        const saved = localStorage.getItem(LOCAL_KEY);
-        if (saved) {
-          state = { ...defaultState, ...JSON.parse(saved) };
-        }
-      } catch (_) {}
-      renderState();
-
-      // Then pull latest from Firebase if configured
-      if (db) {
-        try {
-          const snap = await get(ref(db, "birthdayWishes/main"));
-          if (snap.exists()) {
-            state = { ...defaultState, ...snap.val() };
-            localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-            renderState();
-            syncStatus.textContent = "☁️ Synced from Firebase";
-          }
-        } catch (err) {
-          console.warn("Firebase read failed:", err);
-        }
-      }
-    }
-
-    loadState();
-
-    // 1. Falling Roses / Flowers
+    // Flowing flowers
     const petalsLayer = document.getElementById("petals-layer");
-    const flowers = ["🌹", "🌷", "🌸", "🌺"];
-    for (let i = 0; i < 22; i++) {
+    const flowers = ["🌹", "🌸", "🌺", "🌼", "💐", "🌷"];
+    const petalCount = window.innerWidth < 600 ? 16 : 26;
+    for (let i = 0; i < petalCount; i++) {
       const el = document.createElement("span");
       el.className = "petal";
       el.textContent = flowers[i % flowers.length];
       el.style.left = Math.random() * 100 + "vw";
       el.style.animationDuration = 6 + Math.random() * 7 + "s";
       el.style.animationDelay = Math.random() * 6 + "s";
-      el.style.fontSize = 18 + Math.random() * 16 + "px";
+      el.style.fontSize = 17 + Math.random() * 15 + "px";
       petalsLayer.appendChild(el);
     }
 
-    // 2. Pataka Sound using Web Audio API
-    function playPatakaSound() {
+    // Hindi Birthday Tune
+    let songCtx = null;
+    const notes = [
+      [261.63, 0.35], [261.63, 0.25], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.0],
+      [261.63, 0.35], [261.63, 0.25], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.0]
+    ];
+
+    function stopSong() {
+      if (songCtx) { songCtx.close().catch(() => {}); songCtx = null; }
+      const audio = document.getElementById("custom-audio");
+      if (audio.style.display !== "none") audio.pause();
+    }
+
+    function playHindiBirthdaySong() {
+      const audio = document.getElementById("custom-audio");
+      if (audio.style.display !== "none" && audio.src) { audio.play().catch(() => {}); return; }
+      stopSong();
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const bursts = [0, 0.14, 0.32, 0.52, 0.78];
-      bursts.forEach((delay, idx) => {
-        const start = ctx.currentTime + delay;
-        const duration = 0.22 + (idx % 2) * 0.12;
-        const bufferSize = Math.floor(ctx.sampleRate * duration);
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(900 + idx * 250, start);
-        filter.Q.value = 0.7;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.65, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        noise.start(start);
+      songCtx = new AudioCtx();
+      let time = songCtx.currentTime + 0.05;
+      notes.forEach(([freq, dur]) => {
+        const osc = songCtx.createOscillator();
+        const gain = songCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.14, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        osc.connect(gain); gain.connect(songCtx.destination);
+        osc.start(time); osc.stop(time + dur);
+        time += dur;
       });
     }
 
-    // 3. Fireworks Canvas
+    document.getElementById("play-song-btn").addEventListener("click", playHindiBirthdaySong);
+    document.getElementById("stop-song-btn").addEventListener("click", stopSong);
+    document.getElementById("song-file-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const audio = document.getElementById("custom-audio");
+      audio.src = URL.createObjectURL(file);
+      audio.style.display = "block";
+      audio.play().catch(() => {});
+    });
+
+    // Fireworks
     const canvas = document.getElementById("fx-canvas");
     const fctx = canvas.getContext("2d");
     let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
+    function resizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
     function burstFireworks(count = 140) {
       const colors = ["#ff4d8d", "#ffd166", "#06d6a0", "#4cc9f0", "#ffffff"];
-      const cx = window.innerWidth / 2;
-      const cy = window.innerHeight * 0.42;
+      const cx = innerWidth / 2, cy = innerHeight * 0.42;
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2 + Math.random() * 8;
+        const speed = 2 + Math.random() * 7;
         particles.push({
-          x: cx + (Math.random() - 0.5) * 140,
-          y: cy + (Math.random() - 0.5) * 80,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 2,
-          size: 3 + Math.random() * 5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          life: 1,
-          decay: 0.012 + Math.random() * 0.015
+          x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2,
+          size: 3 + Math.random() * 4, color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1, decay: 0.014 + Math.random() * 0.015
         });
       }
     }
 
-    function animateFX() {
+    (function animateFX() {
       fctx.clearRect(0, 0, canvas.width, canvas.height);
       particles = particles.filter((p) => p.life > 0);
       for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.14;
-        p.life -= p.decay;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life -= p.decay;
         fctx.globalAlpha = Math.max(0, p.life);
         fctx.fillStyle = p.color;
         fctx.fillRect(p.x, p.y, p.size, p.size);
       }
       fctx.globalAlpha = 1;
       requestAnimationFrame(animateFX);
-    }
-    animateFX();
+    })();
 
-    // 4. Cake Cut Flow
+    // Cake flow
     const cakeStage = document.getElementById("cake-stage");
     const cakeWrap = document.getElementById("cake-wrap");
-    const cutBtn = document.getElementById("cut-btn");
-    const replayBtn = document.getElementById("replay-btn");
-
     function cutCake() {
       cakeWrap.classList.add("cut");
-      playPatakaSound();
-      burstFireworks(180);
-      setTimeout(() => burstFireworks(120), 420);
-      setTimeout(() => cakeStage.classList.add("hidden"), 1150);
+      burstFireworks(160);
+      playHindiBirthdaySong();
+      setTimeout(() => cakeStage.classList.add("hidden"), 1050);
     }
-
     cakeWrap.addEventListener("click", cutCake);
-    cutBtn.addEventListener("click", cutCake);
-    replayBtn.addEventListener("click", () => {
+    document.getElementById("cut-btn").addEventListener("click", cutCake);
+    document.getElementById("replay-btn").addEventListener("click", () => {
       cakeWrap.classList.remove("cut");
       cakeStage.classList.remove("hidden");
     });
 
-    // 5. Multiple Photo Upload (with auto-save)
-    document.getElementById("multi-photo-input").addEventListener("change", (e) => {
+    // Multi-photo upload
+    document.getElementById("multi-photo-input").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      let loaded = 0;
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.gallery.unshift(reader.result);
-          loaded++;
-          if (loaded === files.length) {
-            persistState();
-            renderState();
-            showToast(`${files.length} photo(s) added & saved!`);
-          }
-        };
-        reader.readAsDataURL(file);
-      });
+      for (const file of files) {
+        const compressed = await compressImage(file);
+        state.gallery.unshift(compressed);
+      }
+      await saveToIDB(state);
+      renderState();
+      showToast(`${files.length} photo(s) saved!`);
     });
 
-    // 6. Share Button
+    // Share Wish with Name
     document.getElementById("share-btn").addEventListener("click", async () => {
-      const text = `🎂 Happy Birthday, ${state.name}! ${state.wish} 🎄 Merry Christmas!`;
+      const toName = document.getElementById("share-to-name").value.trim() || state.name;
+      const fromName = document.getElementById("share-from-name").value.trim() || state.by;
+      const text = `🎂 जन्मदिन मुबारक हो, ${toName}! ${state.wish}\n— ${fromName}\n🎄 Merry Christmas!`;
       if (navigator.share) {
-        try {
-          await navigator.share({ title: `Happy Birthday ${state.name}`, text, url: location.href });
-          return;
-        } catch (_) {}
+        try { await navigator.share({ title: `Happy Birthday ${toName}`, text }); return; } catch (_) {}
       }
       try {
-        await navigator.clipboard.writeText(`${text}\n${location.href}`);
-        showToast("Wish & link copied to clipboard!");
+        await navigator.clipboard.writeText(text);
+        showToast("शुभकामना कॉपी हो गई!");
       } catch (_) {
-        showToast("Copy the page URL to share.");
+        showToast("Copy failed");
       }
     });
 
-    // 7. Edit Modal (with auto-save)
+    // Backup / Restore JSON
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "birthday-wish-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded!");
+    });
+
+    document.getElementById("import-input").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...defaultState, ...parsed };
+        await saveToIDB(state);
+        renderState();
+        showToast("Backup restored!");
+      } catch (_) {
+        showToast("Invalid JSON file");
+      }
+    });
+
+    // Edit Modal
     const dialog = document.getElementById("edit-dialog");
     document.getElementById("edit-btn").addEventListener("click", () => dialog.showModal());
     document.getElementById("close-edit-btn").addEventListener("click", () => dialog.close());
 
-    document.getElementById("save-edit-btn").addEventListener("click", () => {
-      state.name = document.getElementById("input-name").value.trim() || "Friend";
+    document.getElementById("save-edit-btn").addEventListener("click", async () => {
+      state.name = document.getElementById("input-name").value.trim() || "Vikrant";
       state.date = document.getElementById("input-date").value.trim();
       state.wish = document.getElementById("input-wish").value.trim();
       state.by = document.getElementById("input-by").value.trim();
       state.xmas = document.getElementById("input-xmas").value.trim();
-      const heroFile = document.getElementById("input-hero-file").files[0];
 
-      const finishSave = () => {
-        persistState();
-        renderState();
-        dialog.close();
-        showToast("Wish updated & saved!");
-      };
+      const f1 = document.getElementById("input-photo-1").files[0];
+      const f2 = document.getElementById("input-photo-2").files[0];
+      if (f1) { const c1 = await compressImage(f1); state.photo1 = c1; state.gallery.unshift(c1); }
+      if (f2) { const c2 = await compressImage(f2); state.photo2 = c2; state.gallery.unshift(c2); }
 
-      if (heroFile) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.heroPhoto = reader.result;
-          finishSave();
-        };
-        reader.readAsDataURL(heroFile);
-      } else {
-        finishSave();
-      }
+      await saveToIDB(state);
+      renderState();
+      dialog.close();
+      showToast("Saved offline!");
     });
   </script>
 </body>
